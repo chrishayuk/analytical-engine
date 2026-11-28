@@ -105,8 +105,10 @@ a step up. Starting from **40601** (written "040601" on the Div axis), the
 odd numbers are subtracted: 1, 3, then 5 overshoots (carriage prevented,
 050601) and is returned; step; 41 overshoots (065010) and is returned;
 step; 401 is subtracted (020000); 403 overshoots (080700) and is returned.
-**11 of 11** recorded Div-axis values after the starting value agree, one of
-them (F/027 band 3, transcribed "00b010") only by reading its "b" as a 6.
+**11 of 11** recorded Div-axis values after the starting value agree. One
+(F/027 band 3) was transcribed "00b010"; re-read on the image at full
+resolution it is 006010, the third figure being Babbage's 6 with its tall
+stroke.
 The root's cages n, n−1, n−2 are recorded at the end as **2, 0, 1**.
 
 So **the prediction holds: the root is 201** (the integer part of √40601 =

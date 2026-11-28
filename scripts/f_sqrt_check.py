@@ -53,7 +53,7 @@ OPS = [
     ("F/026", "3", "subtract 3 (×10000)", "030000", True, "000601"),
     ("F/027", "1", "subtract 5, carriage prevented (overshoots)", "050000", False, "050601"),
     ("F/027", "2", "return the divisor, carriage prevented", "050000", False, "000601"),
-    ("F/027", "3", "step up the dividend", "step", None, "006010"),   # transcribed "00b010" [?000010]: the "b" read here as 6
+    ("F/027", "3", "step up the dividend", "step", None, "006010"),   # transcribed "00b010" [?000010]; re-read on the image: 006010
     ("F/028", "1", "subtract 41 (×1000), carriage prevented (overshoots)", "041000", False, "065010"),
     ("F/028", "2", "return the divisor, carriage prevented", "041000", False, "006010"),
     ("F/028", "3", "step up the dividend", "step", None, "060100"),
@@ -79,6 +79,6 @@ if __name__ == "__main__":
         ok += got == rec
         print(f"| {sheet} | {band} | {what} | {got} | {rec}{' ✓' if got == rec else ' ✗'} |")
     print("\nThe first two rows are the starting value, not tests. F/027 band 3 was transcribed \"00b010\" "
-          "(reader's suggestion: 000010); it is counted here as 006010, reading the \"b\" as a 6 — a reading made to fit, "
-          "flagged.")
+          "(reader's suggestion: 000010); re-read on the image (216/296, full resolution) it is 006010: the third figure is Babbage's 6, with the tall "
+          "stroke his 6s have elsewhere on these sheets.")
     print(f"\n{ok} of {n} agree Root cages n, n−1, n−2 recorded at the end: 2, 0, 1 (F/029 bands 2–3).")
