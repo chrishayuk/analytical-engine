@@ -9,6 +9,21 @@ count p + Σd proved, **before** either passage was read for this question.
 This is retrospective corroboration from primary sources read afterwards,
 not a blind test.
 
+## 0. Exposure: when each source entered the repository (commit times, 28 Nov 2026)
+
+| Time | Commit | Event |
+|---|---|---|
+| 11:21 | b527855 | the controller, with its band count |
+| 11:42 | 83eef2a | the band count p + Σd checked on 112,000 runs |
+| 11:58 | f7479ae | the Lean model, `multiply_correct` (bands = p + ΣM) |
+| 13:30 | 350e5dd | Vol II p 24's lower half, with "S + n = time for simple multiplication", **first transcribed**, by a reader working on the running-up question; it was not compared with the controller then (an earlier note, `bolting-plates-sources.md` §3.5, had transcribed only the page's upper half) |
+| 19:42 | 765e709 | Vol II pp 46–47 (31 Dec 1835) first read |
+| 19:47 | 4969dfc | p 24's formula **recognised and compared** with the controller (this page) |
+
+Both passages entered the repository after the controller and its proof.
+p 46 was unread until after; p 24's formula sat in the repository for six
+hours, transcribed for another purpose, before it was noticed.
+
 ## 1. The three counts
 
 | Source | Date | Count for multiplication without table | For 1028 × 201 (n = p = 3, S = Σd = 3) |
