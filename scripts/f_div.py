@@ -22,7 +22,7 @@ from score_heldout2 import observations  # noqa: E402
 
 SHEETS = ["F/021", "F/022", "F/023", "F/024"]
 CAGES_B = 5          # the remainder is written to five places ("09889")
-QCAGES = 3           # quotient cages n, n-1, n-2
+QCAGES = 5           # quotient cages: n-2, n-1, n headed on the chart (indices 0-2), two more above, unheaded (assumed)
 DIVIDEND, DIVISOR = "9889", "49"
 OFFSET = len(DIVIDEND) - len(DIVISOR)   # T-D2: q - p
 
@@ -58,9 +58,10 @@ def has(w, phrase):
 class Mill:
     def __init__(self):
         self.B = [int(f) for f in reversed(DIVIDEND.rjust(CAGES_B, "0"))]
-        self.A = [int(f) for f in reversed(DIVISOR)]
+        self.A = {1: [int(f) for f in reversed(DIVISOR)], 2: [0] * len(DIVISOR)}   # divisor, N.o 1 and N.o 2
         self.Q = [0] * QCAGES                     # index 0 = cage n-2 (lowest), 2 = cage n
         self.turns = 0
+        self.out = []                             # figures stepped out of a top cage: (wheel, figure)
 
     def turn(self, wheel, cage, by):
         self.turns += 1
@@ -73,12 +74,15 @@ class Mill:
         cage i + OFFSET of the remainder back (subtract) or on (add). Warnings acted on only
         with carriage (T-D3, T-D4). Returns whether a borrow left the top cage (running up)."""
         warn = set()
-        A = list(self.A)
+        g = 1 if any(self.A[1]) else 2              # the divisor's wheel that holds it gives off ("Zeros")
+        self.last_giver = g
+        G, R = self.A[g], self.A[3 - g]             # the other retains it ("Figs"): "Give off and retain"
         for _row in range(9):
-            for i in range(len(A)):
-                if A[i] == 0:
+            for i in range(len(G)):
+                if G[i] == 0:
                     continue
-                A[i] -= 1                          # the giving wheel; the other wheel retains it
+                self.turn(G, i, -1)
+                self.turn(R, i, +1)
                 j = i + OFFSET
                 if self.turn(self.B, j, sign):
                     warn.add(j)
@@ -96,10 +100,12 @@ class Mill:
             ran = None                             # not known from carriage: it was prevented
         return ran
 
-    def step(self, wheel):
-        """T3: one cage higher, tooth by tooth onto a fresh wheel; the top figure leaves."""
+    def step(self, wheel, name):
+        """T3: one cage higher, tooth by tooth onto a fresh wheel; a top figure leaves and is recorded."""
         new = [0] * len(wheel)
         for c in range(len(wheel)):
+            if c + 1 >= len(new) and wheel[c]:
+                self.out.append((name, wheel[c]))
             while wheel[c]:
                 self.turn(wheel, c, -1)
                 if c + 1 < len(new):
@@ -131,18 +137,22 @@ def run():
                 m.give(+1, carriage)
                 did.append("add the divisor" + ("" if carriage else " without carriage"))
             if has(w, "Step up"):
-                m.step(m.B)
+                m.step(m.B, "remainder")
                 did.append("step up the remainder")
             if has(w, "Step up quotient"):
-                m.step(m.Q)
+                m.step(m.Q, "quotient")
                 did.append("step up the quotient")
+            zeros = [k for k, c in ((1, "Figure wh. N.º 1"), (2, "Figure wh. N.º 2")) if "Zeros" in w.get(c, [])]
+            giver_check = (getattr(m, "last_giver", None), zeros[0] if len(zeros) == 1 else None) if (
+                has(w, "Suffer Subtraction") or has(w, "addition of Divisor")) else None
+            m.last_giver = None
             got_B = m.value(m.B)
-            q = m.value(m.Q)
+            q = m.value(m.Q)[-3:]                  # the three headed cages n, n-1, n-2
             out.append({"sheet": sheet, "band": band, "did": did, "before": before, "B": got_B,
                         "rec_B": rec.get("B"), "Q": q,
                         "rec_Q": "".join(rec.get(c, "?") for c in ("n", "n−1", "n−2")),
-                        "words": w})
-    return out, m.turns
+                        "words": w, "giver": giver_check})
+    return out, m.turns, m
 
 
 def report(rows, turns):
@@ -176,7 +186,11 @@ def report(rows, turns):
              "over": sum("carriage prevented" in " ".join(r["did"]) for r in rows),
              "add": sum("add the divisor" in " ".join(r["did"]) for r in rows),
              "step": sum("step up the remainder" in " ".join(r["did"]) for r in rows)}
-    L += ["", f"**Remainders: {ok_b} of {n_b} recorded values reproduced. Quotient cages: {qok} of {qn} recorded "
+    gc = [r["giver"] for r in rows if r["giver"]]
+    gok = sum(a == b for a, b in gc if b)
+    L += ["", f"**The divisor's giving wheel**, taken from the wheels' state (the one holding the divisor gives off, the "
+          f"other retains), against the wheel the chart marks \"Zeros\": {gok} of {sum(1 for _, b in gc if b)} bands agree.",
+          "", f"**Remainders: {ok_b} of {n_b} recorded values reproduced. Quotient cages: {qok} of {qn} recorded "
           "states reproduced** under rule G1 as stated before the run (one registered in cage n−2 for each "
           "subtraction with carriage).", "",
           "## What made 06189 and 06990", "",
@@ -220,8 +234,14 @@ if __name__ == "__main__":
                 w, rec = words(o, s, b)
                 print(s, b, {k: v for k, v in w.items() if v}, rec)
         sys.exit()
-    rows, turns = run()
+    rows, turns, m = run()
     text, ok, n = report(rows, turns)
+    text += (f"\n## Final state (not scored)\n\nQuotient register, all {QCAGES} cages (two above the headed n, n−1, n−2 "
+             f"assumed): {m.value(m.Q)}; the last band steps it a cage up, so 201 stands as {m.value(m.Q).lstrip('0') or '0'} "
+             f"(201 × 10, ready for a decimal figure). Remainder: {m.value(m.B)}. Divisor retained: "
+             f"{m.value(m.A[1]) if any(m.A[1]) else m.value(m.A[2])} on N.o {1 if any(m.A[1]) else 2}, the other wheel at zero. "
+             f"Figures stepped out of a top cage: {m.out or 'none'}. Tooth turns counted: every turn of the divisor's giving and "
+             "retaining wheels, the remainder, the quotient, and stepping.\n")
     if "--md" in sys.argv:
         Path(sys.argv[sys.argv.index("--md") + 1]).write_text(text)
     print(text)
