@@ -1,0 +1,75 @@
+# Division without table: a reconstruction track (opened 28 November 2026)
+
+Separate from the closed multiplication work (`f-mill-milestone.md`), which
+stays as it is: its wheel arithmetic (T1–T6, `f-mill-rules.md`) is reused
+here only where the division sheets support it.
+
+## 1. What Babbage wrote about division without table, by date
+
+| Date | Page | Words | Depth |
+|---|---|---|---|
+| 30 Nov 1835 | Vol II p 14 | "Long Division": "9 teeth for subtr. / 1 for raising wires which put out gear to prepare for complement / 4 for raising gather.g teeth to next cage / 4 gathering up / 2 for feeling on snail to put lifters in gear / 1 for raising lifters" | full resolution |
+| 30 Nov 1835 | Vol II p 15 | "In the simplest mode of dividing / step up both to top this takes ½·30−q turns / subtr. ⟨one from other⟩ and register ditto ditto untill a running up when add complement / sum of digits in quotient + 2" | full resolution |
+| 5 Dec 1835 | Vol II p 24 | "For simple Division S + 2n turns of Cycle 16" | full resolution (`running-up-designs-1836.md` §1.1) |
+| 17 Dec 1835 | Vol II p 36 | division (by table): "Find how many B exceeds A or q−p / Then step down B q−p steps … Continue untill there are q−p+1 figures in the quotient" | overview |
+| 31 Dec 1835 | Vol II p 47 | "Division without table / Step up divisor to level with top fig of div.d which is found by digit counting app.s / Subtract and register in Quot.t Ax. / Continue untill a running up occurs when add complement from other Ax. / Step down divisor and proceed as before / Set register for quotient to q−p fig above decimal pt. … Time = 1+(q−p) + sum of digits in Quot.t + 2(q−p+d)" | full resolution |
+| 13 Jan 1836 | BAB/F/021–024 | the chart, four sheets (inputs: `sources/notes/F021-F033-inputs.md`; marks: `F021-F033-arrows.md`) | transcribed |
+
+Sources: `sources/notes/next-running-up-1836-1837.md` §3 and
+`running-up-designs-1836.md` §1.1.
+
+## 2. What the sheets record (from the blind transcription)
+
+"Figures upon Axis A": 49 throughout (the divisor). "Figures upon Axis B",
+band by band, and the quotient cages n, n−1, n−2 (row 3):
+
+| Sheet, band | Axis B (as written) | Quotient n, n−1, n−2 |
+|---|---|---|
+| F/021 1 | 09889 above; 04989 at row 15 | 0, 0, 0 |
+| F/021 2 | 00089 | 0, 0, 1 |
+| F/021 3 | 06189 | 0, 0, 2 |
+| F/022 1 | 06189 above; 00089 at row 15 | 0, 0, 2 |
+| F/022 2 | 00890 | — |
+| F/022 3 | 06990 | 0, 2, 0 |
+| F/023 1 | 06990 above; 00890 at row 15 | 0, 2, 0 |
+| F/023 2 | 08900 | — |
+| F/023 3 | 04000 | 2, 0, 0 |
+| F/024 1 | 04000 above; 00100 at row 15 | 2, 0, 1 |
+| F/024 2 | 04000 | 2, 0, 1 |
+| F/024 3 | 40000 | — |
+
+9889 = 49 × 201 + 40: the quotient is 201, the multiplier of F/018, and
+the remainder 40. Some written values (06189, 06990) are not yet
+explained: they may be the remainder after a subtraction that ran up,
+written in some complement, or before the complement is added back.
+**That is the first thing to work out, and it must be worked out from the
+rules, not fitted to these numbers.** These numbers have been seen (they
+are in this file), so no test on them is blind.
+
+## 3. What is documented and what is not
+
+- **Documented (Babbage's words):** subtract and register until a running
+  up; then add the complement back from the other axis; step the divisor
+  down and repeat; the quotient register set q − p figures above the
+  decimal point; the times S + 2n (5 Dec) and 1 + (q−p) + Σ + 2(q−p+d) (31
+  Dec).
+- **To be reconstructed (hypotheses, each labelled when made):** which
+  wheel holds the remainder and which the divisor at each band; how
+  "register" turns the quotient cage; how the complement is added back;
+  what "running up" is on the wheels (the borrow out of the top cage, as
+  in `scripts/c1836.py`); the alignment ("step up divisor to level with
+  top fig of div.d") and how many cages; the bolting (E0–E3 of
+  `f-engage-rules.md` tested on these sheets: E1 6/6 where scorable).
+
+## 4. Plan
+
+1. Write the rules (wheel transitions for subtract-and-register, running
+   up, complement, stepping) from the pages above, and commit them before
+   running anything against §2's numbers.
+2. Run them tooth by tooth on 9889 ÷ 49; compare band by band with §2 and
+   with the band counts (S + 2n; 1 + (q−p) + Σ + 2(q−p+d)), reporting both
+   agreement and every mismatch.
+3. Only if the rules reproduce the sheets: a controller for division, tests
+   on new operands, and a Lean model of the arithmetic.
+
+Not to be done: fitting rules to make the written numbers come out.
