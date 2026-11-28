@@ -95,3 +95,30 @@ chose them for that is not said on any page read. A test: decode the
 square-root sheets (whether their root is 201 is the obvious prediction,
 written here before decoding) and look for operands on F/003–006,
 F/013–016 and the later notations.
+
+### 5a. The prediction tested (28 Nov 2026)
+
+`scripts/f_sqrt_check.py` reads F/026–029's words into a sequence of
+operations by hand and runs them with the two primitives of division: a
+number subtracted or added cage by cage, **with or without carriage**, and
+a step up. Starting from **40601** (written "040601" on the Div axis), the
+odd numbers are subtracted: 1, 3, then 5 overshoots (carriage prevented,
+050601) and is returned; step; 41 overshoots (065010) and is returned;
+step; 401 is subtracted (020000); 403 overshoots (080700) and is returned.
+**11 of 11** recorded Div-axis values after the starting value agree, one of
+them (F/027 band 3, transcribed "00b010") only by reading its "b" as a 6.
+The root's cages n, n−1, n−2 are recorded at the end as **2, 0, 1**.
+
+So **the prediction holds: the root is 201** (the integer part of √40601 =
+201.497…; 40601 = 201² + 200; the sheets end before a decimal figure).
+Qualifications: the prediction was written after seeing Axis A's 401 and
+the Div-axis values, though not the root cages (which the transcription
+already held); the sequence was read from the words by hand after the
+numbers were seen; this is not yet a chart-driven run. What it does show
+is that square root uses the same primitives as division, including
+"carriage prevented" on every overshoot (four times) and the return of
+the subtrahend, here called "the Divisor".
+
+Three operations of January 1836 — 1028 × 201, 9889 ÷ 49 = 201 r 40, and
+√40601 = 201.4… — turn on the same figures 2, 0, 1. Whether chosen for
+that is still not said on any page read.
