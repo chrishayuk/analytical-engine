@@ -73,3 +73,25 @@ are in this file), so no test on them is blind.
    on new operands, and a Lean model of the arithmetic.
 
 Not to be done: fitting rules to make the written numbers come out.
+
+## 5. Is 201 a chosen test case? (exploratory, 28 Nov 2026)
+
+The worked examples whose operands are written, as far as read:
+
+| Sheet or page | Date | Operation | Numbers | Digits exercised |
+|---|---|---|---|---|
+| F/001–002 | about 1835 | multiplication | "Multiply a, b, c, d by 1021" | 1, 0, 2, 1: a zero, a two, ones |
+| F/018–019 | 11 Jan 1836 | multiplication without table | 1028 × 201 | multiplier 2, 0, 1 |
+| F/021–024 | 13 Jan 1836 | division without table | 9889 ÷ 49 = 201 r 40 | quotient 2, 0, 1 |
+| F/026–029 | 15 Jan 1836 | square root | Axis A records 100, 500, 400, 410, 401, 505 …; the "Div axis" 040601, 030601, 000601 … | not decoded here; 401 = 2·200 + 1 would be the trial figure for a root 20_ → 201, **unverified** |
+| Vol II p 11 | about 30 Nov 1835 | multiplication worked by hand | 123 × 345, 1.23 × 3.45 | — |
+| Vol II p 94 | 22 Mar 1836 | division worked by hand | 514 ÷ 3 | — |
+
+Two of the three operations of January 1836 whose operands are written
+turn on the figures 2, 0, 1, which exercise two repetitions, a figure that
+gives none (a step with no successful addition or subtraction), and a
+single repetition; F/001's 1021 has the same three kinds. Whether Babbage
+chose them for that is not said on any page read. A test: decode the
+square-root sheets (whether their root is 201 is the obvious prediction,
+written here before decoding) and look for operands on F/003–006,
+F/013–016 and the later notations.
