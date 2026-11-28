@@ -28,7 +28,11 @@ it leaves open, so that later work starts from the right place.
 - **E2** (S1/SS and the direction of a step): untested on held-out sheets.
   **E3** (′p′p/′P choose the product's receiving wheel): fitted on
   F/018–019 and F/020.
-- **The counter.** Which part counted is unknown. R2 does not fit this
+- **The counter.** Babbage describes it for this operation on 31 Dec 1835
+  (Vol II p 46: the multiplier's highest digit stepped onto "mult. app.s
+  below", gathered up, the multiplicand added "at each tooth"; time 1 + p +
+  sum of digits + d), eleven days before F/018. Which column of F/018–019,
+  if any, is that apparatus is unknown. R2 does not fit this
   counter (no motion in additions; F/013's R-wheels are gearing), which
   argues against R2 as this counter, not against every counting role.
 - **The multiplier's length (p).** Supplied with the operand. The

@@ -9,6 +9,32 @@ The sources are readings by coding agents from the Science Museum Group's
 images; no person has verified them. Coverage is incomplete and is stated
 where it matters.
 
+## Correction (28 November 2026): earlier than 7 March 1836
+
+The early Vol II pages, read since (`sources/notes/next-running-up-1836-1837.md`
+§3), change the start of this chronology:
+
+- **30 Nov 1835, Vol II p 15**, "In the simplest mode of dividing": "subtr.
+  … and register ditto ditto untill a running up when add complement".
+- **31 Dec 1835, p 47**, "Division without table": "Subtract and register
+  in Quot.t Ax. Continue untill a running up occurs when add complement
+  from other Ax."
+
+That is a repetition ended by a result computed inside it — the remainder
+passing through zero — in the mill, from November 1835. So:
+
+- the statement below that nothing before 7 March 1836 uses a result
+  through zero is **withdrawn**;
+- **data-dependent termination is in the mill from 30 Nov 1835**, before
+  any of the three March designs. What March 1836 adds is narrower: the
+  running up applied to counted repetition "of any op." (7 March) and a
+  branch between barrel cycles on a computed sign (22 March);
+- the direction of Bromley (1990), mill branching on arithmetic results by
+  late 1834, is supported against this page's earlier dating; his date
+  itself is still not checked.
+
+Sections 1–4 below are kept as written, with this correction over them.
+
 ## 0. Prior work, and a conflict to resolve first
 
 From `priority-register.md` (28 November 2026). **This page's chronology

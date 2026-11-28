@@ -63,6 +63,14 @@ re-read here) or **preview** (the 1536 px preview only).
 
 ---
 
+> **Correction, 28 November 2026** (`next-running-up-1836-1837.md` §3):
+> pages not read for this note show a result passing through zero
+> controlling the mill before 7 March 1836. Vol II p 15 (30 Nov 1835) and
+> p 47 (31 Dec 1835) divide by subtracting "untill a running up occurs",
+> then add the complement back. The statements below that nothing before
+> 7 March 1836 uses a running up to control anything are withdrawn; they
+> held only for the pages then read.
+
 ## Summary
 
 - **Nothing in the pages read defines "running up" in words.** What the
