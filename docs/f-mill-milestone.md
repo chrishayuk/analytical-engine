@@ -40,7 +40,7 @@ it leaves open, so that later work starts from the right place.
   multiplication *by table* and do not supply a plain p
   (`sources/notes/running-up-designs-1836.md`, Q5).
 - **How a running up suspends an operation or gives notice.** Not on any
-  page read; "notice" occurs only on F/020.
+  page read. "Notice" in a control sense is on F/020 ("Notice given of Stepping up") and, of drums, on Vol II p 5 (6 Nov 1835: "the great drum will at same time give notice of case wanted").
 - **Gearing geometry**: how a lift of .4 rather than .2 engages one wheel
   rather than the other; the bolting of P, pp, ap, g, g1, R2, ′g1, 02,
   ′g2/′g3, 03 and the carriage parts.
