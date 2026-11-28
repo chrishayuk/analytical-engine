@@ -651,7 +651,7 @@ resolution):
 > Set Register feeler on ~~the digit upon the~~ ⟨highest⟩ digit of A
 > Step up which conveys highest digit to mult. app.s below
 > Gather up the mult. wh. below and at each tooth
-> add Mult.d over to Product
+> add Mult.nd over to Product
 > Continue untill all the fig of Mult.er are used
 > Step down number of decimals = d
 > Time = 1 + p + sum of digits in p + d

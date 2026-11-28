@@ -15,12 +15,12 @@ not a blind test.
 |---|---|---|
 | 11:21 | b527855 | the controller, with its band count |
 | 11:42 | 83eef2a | the band count p + Σd checked on 112,000 runs |
-| 11:58 | f7479ae | the Lean model, `multiply_correct` (bands = p + ΣM) |
+| 11:59 | f7479ae | the Lean model, `multiply_correct` (bands = p + ΣM) |
 | 13:30 | 350e5dd | Vol II p 24's lower half, with "S + n = time for simple multiplication", **first transcribed**, by a reader working on the running-up question; it was not compared with the controller then (an earlier note, `bolting-plates-sources.md` §3.5, had transcribed only the page's upper half) |
 | 19:42 | 765e709 | Vol II pp 46–47 (31 Dec 1835) first read |
 | 19:47 | 4969dfc | p 24's formula **recognised and compared** with the controller (this page) |
 
-Both passages entered the repository after the controller and its proof.
+Both passages entered the repository after the controller and its proof. Two qualifications: p 24's **upper half** (the cycle for multiplication by table) had been transcribed on 27 November (268af30, `bolting-plates-sources.md` §3.5); only its lower half, with the time, came later. And p 46 had been skimmed at preview on 27 November among "pages searched at preview" for other words (`bolting-plates-sources.md`), without being read or transcribed. "Simple Mult" is read as multiplication without table by its contrast with "Compound Mult.n including tabulating"; S and n are read as the multiplier's digit sum and length (p 46: "sum of digits in p", A the lesser, the multiplier). Both are readings.
 p 46 was unread until after; p 24's formula sat in the repository for six
 hours, transcribed for another purpose, before it was noticed.
 
@@ -30,7 +30,7 @@ hours, transcribed for another purpose, before it was noticed.
 |---|---|---|---|
 | The controller, proved in Lean | — | **p + Σd** bands (p step bands, one per multiplier figure; Σd addition bands) | 6 |
 | F/018–019, the chart | 11 Jan 1836 | 6 bands of 16 rows | 6 |
-| Vol II p 24 | 5 Dec 1835 | "S = sum of digits n = number of digits / Simple Mult.n S + 1 + ⟨n−1⟩ of turns whose Cycle is 16 / S + n = time for simple multiplication" | **6**, in cycles of 16 |
+| Vol II p 24 | 5 Dec 1835 | "S = sum of digits n = number of digits / Simple Mult S + 1 + ⟨n−1⟩ of turns whose Cycle is 16 / S + n = time for simple multiplication" | **6**, in cycles of 16 |
 | Vol II p 46 | 31 Dec 1835 | "Time = 1 + p + sum of digits in p + d" (p the multiplier's digits, d decimals) | **7** (d = 0) |
 
 ## 2. What follows, and what does not

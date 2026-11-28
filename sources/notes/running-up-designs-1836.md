@@ -154,7 +154,7 @@ having made table / Step up multiplier which reduces its first figure to
 zero and sets lifters } 9 / Lift lifters } 1 / …". Lower half:
 
 > S = sum of digits   n = number of digits
-> Simple Mult.n  S + 1 + ⟨n−1⟩ of turns whose Cycle is 16
+> Simple Mult  S + 1 + ⟨n−1⟩ of turns whose Cycle is 16
 >        S + n = time for simple multiplication
 > For simple ~~subtraction~~ Division
 >        S + 2n turns of Cycle 16
