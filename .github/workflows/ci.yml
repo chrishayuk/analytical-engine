@@ -106,6 +106,14 @@ jobs:
           #print axioms Babbage.Mill.multiply_correct
           #print axioms Babbage.Mill.multiply_invariant
           #print axioms Babbage.Mill.multiply_lists
+          #print axioms Babbage.DivNoCarry.row_iter
+          #print axioms Babbage.DivNoCarry.give_off_retain_div
+          #print axioms Babbage.DivNoCarry.subRows_cage
+          #print axioms Babbage.DivNoCarry.subRows_cage_int
+          #print axioms Babbage.DivNoCarry.sub_nocarry_add_nocarry
+          #print axioms Babbage.DivNoCarry.ex_0089
+          #print axioms Babbage.DivNoCarry.ex_0890
+          #print axioms Babbage.DivNoCarry.ex_4000
           LEAN
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           # every theorem printed, and each depends only on standard axioms

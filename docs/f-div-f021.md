@@ -46,3 +46,17 @@ The chart runs 12 bands for a quotient of three figures summing to 3 (S = 3, n =
 ## Final state (not scored)
 
 Quotient register, all 5 cages (two above the headed n, n−1, n−2 assumed): 02010; the last band steps it a cage up, so 201 stands as 2010 (201 × 10, ready for a decimal figure). Remainder: 40000. Divisor retained: 49 on N.o 2, the other wheel at zero. Figures stepped out of a top cage: none. Tooth turns counted: every turn of the divisor's giving and retaining wheels, the remainder, the quotient, and stepping.
+
+## Proved
+
+`formal/Babbage/DivNoCarry.lean` (Lean 4, no `sorry`, standard axioms
+only): a subtraction without carriage followed by the addition of the same
+divisor without carriage restores every cage of the remainder exactly, for
+any alignment offset (`sub_nocarry_add_nocarry`); each cage after the
+subtraction is (aᵢ − bᵢ₋ₖ) mod 10 (`subRows_cage`, `subRows_cage_int`);
+the divisor's giving wheel ends at zero with the retaining wheel holding it
+(`give_off_retain_div`); and the three overshoots of F/021–024 give 06189,
+06990 and 00100 and come back (`ex_0089`, `ex_0890`, `ex_4000`). Not
+modelled: the bands with carriage, the quotient and stepping; the row is
+defined cage by cage, its match with `scripts/f_div.py`'s loop argued, not
+proved.
