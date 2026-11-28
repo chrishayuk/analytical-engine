@@ -12,6 +12,9 @@ unless marked otherwise.
 
 | Date | Where | Primitive | His words |
 |---|---|---|---|
+| 30 Nov 1835 | Vol 2 p 15 | in the mill: division by subtraction repeated until the remainder runs up, then the complement added back (a repetition ended by a result computed inside it) | "In the simplest mode of dividing … subtr. ⟨one from other⟩ and register ditto ditto untill a running up when add complement" |
+| 31 Dec 1835 | Vol 2 p 46 | in the mill: multiplication without table, the multiplier's highest digit conveyed to an apparatus "gathered up", one addition per tooth, until every figure is used | "Step up which conveys highest digit to mult. app.s below / Gather up the mult. wh. below and at each tooth add Mult.d over to Product / Continue untill all the fig of Mult.er are used" |
+| 31 Dec 1835 | Vol 2 p 47 | in the mill: division without table, the same repetition ended by a running up | "Subtract and register in Quot.t Ax. Continue untill a running up occurs when add complement from other Ax." |
 | 1 Mar 1836 | Vol 2 pp 80–81 | a counted repetition ended by a stop on a counting wheel | "The barrel then backs to −1 and steps up again … These alternations are continued q−d times when stop of q−d counting wh." |
 | 7 Mar 1836 | Vol 2 p 84 | a variable count put on an axis, unity subtracted each time, the operation ended by a running up | "When any operation is to be terminated after a given variable number of repetitions, let the number of rep.ns be put on an axis having a carriage connected with it. Then by a register axis subtr.g unity previous to each operation a running up will take place at end and thus the op.n be suspended" |
 | 22 Mar 1836 | Vol 2 p 94 | a choice between two cycles on the sign of a difference | "If in 5 q−p runs up A will be moved and cycle Neg. be put in gear. If it do not run up then A must be thrown out of gear and B into gear." (figure: "Pos. Cyc / q−p > 0", "Neg. Cyc / q−p < 0") |
@@ -67,7 +70,8 @@ would need something not found (N).
 - **Repeat for ever.** S: the card that "always orders the backing". L/023
   never stops of itself; its table ends partway through the fifth
   coefficient.
-- **Stop when the data say so.** In the mill, S: a running up on the sign of
+- **Stop when the data say so.** In the mill, S, from 30 November 1835:
+  division subtracts "untill a running up" (Vol 2 pp 15, 47). Also in the mill, S: a running up on the sign of
   q − p chooses the positive or the negative cycle (22 March 1836). On the
   cards, only the counter's running up ends a repetition. An addition that
   "goes on as long as variables are supplied" (March 1838) ends when the

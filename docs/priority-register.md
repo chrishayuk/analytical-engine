@@ -159,6 +159,19 @@ Evidence in the repository:
 | The first card-level choice on a result | Swade 2017 (19 March 1842); Menabrea 1842; Note G 1843 | (2) | as above | The project's table gives F/227 (April 1842, tests not governing cards) and Menabrea 1842 in print. Swade gives 19 March 1842. The two are close in date, but not reconciled: the 19 March entry has not been read here. |
 | The three March 1836 designs as executable behaviour, with unresolved interfaces refused rather than guessed | none found | (5) | — | No executable model of these Vol II pages was found. |
 
+**Update, 28 November 2026 (after this register was written).** Vol II
+pp 14–15 (30 Nov 1835) and pp 46–47 (31 Dec 1835), read since
+(`sources/notes/next-running-up-1836-1837.md` §3), show division repeating
+a subtraction "untill a running up" in November–December 1835. So
+arithmetic-dependent termination in the mill is earlier than March 1836,
+in the direction of Bromley (1990) and of Bromley (1982, p 212, division as
+the origin of "conditional processes conditioned by events occurring
+during the calculation"). The general observation is prior work; the
+specific dated passages are what this project adds. Bromley's late-1834
+date is still not checked against a primary source. The same pages give,
+for C4, Babbage's description of multiplication without table on 31 Dec
+1835 (p 46), eleven days before F/018: not found in the prior work read.
+
 ## C6. Manuscript discrepancies
 
 Evidence in the repository:
