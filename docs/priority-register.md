@@ -189,6 +189,16 @@ Bromley cites no sheet, and this passage was written about eighteen months
 after the event. The chronology in C5 is not put forward as a first
 occurrence.
 
+**Update, 29 November 2026 (super-barrel survey, `sources/notes/super-barrels-1834-1836.md`;
+`docs/super-barrels.md`).** Bromley's "super barrels" correspond, on a working assumption, to Babbage's
+"G.t Barrel" / "large drum" / "great drum" (the word "super" was not found). The drum deciding "when any
+given operation was to be performed and what quantities were to be concerned" (Vol XIII history) and its
+replacement by cards in mid-1836 (Vol II p 146) are stated; that the replacement was of the drums, the mill
+barrels remaining under the cards, is stated (history image 86). Looping beyond recommencing the whole
+formula, and branching, were **not found at drum level** in the sources read; in those sources both appear
+in the mill barrels from March 1836. Bromley's late-1834 date for looping and branching at the super-barrel
+level is therefore still unsupported by any primary passage found, though not refuted.
+
 ## C6. Manuscript discrepancies
 
 Evidence in the repository:
