@@ -21,6 +21,28 @@ or that his anticipating carriage could read zeros and warnings like this.
 The hard case 4000 − 4900 (top cages equal) is decided: the hundreds cage
 warns and the cages above it stand at 0.
 
+## The archive reading (`sources/notes/overshoot-detection-1834-1836.md`, e2a99af)
+
+**No passage found, 1834 – early 1836, detects an overshoot before the
+borrows are made.** In every source read, the mill learns of it from the
+running up itself, the borrow coming out of the top cage, and repairs it
+afterwards by adding the complement or the divisor back (Vol II p 15, 30 Nov
+1835; p 47, 31 Dec 1835; p 94, 22 Mar 1836). The carriage warning detects one
+wheel passing its own zero during its own motion (Vol XIII, 5 Oct 1835;
+F/033), with carriage a separate stage after (Vol II p 17, 1 Dec 1835). The
+first anticipating carriage found is November 1836 (N/001's draft "By
+Anticip. Wh."; drawing A/040). The nearest page is Vol II p 50 (1 Jan 1836):
+0 − 235 "without Car." (00875) and the pending carriages written "11110" —
+the shape of 4000 − 4900, with no mechanism for reading the pending
+carriages before they are made.
+
+So **H-OD is not supported for January 1836**, and it is not refuted: the
+1834–35 carriage drawings (A/003, A/004, A/006, A/014, A/022) and Vol XIII's
+1834–early 1835 history were not read. The tension stands: the charts of
+13–15 January write "Carriage prevented" in exactly the overshooting bands,
+which a mill that learns of the overshoot only from a running up during
+carriage could not do — unless the charts were written knowing the result.
+
 ```
 H-OD against the true comparison, 200000 random pairs of five-figure numbers (biased to equal leading figures and long chains): 200000 agree
   04000 − 04900: wheels 00100, warnings at cages [2], H-OD overshoot = True, true = True
