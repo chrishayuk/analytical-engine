@@ -21,6 +21,23 @@ or that his anticipating carriage could read zeros and warnings like this.
 The hard case 4000 − 4900 (top cages equal) is decided: the hundreds cage
 warns and the cages above it stand at 0.
 
+## Proved (29 Nov 2026)
+
+`formal/Babbage/Overshoot.lean` (no `sorry`, standard axioms only):
+`overshoot_iff` — for wheels of n cages with figures 0–9, the decision from
+local state (borrow recursion bor₀ = false, borᵢ₊₁ = gᵢ ∨ (pᵢ ∧ borᵢ), with gᵢ a
+warning and pᵢ a cage at 0 and unwarned after the subtraction without
+carriage) is true exactly when the minuend is less than the subtrahend;
+`overshootTop_eq` — the form used in `scripts/f_overshoot.py` is the same
+decision; `no_overshoot_exact` — executing the borrows gives the exact
+difference when there is no overshoot, and the tens' complement with one
+borrow out of the top when there is; `subRows_eq_subFig` links the figures to
+DivNoCarry's nine rows (offset 0 only); five cases by computation, among
+them 04000 − 04900. **What it does not show:** that Babbage's mill decided
+this way; warnings are defined from the figures, not from tooth turns; a
+round of borrowing is cage by cage, its match with a sequential loop
+argued, not proved.
+
 ## The archive reading (`sources/notes/overshoot-detection-1834-1836.md`, e2a99af)
 
 **No passage found, 1834 – early 1836, detects an overshoot before the

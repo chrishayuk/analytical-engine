@@ -114,6 +114,18 @@ jobs:
           #print axioms Babbage.DivNoCarry.ex_0089
           #print axioms Babbage.DivNoCarry.ex_0890
           #print axioms Babbage.DivNoCarry.ex_4000
+          #print axioms Babbage.Overshoot.chain_iff
+          #print axioms Babbage.Overshoot.overshootTop_eq
+          #print axioms Babbage.Overshoot.overshoot_iff
+          #print axioms Babbage.Overshoot.overshootTop_iff
+          #print axioms Babbage.Overshoot.subRows_eq_subFig
+          #print axioms Babbage.Overshoot.borrowCarriage_spec
+          #print axioms Babbage.Overshoot.no_overshoot_exact
+          #print axioms Babbage.Overshoot.ex_04000
+          #print axioms Babbage.Overshoot.ex_09889
+          #print axioms Babbage.Overshoot.ex_00089
+          #print axioms Babbage.Overshoot.ex_50000
+          #print axioms Babbage.Overshoot.ex_10000
           LEAN
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           # every theorem printed, and each depends only on standard axioms
