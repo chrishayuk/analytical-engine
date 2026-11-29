@@ -58,6 +58,26 @@ with the images in a second, independent AI reading, also unchecked by a person.
 | Why the drums were given up | no reason or loss stated in pp 122–145; p 129's sizing (800 inches of studs for 200 operations on four variables) fits the cards' stated gain, "extent of formulae … almost unbounded", but Babbage draws no conclusion on the page | NF (reason); I (extent) | Vol II p 129; history image 86 |
 | "One great wheel" (p 65) | not described; "central wheel(s)" in these months is the store–mill transfer path (pp 93, 108, 120, 130); p 128's arms from a centre carry no text | NF | — |
 
+## 1d. The general arrangements, July 1835 – March 1836 (`sources/notes/general-arrangements-drums-1835-1836.md`)
+
+Read 29 Nov 2026 by an AI agent, unchecked by a person (A/027's title re-cropped and compared in a second AI
+reading). **None of the five sheets shows the great drum, the store drums or the mill drums.**
+
+| Sheet | Date | What is drawn | Drum |
+|---|---|---|---|
+| A/018 (`212/665`) | 4 July 1835 | plans of axes with transfer cases: "N.o 1&3 Give off", "Rec.d Add.n", "Suffer Sub.n" | NF |
+| A/019 (`212/666`) | 4 July 1835 | the same kind of plan; selection by height ("↑.5 gears with 3 & 4 / ↑1.0 gears with 3, 4 & f.") | NF |
+| A/020 (`212/668`) | 27 and 31 July 1835 | Sketch 7* and Sketch 8, Fig. 2: mill parts only ("Multiplier or M Dividend", "Carr.e for Table", "Registering Axis", "Stepping axis A′"); the central circle empty | NF |
+| A/026 (`212/674`) | 11 Dec 1835 | "Give off from Store." / "Give off from Mill."; three mill groups with unlabelled radial rectangles | NF |
+| A/027 (`212/675`) | designed 18 Jan, drawn 7 Mar 1836 | five mill groups A–E; later "Count.g F. wheels" [?F.] in the mill and "Method of Stepping Designed 9 April 1836" | NF |
+
+All five are plans (views from above). A drum "under the engine" (Vol II p 65) would lie below the central circle
+and need not appear in a plan, so the absence is **weak evidence**: it neither supports nor contradicts
+reading B or Bromley's looping and branching. The only counting device drawn is the mill's counting wheels
+(A/027); what they connect to is not drawn. `212/676`, filed as a second image of A/027, is a different sheet:
+"28 … Superposition of Motion. 16 March 1836" (A/028). The gap that remains is an elevation or section of the
+engine, or a drawing of a drum; none of A/018–A/035 is catalogued as one.
+
 ## 2. Against Bromley (1990, p 76)
 
 - "directed by 'super' barrels that initiated transfers … and started the sequences of operations of
