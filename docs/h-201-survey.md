@@ -22,9 +22,9 @@ The headline count is not reported without it. No recurrence of 1028, 9889, 4060
 occurs once, as the tail of 043201 in a signed addition of 1839. New
 readings: F/021's cover says **"Divide 9889 by 49"**; F/026's cover gives
 no radicand. A worked root pasted on F/007 (April 1835) is a largest case:
-root 999999, nine subtractions at every figure. So in 1835 Babbage did
-choose at least one test operand for what it makes the machine do, but by
-a different criterion from 2, 0, 1.
+root 999999, nine subtractions at every figure. If it was chosen as a test
+(not established; corrected in the audit, §3.8), it was by a different
+criterion from 2, 0, 1.
 
 ## 0. Sources and method
 
@@ -272,10 +272,10 @@ hypothesis. **A sample this small cannot establish intention**, and the
 contrast is confounded with date. Two plain negative findings: (a) the
 hand-worked examples are no less "complete" than chance would make them;
 (b) the one other early example of a deliberately constructed test operand,
-the root 999999 pasted on F/007 (April 1835), was chosen for the opposite
-property: the largest repetition at every figure, with no 0 and no 1.
-Babbage did choose test operands for what they would make the machine do at
-least once. That he chose 201 to exercise 2, 0 and 1 is consistent with the
+the root 999999 pasted on F/007 (April 1835), has the opposite property:
+the largest repetition at every figure, with no 0 and no 1. [Corrected in
+the audit, §3.8: that it was chosen for that property is not established;
+this section first said it was.] That he chose 201 to exercise 2, 0 and 1 is consistent with the
 evidence but not shown.
 
 ### 3.8 Audit (29 Nov 2026): sensitivity to what is admitted

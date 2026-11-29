@@ -43,8 +43,9 @@ H-OD decision, and the cost of a feel against a tooth is unknown.
    The quoted passage therefore needs an equality rule it does not state;
    whether Babbage's working had one is not known from it.
 2. **The charts' intermediate states identify subtraction without carriage.**
-   Of the 11 states F/021–024 write for 9889 ÷ 49, `prevent` writes 11, in
-   order. `restore` writes 8: its three overshoots leave the tens'
+   Of the 11 states F/021–024 write for 9889 ÷ 49 up to the last restore
+   (the chart's twelfth band, a final step to 40000, is not compared),
+   `prevent` writes 11, in order. `restore` writes 8: its three overshoots leave the tens'
    complement (95189, 95990, 99100), where the chart writes the wheels after
    a subtraction without carriage (06189, 06990, 00100). `feel` writes 5 of
    the 11 and nothing else: it never subtracts in vain, so the chart's

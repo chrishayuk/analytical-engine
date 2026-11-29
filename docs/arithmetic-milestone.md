@@ -28,8 +28,8 @@ The chart cases, by computation in Lean:
 | Operation | Babbage's example | Result | Chart states reproduced (Python) |
 |---|---|---|---|
 | Multiplication | 1028 × 201 (F/018–019) | 206628 | 5 of 5 products (4 from the marks, the 5th from band 6's words) |
-| Division | 9889 ÷ 49 (F/021–024) | 201, remainder 40 (standing as 04000) | 11 of 11 bands |
-| Square root | √40601 (F/026–029) | 201, remainder 200 (standing as 020000) | 11 of 11 bands |
+| Division | 9889 ÷ 49 (F/021–024) | 201, remainder 40 (standing as 04000) | 11 of 11 states compared (the chart's 12th band, a final step to 40000, is not compared; `f-div-f021.md` reproduces all 12 remainders) |
+| Square root | √40601 (F/026–029) | 201, remainder 200 (standing as 020000) | 11 of 11 scored states |
 
 ## 2. What this is evidence of, and what it is not
 
