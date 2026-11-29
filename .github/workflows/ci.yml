@@ -138,6 +138,13 @@ jobs:
           #print axioms Babbage.SRT.isqrt_spec
           #print axioms Babbage.SRT.ex_div_9889
           #print axioms Babbage.SRT.ex_sqrt_40601
+          #print axioms Babbage.Drum.trace_equiv_from
+          #print axioms Babbage.Drum.trace_equiv
+          #print axioms Babbage.Drum.out_equiv
+          #print axioms Babbage.Drum.err_equiv
+          #print axioms Babbage.Drum.cards_never_halt
+          #print axioms Babbage.Drum.cards_not_halts
+          #print axioms Babbage.Drum.empty_idle
           LEAN
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           # every theorem printed, and each depends only on standard axioms

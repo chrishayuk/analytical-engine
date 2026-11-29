@@ -14,3 +14,4 @@ import Babbage.Mill
 import Babbage.DivNoCarry
 import Babbage.Overshoot
 import Babbage.SRT
+import Babbage.Drum

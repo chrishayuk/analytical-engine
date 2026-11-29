@@ -144,10 +144,20 @@ Vol II p 148), `multiply-table-1836` (a repeated addition in each pass). What th
 - **Sequential execution is a modelling restriction** (from "before proceeding to another operation",
   p 120), not a finding that no machinery worked concurrently.
 
-**Trace equivalence.** The equality of `drums-1836-03` and `cards-1836` is shown on examples above and
-holds by construction (the media differ only in capacity). A general proof, of an independently defined
-drum machine against the Lean card machine, is in progress (`formal/Babbage/Drum.lean`); until it
-builds, the equality is by construction and by example only.
+**Trace equivalence, proved** (`formal/Babbage/Drum.lean`, no sorry; axioms `propext`, `Quot.sound`).
+A drum machine is defined on its own terms, not through the card machine: a list of steps (operation,
+repeated operation, result), a position, a store and the results given off; each move does the step at
+the position and moves on one place, and after the last step goes back to 0; an impossible operation is
+an error. The first cards are `Machine.lean`'s card machine on the same steps followed by one card that
+backs to the first. `trace_equiv`: for every list of steps, every arithmetic, every store and every n,
+the cards after n + ⌊n / L⌋ cards (one return card per completed cycle) stand where the drum stands after
+n moves, with the same store and the same results in the same order, or have both erred
+(`out_equiv`, `err_equiv` state the two halves). `cards_not_halts` and `drum_never_halts`: neither ever
+halts; `empty_idle`: an empty drum stands still. **Not proved:** anything about the historical machinery;
+that the sources are complete (readings B and C lie outside both models); capacity; that `src/drum.rs`
+implements these Lean models; and `Machine.lean`'s idealisations (one destination per operation, no
+letters) apply. The proof makes the equality general for these two models; it is still the sources'
+semantics that make them the same.
 
 **What this shows and does not.** On the semantics the sources state, the change from drums to cards in
 mid-1836 did not change what could be ordered at the application level; it changed capacity, setting and
@@ -204,6 +214,5 @@ variable" is a July 1835 plan, under drum control. No date the repository relies
 
 Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. In progress: the card
 sets of 31 July 1836 (`sources/notes/card-sets-july-1836.md`), the general arrangements A/018–A/020,
-A/026, A/027 (`sources/notes/general-arrangements-drums-1835-1836.md`), and the Lean trace equivalence.
-Then: the July 1836 configuration in `sketch.rs` and separation witnesses between the dated
+A/026, A/027 (`sources/notes/general-arrangements-drums-1835-1836.md`), Then: the July 1836 configuration in `sketch.rs` and separation witnesses between the dated
 architectures; then the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
