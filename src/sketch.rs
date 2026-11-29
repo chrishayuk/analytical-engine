@@ -598,11 +598,22 @@ pub fn run(c: &Config, d: &Deck) -> Result<Outcome, String> {
 /// ends the run with the store as it stands (Model D), instead of an error.
 pub fn run_model(c: &Config, d: &Deck, trap: bool) -> Result<Outcome, String> {
     accepts(c, d)?;
+    let (o, r) = run_partial(c, d, trap);
+    r.map(|_| o)
+}
+
+/// As `run_model` for a deck the configuration accepts, but keeping what the
+/// run did before an error (results given off, store, counts) beside the
+/// error itself.
+pub fn run_partial(_c: &Config, d: &Deck, trap: bool) -> (Outcome, Result<(), String>) {
     let mut store: BTreeMap<usize, Value> = d.store.iter().cloned().collect();
     // A count on the wheels is a whole number ≥ 1, as a combinatorial card
     // gives it; the Lean model holds the wheels as a natural number.
     if let Some(w) = d.wheels.filter(|&w| w < 1) {
-        return Err(format!("a count of {w} on the wheels before the first card"));
+        return (
+            Outcome::default(),
+            Err(format!("a count of {w} on the wheels before the first card")),
+        );
     }
     let mut wheels: Option<i64> = d.wheels;
     let mut o = Outcome::default();
@@ -675,16 +686,20 @@ pub fn run_model(c: &Config, d: &Deck, trap: bool) -> Result<Outcome, String> {
                     Ok(v) => v,
                     Err(e) => break Err(format!("{at}: {e}")),
                 };
-                let mut x = get(&store, *col);
+                let mut x = Ok(get(&store, *col));
                 for _ in 0..n {
                     // A repeated operation that fails is an error in every
                     // model: the traps of Trap.lean are operation cards only.
-                    x = match arith(*op, &x, &bv) {
-                        Ok(v) => v,
-                        Err(e) => return Err(format!("{at}: {e}")),
-                    };
+                    x = x.and_then(|x| arith(*op, &x, &bv)).map_err(|e| format!("{at}: {e}"));
+                    if x.is_err() {
+                        break;
+                    }
                     *o.mill.entry(op.sign()).or_default() += 1;
                 }
+                let x = match x {
+                    Ok(x) => x,
+                    Err(e) => break Err(e),
+                };
                 store.insert(*col, x);
                 pc += 1;
             }
@@ -744,7 +759,7 @@ pub fn run_model(c: &Config, d: &Deck, trap: bool) -> Result<Outcome, String> {
         }
     };
     o.store = store;
-    result.map(|_| o)
+    (o, result)
 }
 
 /// Whether the outcome is what the deck expects; each failure, if not.

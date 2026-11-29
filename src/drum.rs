@@ -31,18 +31,30 @@
 //! together within a step).
 //!
 //! How a run ends is kept in three kinds (`Ending`): it never halts of itself;
-//! it is stopped from outside after so many results or cards (an observation
+//! it is stopped from outside after so many results or steps (an observation
 //! limit, not a mechanism: how Babbage's runs stopped is not found); or an
-//! operation the mill cannot do fails it. The `Trap halts` of `sketch.rs`
-//! (Model D, a project assumption) is not used here.
+//! operation the mill cannot do fails it, and what the run gave off before
+//! the failure is kept. The `Trap halts` of `sketch.rs` (Model D, a project
+//! assumption) is not used here. Steps are counted without the return to the
+//! first step, which is the drum's backing, not a step of the formula; the
+//! returns are counted apart, as completed cycles.
 //!
-//! Capacity is kept apart from what can be ordered. `store_drum_load` counts,
-//! for each variable, the studs one cycle needs on the store drums, as Vol II
-//! p 129 (June 1836) counts them ("one set of studs for giving off / one —
-//! receiving"); `fits` compares that with a supposed number of operations per
-//! variable (Babbage's "Sup. 200 operations on each variable" is a supposition,
-//! not a design figure). Cards have no such limit in the model ("The extent of
-//! formulae is almost unbounded", history image 86).
+//! Capacity is kept apart from what can be ordered, and only one part of it is
+//! modelled. `store_drum_load` counts, for each variable, the studs one cycle
+//! needs on the store drums, as Vol II p 129 (June 1836) counts them ("one set
+//! of studs for giving off / one — receiving"); `fits_store_drums` compares
+//! that with a supposed number per variable (Babbage's "Sup. 200 operations on
+//! each variable" is a supposition, not a design figure). This is the store
+//! drums only: the mill drums, the great drum of 1835, and the capacity of the
+//! drum system as a whole are not modelled, and no source read gives them.
+//! Cards have no such limit in the model ("The extent of formulae is almost
+//! unbounded", history image 86).
+//!
+//! The media of July 1835 and February 1836 order the same decks here, as do
+//! those of March 1836 and the first cards. Both equalities are consequences
+//! of the present reading of the sources (the media are given the same rules
+//! because the pages read describe the same cycle), not established
+//! historical equivalences.
 //!
 //! The first cards (30 June – 10 July 1836) are given the same semantics,
 //! because that is what their sources say: "a substitute for the Drums"
@@ -61,7 +73,7 @@
 //! which is the drum's (and the first cards') recommencing, not a backing card
 //! of 1837.
 
-use crate::sketch::{run_model, Card, Config, Deck, Outcome, Src};
+use crate::sketch::{run_partial, Card, Config, Deck, Outcome, Src};
 use std::collections::BTreeMap;
 
 pub struct Medium {
@@ -130,9 +142,15 @@ pub const MEDIA: &[Medium] = &[
 ];
 
 pub const DRUM_DECKS: &[(&str, &str)] = &[
-    ("drum-differences-1835", include_str!("../control/drum/differences-1835.txt")),
+    (
+        "drum-differences-1835",
+        include_str!("../control/drum/differences-1835.txt"),
+    ),
     ("drum-iterate-1836", include_str!("../control/drum/iterate-1836.txt")),
-    ("drum-multiply-table-1836", include_str!("../control/drum/multiply-table-1836.txt")),
+    (
+        "drum-multiply-table-1836",
+        include_str!("../control/drum/multiply-table-1836.txt"),
+    ),
 ];
 
 /// Whether the medium can order every card the deck uses; the first it cannot,
@@ -163,14 +181,36 @@ pub fn accepts(m: &Medium, d: &Deck) -> Result<(), String> {
     Ok(())
 }
 
-/// Run the deck as a recommencing cycle. It never ends of itself: the outcome
-/// is stopped from outside (the deck's `Stop`, or the default limit of cards),
-/// or failed by an operation the mill cannot do. `Err` is a refusal: the
-/// medium cannot order the deck.
-pub fn run(m: &Medium, d: &Deck) -> Result<(Outcome, Ending), String> {
+/// A run of a deck under a medium.
+pub struct DrumRun {
+    /// Results given off, store, mill counts: up to the stop, or up to the
+    /// failure.
+    pub outcome: Outcome,
+    pub ending: Ending,
+    /// Steps of the formula taken, the returns to the first step not counted.
+    pub steps: usize,
+    /// Returns to the first step: completed cycles.
+    pub cycles: usize,
+}
+
+/// Run the deck as a recommencing cycle. It never ends of itself: the run is
+/// stopped from outside (the deck's `Stop`, counted in results or in steps of
+/// the formula, or the default limit of steps), or failed by an operation the
+/// mill cannot do. `Err` is a refusal: the medium cannot order the deck.
+pub fn run(m: &Medium, d: &Deck) -> Result<DrumRun, String> {
     accepts(m, d)?;
+    let len = d.cards.len();
     let mut cards = d.cards.clone();
-    cards.push(Card::Back { to: 0, label: "recommence".into(), counted: false });
+    cards.push(Card::Back {
+        to: 0,
+        label: "recommence".into(),
+        counted: false,
+    });
+    // The host counts the return as a card: n steps of the formula are
+    // n + ⌊n / L⌋ cards (formal/Babbage/Drum.lean, `trace_equiv`). The limit is
+    // given in steps, so it is converted: after n steps, every cycle completed
+    // by them has had its return.
+    let stop_cards = d.stop_cards.saturating_add(d.stop_cards / len);
     let cycle = Deck {
         name: d.name.clone(),
         title: d.title.clone(),
@@ -179,7 +219,7 @@ pub fn run(m: &Medium, d: &Deck) -> Result<(Outcome, Ending), String> {
         rows: d.rows.clone(),
         wheels: None,
         stop_results: d.stop_results,
-        stop_cards: d.stop_cards,
+        stop_cards,
         trap: false,
         expect: d.expect.clone(),
         cards,
@@ -198,15 +238,27 @@ pub fn run(m: &Medium, d: &Deck) -> Result<(Outcome, Ending), String> {
         cond_skip: false,
         found: true,
     };
-    match run_model(&host, &cycle, false) {
-        Err(e) => Ok((Outcome::default(), Ending::Failed(e))),
-        Ok(o) => {
-            // the return to card 0 is the cycle, so the run cannot pass its last card
-            assert!(!o.halted && o.trapped.is_none(), "a recommencing cycle halted");
-            let why = o.stopped.clone().unwrap_or_else(|| "stopped".into());
-            Ok((o, Ending::Stopped(why)))
+    let (outcome, r) = run_partial(&host, &cycle, false);
+    // the return to card 0 is the cycle, so the run cannot pass its last card
+    assert!(
+        !outcome.halted && outcome.trapped.is_none(),
+        "a recommencing cycle halted"
+    );
+    let cycles = outcome.backings;
+    let steps = outcome.cards - cycles;
+    let ending = match r {
+        Err(e) => Ending::Failed(e),
+        Ok(()) if d.stop_results.is_some_and(|n| outcome.results.len() >= n) => {
+            Ending::Stopped(format!("stopped after {} results", outcome.results.len()))
         }
-    }
+        Ok(()) => Ending::Stopped(format!("stopped after {steps} steps")),
+    };
+    Ok(DrumRun {
+        outcome,
+        ending,
+        steps,
+        cycles,
+    })
 }
 
 /// Studs needed on the store drums for one cycle, by variable: one for each
@@ -242,12 +294,20 @@ pub fn store_drum_load(d: &Deck) -> BTreeMap<usize, usize> {
     load
 }
 
-/// Whether the deck fits a medium that holds `per_variable` studs for each
-/// variable: the variables that do not fit, if not. Cards always fit.
-pub fn fits(m: &Medium, d: &Deck, per_variable: usize) -> Result<(), Vec<(usize, usize)>> {
+/// Whether the deck's store-drum studs fit `per_variable` studs for each
+/// variable: the variables that do not fit, if not. Cards always fit. The
+/// mill drums and the drum system as a whole are not checked.
+pub fn fits_store_drums(m: &Medium, d: &Deck, per_variable: usize) -> Result<(), Vec<(usize, usize)>> {
     if m.capacity == Capacity::Unbounded {
         return Ok(());
     }
-    let over: Vec<_> = store_drum_load(d).into_iter().filter(|&(_, n)| n > per_variable).collect();
-    if over.is_empty() { Ok(()) } else { Err(over) }
+    let over: Vec<_> = store_drum_load(d)
+        .into_iter()
+        .filter(|&(_, n)| n > per_variable)
+        .collect();
+    if over.is_empty() {
+        Ok(())
+    } else {
+        Err(over)
+    }
 }

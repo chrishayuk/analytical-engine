@@ -125,22 +125,28 @@ Decks: `differences-1835` (x³ by differences, the job of Vol XIII p 138), `iter
 Vol II p 148), `multiply-table-1836` (a repeated addition in each pass). What the tests pin
 (`cargo test --test drum`):
 
-- **Same decks, same results.** `drum-1835` and `drums-1836-02` accept the same decks; `drums-1836-03`
+- **Same decks, same results — under the present reading.** `drum-1835` and `drums-1836-02` accept the
+  same decks; `drums-1836-03`
   and `cards-1836` accept the same decks with the same results and endings, over the drum decks and the
   whole card suite (`docs/expressiveness.md`). The March 1836 media add only the repeated operation, a
-  mill ability.
+  mill ability. Both equalities follow from giving the media the same rules, because the pages read
+  describe the same cycle; they are not established historical equivalences.
 - **What they refuse.** Every refused deck of the card suite needs a backing card (repeating part of the
   sequence: card sets passing different numbers of times are described **from 31 July 1836**, Vol II
   pp 178–179), a combinatorial card (a computed count, December 1837), or a course chosen by a result of
   the mill (the published accounts, 1842–43).
 - **Endings, in three kinds.** A run never ends of itself; it is **stopped from outside** after so many
-  results or cards (an observation limit of the model, not a mechanism: how Babbage's runs stopped is
-  not found); or it **fails** on an operation the mill cannot do (division by zero). A refusal (the
-  medium cannot order the deck) is not a run. The project's Model D trap (`Trap halts`) is not used.
-- **Capacity apart from expressiveness.** `store_drum_load` counts, per variable, the studs one cycle
-  needs on the store drums, as p 129 counts them (a stud for each giving off and each receiving); `fits`
-  checks a deck against a supposed number per variable. Whether a deck can be ordered never depends on
-  it; cards always fit.
+  results or steps (an observation limit of the model, not a mechanism: how Babbage's runs stopped is
+  not found); or it **fails** on an operation the mill cannot do (division by zero), **keeping the results
+  given off before the failure**. A refusal (the medium cannot order the deck) is not a run. The
+  project's Model D trap (`Trap halts`) is not used. Steps of the formula are counted without the return
+  to the first step, which is counted apart as a completed cycle (n steps are n + ⌊n / L⌋ cards of the
+  host machine, as `trace_equiv` states).
+- **Capacity apart from expressiveness, and only in part.** `store_drum_load` counts, per variable, the
+  studs one cycle needs on the **store drums**, as p 129 counts them (a stud for each giving off and each
+  receiving); `fits_store_drums` checks a deck against a supposed number per variable. That is not the
+  capacity of the drum system: the mill drums and the great drum of 1835 are not modelled, and no source
+  read gives their extent. Whether a deck can be ordered never depends on it; cards always fit.
 - **Sequential execution is a modelling restriction** (from "before proceeding to another operation",
   p 120), not a finding that no machinery worked concurrently.
 
@@ -167,6 +173,23 @@ cycle. It does not exclude (B) or (C): a drum ability not described on any page 
 the model. The first change in kind found on cards is the card sets of 31 July 1836, a month after the
 proposal (being reconstructed: `sources/notes/card-sets-july-1836.md`). Bromley's looping and branching
 remain unfound at drum level; his account is not shown wrong (he cites no sheet).
+
+### Three kinds of difference (for the comparisons to come)
+
+| What is shown | What it establishes |
+|---|---|
+| An earlier configuration refuses a particular deck | a difference of instruction set |
+| An earlier configuration needs a longer deck for the same results | a difference of program size |
+| No deck of the earlier configuration computes the same function | a difference of expressiveness |
+
+The refusals above are of the first kind only. A fixed count of repetition written into the cards can be
+unrolled into a longer fixed sequence (the second kind). A count that changes from pass to pass, or is
+computed, may be of the third kind; that is the question for the card sets of 31 July 1836 ("The first
+set passes once and backs — It then passes twice / thrice times / four"), to be settled once their
+semantics are read: whether they make an existing computation shorter to write, or compute something the
+March 1836 drums cannot. The mill's repetition of one operation a number of times taken from the store
+(7 March 1836, one reading of `docs/semantics.md` rule 3a) already varies work from pass to pass, so the
+comparison must be made against `drums-1836-03` under both readings of where its count comes from.
 
 ### 5a. The June 1836 sizing (Vol II p 129): an illustration, not a cause
 
