@@ -112,10 +112,11 @@ engine, or a drawing of a drum; none of A/018–A/035 is catalogued as one.
 
 ## 4. Gaps (next reading)
 
-Read: Vol XIII pp 136–151; Vol II pp 64–67, 120–148 at full resolution and pp 68–119 at overview; A/021
-and A/033 at overview, A/035 in part. Still unread: **A/018–A/020, A/026, A/027** (Sketches 5, 7, 7*,
-10*, 11, July 1835 – early 1836, the most likely to draw the drum "under the engine"; about 400 tiles
-each); the right half of A/035 and the pencil strip of A/033; pencil notes on Vol II pp 122, 140, 142,
+Read: Vol XIII pp 136–151; Vol II pp 64–67, 120–148 at full resolution and pp 68–119 at overview; A/018–A/020,
+A/026, A/027 (§1d, no drum drawn); A/021 and A/033 at overview, A/035 in part. Still unread: an elevation
+or section of the engine, or a drawing of a drum, if one exists (a catalogue search beyond A/035 and in
+other series); the July 1836 notations F/061x–F/063x (which may decide between the sets and the lever);
+the right half of A/035 and the pencil strip of A/033; pencil notes on Vol II pp 122, 140, 142,
 144; Vol XIII image 90 right page; N/001's pencil draft; Bromley 1987 and his 1980 reports
 (unavailable). Uncertain words for a person: p 128 "[?barrel]" and its interlined line; p 129
 "[?surface]", "[?axis]", "[?rings]", "[?ht]". Side finding, checked (`sources/notes/n003-dating-check.md`): six N/003 entries are
@@ -289,7 +290,7 @@ variable" is a July 1835 plan, under drum control. No date the repository relies
 
 ## 5. Status
 
-Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. In progress: the card
-sets of 31 July 1836 (`sources/notes/card-sets-july-1836.md`), the general arrangements A/018–A/020,
-A/026, A/027 (`sources/notes/general-arrangements-drums-1835-1836.md`). Then: the July 1836 configuration in `sketch.rs` and separation witnesses between the dated
-architectures; then the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
+Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. Done since: the card
+sets of 31 July 1836 read and built (`docs/card-sets-1836.md`), the general arrangements read (§1d).
+Then: an explicit theorem on whether the March 1836 drums, under the store reading and Model D, are
+already general; then the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
