@@ -103,6 +103,40 @@ against each other.
   before recorded" result holds only once the pages they point to have
   been read.
 
+## The mill's arithmetic, 1834 – January 1836 (added 29 Nov 2026)
+
+The history sheets index the machine, not the mill's internal arithmetic,
+and `babbage history` covers only capabilities the Series L programs use.
+The dated passages below, from the history in Vol XIII (written from May
+1836 about 1834–35), the carriage drawings and Vol II, bear on how the mill
+was to end a repeated subtraction and carry. Sources:
+`sources/notes/carriage-drawings-and-chart-method-1834-1836.md` and
+`overshoot-detection-1834-1836.md`. Readings by coding agents.
+
+| Date | Source | What | Kind |
+|---|---|---|---|
+| Sept 1834 (written 21 May 1836) | Vol XIII image 94 | division "by the simple subtraction and feeling wires" | conceived; retrospective |
+| 9 Oct 1834 | A/003, Carriage No 1; image 92 | "hoard the notices of carriages untill ten add.ns and then … add carr. all at once" (warnings held apart from the figure wheels) | designed (drawing) |
+| Oct 1834 (16, 19, 25 Oct; 7 Nov) | image 92; A/004, Carriages No 2–4 | "Plan to make the Eng. foresee that carriage must happen in consequence of carr. to any number of nines and to act upon this at once": **anticipating carriage, as an idea** (previously dated here to Nov 1836, the anticipating wheel) | designed (drawings) |
+| 21 Nov 1834 | N/001 | "Running up" | conceived |
+| Nov – Dec 1834 (written 1836) | Vol XIII image 91 | **feelers compare divisor and dividend from the top figure down, before subtracting**; "If the 1st fig of each are equal feel the 2nd and so on untill an inequality take place" | conceived; a proposal recorded retrospectively |
+| 7 Mar 1835 | Vol XIII p 22; image 89 | "a plan for finding which is largest of two numbers": "B > A b rises / A > B a rises" | conceived (sketch) |
+| Mar 1835 | Vol XIII pp 22–24 | a traced division whose dividend was made by multiplying the chosen quotient (2314 × 436); "The fact of — occurring informs us that 1S has had one subtr. too much" (overshoot learned after) | worked example |
+| 5 Oct 1835 | Vol XIII; F/033 | the carriage warning: a wheel passing its own zero | conceived |
+| 30 Nov – 31 Dec 1835 | Vol II pp 14–15, 46–47 | division: subtract "untill a running up occurs when add complement" (overshoot learned from the running up) | conceived |
+| 1 Jan 1836 | Vol II p 50 | a subtraction written "without Car." with its pending carriages "11110" | worked example |
+| 13, 15 Jan 1836 | F/021–024, F/026–029 | charts of division and square root: "Carriage prevented" on exactly the overshooting subtractions; the states are those of subtraction without carriage | notation |
+| Nov 1836 | N/001 ("By Anticip. Wh."); A/040 | the anticipating wheel | designed |
+
+What this changes: anticipation of carriage is an idea of October 1834,
+not of November 1836; a comparison of the two numbers before subtracting
+is proposed in late 1834 and again sketched in March 1835; and yet the
+procedure written in late 1835 and the January 1836 charts subtract first
+and undo the overshoot. The order of the documents is not a demonstrated
+line of development, and nothing here says why the approach changed
+(`f-comparator-1834.md` measures the three ways in one model, without
+attributing motives).
+
 ## Not settled
 
 - The history sheets are Babbage's own summary, written up later. The

@@ -172,6 +172,23 @@ date is still not checked against a primary source. The same pages give,
 for C4, Babbage's description of multiplication without table on 31 Dec
 1835 (p 46), eleven days before F/018: not found in the prior work read.
 
+**Update, 29 November 2026 (second archive reading,
+`sources/notes/carriage-drawings-and-chart-method-1834-1836.md`, 6ef26b3).**
+Babbage's own history (Vol XIII, image 91, written from May 1836) records
+that in November–December 1834 he proposed "that feelers should try the
+1st fig. both of Div.r and dividend if the former were smallest subtract
+… if the latter advance one fig to the right … If the 1st fig of each are
+equal feel the 2nd and so on untill an inequality take place". That is a
+sequence of mill actions chosen by an arithmetic comparison, proposed in
+late 1834, and it is the first primary passage found that is consistent
+with Bromley's (1990, p 76) late-1834 date for "alternate sequences
+dependent on arithmetic results". It is a proposal recorded
+retrospectively, not a drawing, and it is a comparison before subtraction,
+not a running up. The tension recorded above is reduced, not resolved:
+Bromley cites no sheet, and this passage was written about eighteen months
+after the event. The chronology in C5 is not put forward as a first
+occurrence.
+
 ## C6. Manuscript discrepancies
 
 Evidence in the repository:
@@ -187,6 +204,32 @@ Evidence in the repository:
 | L/017's lost Q0 and the radius-vector programs run strictly; the 49 statements with candidate causes | none found | (5) | — | Not located in Rojas 2017, 2023 or 2024, Bromley 1982 or 1990, or the Plan 28 blog. Rojas 2021 was not read (section 9). |
 | F/020's block 3 repeats block 2 | none found | (5) | — | No reading of F/020 was found anywhere (C4). |
 | Vol II p 93's cycle sketches are p 94 showing through | — | **not a discovery about the manuscript** | — | This corrects the project's own earlier transcription (`sketchbooks-control.md`). It was found by re-reading at full resolution, not by execution. It should not be listed as a manuscript discrepancy. |
+
+## C7. Division and square root without table (F/021–029, January 1836): the shared loop, overshoot, and the 1834 comparison
+
+Added 29 November 2026. Evidence in the repository:
+- `docs/f-div-track.md`, `f-div-f021.md`, `f-srt.md`, `f-overshoot-hypothesis.md`,
+  `f-comparator-1834.md`, `arithmetic-milestone.md`;
+- `scripts/f_div.py`, `f_srt.py`, `f_overshoot.py`, `f_compare.py`;
+- `formal/Babbage/DivNoCarry.lean`, `Overshoot.lean`, `SRT.lean` (accepted at 1809fcc);
+- `sources/notes/overshoot-detection-1834-1836.md`,
+  `carriage-drawings-and-chart-method-1834-1836.md`.
+
+No new search of the literature was made for this section; it is set
+against the sources already read for C4 and C5 (Bromley 1982 in full,
+Bromley 1990 searched, the Plan 28 blog, the SMG records).
+
+| Claim | Prior work found | Class | Exact quotation and reference | What remains possibly distinct |
+|---|---|---|---|---|
+| Division by repeated subtraction, the quotient digit decided by events during the calculation | Bromley 1982 | (1) | p 212: "An examination of the tentative processes involved in the determination of the quotient digits first led Babbage to a clear understanding of conditional processes conditioned by events occurring during the calculation." | Established in general. |
+| Comparison of divisor and dividend, figure by figure from the top, before subtracting (Nov–Dec 1834) | Babbage, Vol XIII history image 91 (primary) | (1) primary source | quoted in C5's update above | The passage as read here; whether it is discussed in Bromley 1987 or in his 1980 reports is unknown (section 9). |
+| Foreseeing carriage through a chain of nines (Oct 1834), the idea behind anticipating carriage | Babbage, Vol XIII history image 92; A/004 (primary). Anticipating carriage itself is widely described | (1) for the mechanism in general | image 92: "Plan to make the Eng. foresee that carriage must happen in consequence of carr. to any number of nines and to act upon this at once" | The date October 1834 for the idea, read from the history and A/004, against the anticipating wheel of November 1836 (N/001, A/040). Secondary datings of the idea were not checked. |
+| A decoding of F/021–024 and F/026–029, band by band (11 of 11 each) | none found | (5) | — | Not located. Bromley 1982 cites only F/074–107; no reading of the January 1836 division or root sheets was found (C4). |
+| "Carriage prevented" exactly on the overshooting subtractions (12 of 12), and that the intermediate states are those of subtraction without carriage (not a trace of compare-first, nor of subtract-with-carriage then restore) | none found | (5) | — | Not located. |
+| One subtract / test / carry-or-restore loop for division and square root, differing only in the subtrahend and its advance | none found for the 1836 sheets | (5) | — | Not located in what was read; Bromley's account is of the 1838 design (section 0). |
+| H-OD (decision from warnings and zeros) | none found | (5) | — | **This project's hypothesis**; not a claim about Babbage. Its proof (`Overshoot.overshoot_iff`) is standard borrow-lookahead mathematics, which is not claimed. |
+| Machine-checked correctness of division and square root controllers at tooth/cage level, conditional on H-OD | none found | (5) | — | As C4: no formal verification of a Babbage arithmetic mechanism was found (section 8). The mathematics proved is elementary; what may be distinct is its application to these sheets. |
+| The three ways of stopping a figure measured on the same wheels | none found | (5) | — | Measured trade-offs of this model only; not attributed to Babbage's motives. |
 
 ## 8. Formal work, emulators and simulators
 
@@ -316,6 +359,12 @@ the search shows is narrower.
   conflicts with the project's "nothing before 7 March 1836" within the
   pages read, and must be resolved before the chronology is put forward.
   Swade (2017) already draws the mill-level against user-level distinction.
+- **C7.** (added 29 Nov 2026) Quotient digits decided by events during
+  the calculation are Bromley's (1982). Babbage's own late-1834 proposal to
+  compare before subtracting is primary-source material, consistent with
+  Bromley's late-1834 dating; no secondary discussion of it was checked.
+  No decoding of F/021–029 and no formal verification were found. H-OD is
+  the project's hypothesis and is not attributed to Babbage.
 - **C6.** The program discrepancies found by execution were not found in
   the work read, but Rojas (2021) was not read. The p 93 show-through
   corrects the project's own transcription and is not a manuscript

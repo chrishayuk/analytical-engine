@@ -15,7 +15,10 @@ p 20, Dec 1835, by its working; written by Babbage, with a slip, as "11225", whi
 against 1 of 6 among worked examples of 3 or more figures) but it rests on
 two observations. A Fisher exact test gives p ≈ 0.11, and the hypothesis
 was formed after seeing those two, so **the sample cannot establish
-intention**. No recurrence of 1028, 9889, 40601 or 1021 was found; 201
+intention**. **Sensitivity (audit, §3.8):** the root 999999 pasted on F/007's
+cover is a negative case whose admission to the mechanical side is
+undetermined; admitted, the mechanical count is **2 of 3** and p ≈ 0.29.
+The headline count is not reported without it. No recurrence of 1028, 9889, 40601 or 1021 was found; 201
 occurs once, as the tail of 043201 in a signed addition of 1839. New
 readings: F/021's cover says **"Divide 9889 by 49"**; F/026's cover gives
 no radicand. A worked root pasted on F/007 (April 1835) is a largest case:
@@ -163,15 +166,23 @@ the hand-worked examples.
 ### 3.1 Units of count (confounds 3 and 4)
 
 - **The January 1836 cluster counts once.** Rows 9, 10, 11 share the
-  controlling figures 201. The division and the root are evidently **made
-  backwards from 201** (9889 = 49 × 201 + 40; 40601 = 201² + 200), so they
-  are one choice, not three. Counted as one example, "J".
+  controlling figures 201 and fall within five days (11–15 Jan 1836), so
+  they are not independent observations of how operands were chosen.
+  Counted as one example, "J". (The reason is the shared result and dates,
+  not how the operands were made.) The division's and the root's operands
+  are **consistent with** having been made backwards from 201 (9889 =
+  49 × 201 + 40; 40601 = 201² + 200), but that arithmetic holds for any
+  division or root whose result is 201 and does not show how Babbage
+  selected them. Babbage did make a traced division's dividend by
+  multiplying a chosen quotient first in March 1835 (2314 × 436 = 1008904,
+  Vol XIII pp 22–24; `sources/notes/carriage-drawings-and-chart-method-1834-1836.md`),
+  which shows the practice existed, not that it was used in January 1836.
 - **Copies count once.** F/019's cover repeats F/018's "1028 × 201";
   "12·3 × 34·5" repeats "123 × 345" (row 4); F/022–024 and F/027–029
   continue the same runs.
-- **Constructed operands.** Constructed backwards from a chosen answer: J
-  (two of its three), and row 3a (a perfect square, 999999², the final
-  remainder exactly 0). Possibly constructed for their figures: row 5's
+- **Constructed operands.** Possibly constructed backwards from a chosen
+  answer: J (two of its three; see above), and row 3a (a perfect square,
+  999999², the final remainder exactly 0, if the inferred radicand is right). Possibly constructed for their figures: row 5's
   dividend 1012345 (a run 1 0 1 2 3 4 5) [?], row 18's 9864 (exactly
   4 × 2466) [?]. Construction fits a deliberate test and convenience
   alike; it is not used as evidence either way.
@@ -266,6 +277,68 @@ property: the largest repetition at every figure, with no 0 and no 1.
 Babbage did choose test operands for what they would make the machine do at
 least once. That he chose 201 to exercise 2, 0 and 1 is consistent with the
 evidence but not shown.
+
+### 3.8 Audit (29 Nov 2026): sensitivity to what is admitted
+
+**The root 999999 (row 3a) and its admission status.** It was counted
+above on the hand-worked side. Its status is **undetermined**, and it is
+the one example that fails the predicted pattern, so it must not be left
+out of the mechanical side without an independent reason. For admitting it
+as a mechanical observation: it is pasted on the cover of a mechanical
+notation of the same operation (F/007, "Ex.ⁿ of Sq.ʳ Root", 8 April 1835)
+and dated within the same weeks (the catalogue's F.7/[2], 14 April 1835),
+so it may be the example the chart was drawn for. Against: it is a hand
+working by subtraction of odd numbers, not a chart; F/007's own operand was
+not read, so whether the chart uses 999999 is unknown; its root and
+radicand are **inferred** from the visible part (the start of the working
+is not on the part read). Neither reason is decisive, so both counts are
+reported. A third reading, dropping it altogether, is shown for
+completeness; there is no independent reason to prefer it.
+
+| Variant (controlling numbers of 3 or more figures) | Mechanical | Hand-worked | Fisher, one-sided | Chance expectation, mechanical |
+|---|---|---|---|---|
+| As in §3.3 (999999 hand-worked; row 5 by its working, 10225) | 2 / 2 | 1 / 6 | 0.11 | 0.11 |
+| Row 5 as Babbage wrote it (11225) | 2 / 2 | 0 / 6 | 0.04 | 0.11 |
+| **999999 admitted as mechanical** | **2 / 3** | 1 / 5 | **0.29** | 0.29 |
+| 999999 mechanical, row 5 as written | 2 / 3 | 0 / 5 | 0.11 | 0.29 |
+| 999999 dropped | 2 / 2 | 1 / 5 | 0.14 | 0.11 |
+
+(Chance expectation: the sum over the mechanical examples of the §3.3 rate
+for their length, 0.036 + 0.077, + 0.176 for a six-figure root.) No variant
+is evidence of intention: the one with the smallest p (0.04) counts a slip
+of Babbage's pen against the arithmetic of his own working and keeps
+999999 off the mechanical side, two choices that both favour the
+hypothesis; and every p here is for a hypothesis formed after its two
+supporting observations were seen.
+
+**Two test strategies, not one, in what is known.** Of the mechanical-side
+examples with known operands, 1021 and 201 have controlling figures mixing
+0, 1 and a figure > 1 (repetition skipped, taken once, taken more than
+once); 999999 takes the **maximum** repetition at every figure. If any of
+these was chosen as a test, they test different things: varied control
+paths, and the largest repetition. Whether either was chosen as a test is
+not established (§3.7, §6).
+
+### 3.9 Limitations of the corpus
+
+- **Corpus.** Two (or three) independent mechanical examples. The tables of
+  F/034 onward, of F/003–010 and of F/015–016 were not read for operands;
+  only the title region of each cover was fetched. The hand-worked side is
+  the Scribbling Book pages read for other questions (carriage, running up,
+  control), so worked numbers on pages read only in preview may be missing.
+- **Exposure.** The hypothesis was formed after F/018–029 were decoded; the
+  §3.1 prediction was written before the survey but after its two
+  supporting observations. No count here is a blind test.
+- **Date.** Every mechanical example with known operands is from April 1835
+  – January 1836; the hand-worked examples run to 1839. The contrast is also
+  a contrast of date and of design (§3.5).
+- **Operation.** Multiplication is the only operation with independent
+  examples on both sides (2 of 2 against 0 of 2); the January cluster counts
+  under one operation though it spans three (§3.4).
+- **Length.** Controlled only by the random-figure model of §3.3, which is
+  not how a person picks numbers.
+- **Readings.** All by coding agents from images; row 5's written figure,
+  row 12's roles and row 20's multiplier are uncertain (§7).
 
 ## 4. Recurrences of 201, 1028, 9889, 49, 40601, 1021 outside the January 1836 sheets
 

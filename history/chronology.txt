@@ -49,6 +49,7 @@ input | conceived | 1837-09-07 | BAB/N/004 | related | Proposed to use number ca
 input | conceived | 1837-09-13 | BAB/N/004 | related | Giving off from fig. cards to fig whs Vol [?3] p [?93] . Vol 3 p 98 [13]
 
 loop | conceived | 1834-11-21 | BAB/N/001 | related | Running up 21
+loop | conceived | 1834-11 | BAB/S/1/13 Vol XIII history image 91 (written from May 1836) | related | feelers should try the 1st fig. both of Div.r and dividend if the former were smallest subtract and proceed as before if the latter advance one fig to the right
 loop | conceived | 1836-03-07 | BAB/N/003 | related | Running up applied to order any Opn 7
 loop | conceived | 1836-03-01 | BAB/S/1/02 pp 80–81 | related | The barrel then backs to −1 and steps up again … These alternations are continued q−d times when stop of q−d counting wh.
 loop | conceived | 1836-03-07 | BAB/N/003 | direct | To repeat an Opn any variable No of times . Vol 2 p 84 7
