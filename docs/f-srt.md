@@ -2,6 +2,18 @@
 
 Generated from `python3 scripts/f_srt.py`. **A computational hypothesis**: its decision rule is H-OD, which the sources of 1834 – early 1836 do not support (`f-overshoot-hypothesis.md`). What it shows: one subtract / test / carry-or-restore loop generates every band of F/021–024 and of F/026–029, the operations differing only in the subtrahend (the divisor; an odd-number wheel D) and in how it advances (the divisor fixed while the remainder steps up; the root's subtrahend coming down a cage as the remainder steps up). The number of figures and the first alignment are supplied.
 
+**Audit (29 Nov 2026).** The first run of this controller had two errors of
+mine, both fixed before the result above: the random checker compared the
+remainder without undoing the steps' scaling (all but 421 of 3000 failed),
+and the square root's subtrahend was not moved down a cage at each new
+figure (7 of 11 chart bands). Since then: figures that would leave the
+wheels, a zero divisor and a result figure above 9 are refused rather than
+dropped; the checker requires the scaled remainder to be exact (nothing
+below the scale); the chart comparison reports the sequence length; and
+boundary cases are run separately (below). Operations here are cage by
+cage, not tooth by tooth: tooth-level behaviour of the same primitives is in
+`scripts/f_div.py`, `f_control.py` and `formal/Babbage/DivNoCarry.lean`.
+
 ```
 Division, 9889 ÷ 49 (F/021–024): three figures, first subtrahend at cage 2
   subtract 4900                                04989  chart 04989 ✓
@@ -15,7 +27,7 @@ Division, 9889 ÷ 49 (F/021–024): three figures, first subtrahend at cage 2
   subtract 4900                                04000  chart 04000 ✓
   subtract 4900, carriage prevented            00100  chart 00100 ✓
   return the subtrahend, without carriage      04000  chart 04000 ✓
-  bands 11 (chart: 11 after the first band's start), quotient [2, 0, 1], remainder 04000; agree with the chart 11 of 11
+  bands 11 (chart 11), quotient [2, 0, 1], remainder 04000; agree with the chart 11 of 11
 
 Square root of 40601 (F/026–029): three figures, first subtrahend at cage 4
   subtract 10000                               030601  chart 030601 ✓
@@ -29,7 +41,25 @@ Square root of 40601 (F/026–029): three figures, first subtrahend at cage 4
   subtract 40100                               020000  chart 020000 ✓
   subtract 40300, carriage prevented           080700  chart 080700 ✓
   return the subtrahend, without carriage      020000  chart 020000 ✓
-  bands 11, root [2, 0, 1], remainder 020000; agree with the chart 11 of 11
+  bands 11 (chart 11), root [2, 0, 1], remainder 020000; agree with the chart 11 of 11
+
+Boundaries (each must be refused or exact):
+  divisor zero: refused (division by zero: the subtraction would never overshoot)
+  dividend wider than the wheels: refused (123456 does not fit 5 cages)
+  alignment too low (a figure > 9): refused (result figure 1 would exceed 9: the alignment supplied is too low)
+  step out of the top: refused (stepping up would carry the figure 2 out of the top cage)
+  subtrahend above the top: refused (subtrahend figure 9 at cage 5 is above the top cage 4)
+  0 ÷ 7: 0 r 0
+  6 ÷ 7: 0 r 6
+  7 ÷ 7: 1 r 0
+  99 ÷ 1: 99 r 0
+  1000 ÷ 999: 1 r 1
+  √0: 0 r 0
+  √1: 1 r 0
+  √4: 2 r 0
+  √99: 9 r 18
+  √100: 10 r 0
+  √99999999: 9999 r 19998
 
 Random operands (seed 1836), checked afterwards by host arithmetic: 3000 of 3000 correct
 ```

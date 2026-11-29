@@ -32,9 +32,17 @@ Addition of 1 / of 4 / 01 / 001" and "Subtract 3 / 03 / 001" words, not a decode
 mechanism. Figures are handled cage by cage; carriage is executed only on "carry".
 Host arithmetic is used only by the checker.
 
+Level of detail: operations are cage by cage (a subtrahend's figure applied to a
+cage at once, a borrow passed at once), not tooth by tooth as in scripts/f_div.py
+and f_control.py; tooth-level behaviour of the same primitives is in those files
+and in formal/Babbage/DivNoCarry.lean. Figures that would leave the wheels, a
+divisor of zero, and a result figure above 9 (an alignment supplied too low) are
+refused, not silently handled.
+
   python3 scripts/f_srt.py              the two chart cases, band by band, and the checks
 """
 
+import math
 import random
 import sys
 from pathlib import Path
@@ -51,12 +59,21 @@ def show(w):
     return "".join(map(str, reversed(w)))
 
 
+class Capacity(ValueError):
+    """A figure would be lost above the top cage, or a result figure would exceed 9."""
+
+
 def place(num_figs, offset, cages):
-    """A subtrahend's figures placed with its lowest figure at cage `offset`."""
+    """A subtrahend's figures placed with its lowest figure at cage `offset`. A nonzero figure that
+    would fall outside the wheels is refused, not dropped."""
+    if offset < 0:
+        raise Capacity(f"offset {offset} below the lowest cage")
     w = [0] * cages
     for i, f in enumerate(num_figs):
         if i + offset < cages:
             w[i + offset] = f
+        elif f:
+            raise Capacity(f"subtrahend figure {f} at cage {i + offset} is above the top cage {cages - 1}")
     return w
 
 
@@ -81,6 +98,9 @@ def add_nocarry(w, sub):
 
 
 def step_up(w):
+    """One cage up. A nonzero top figure would leave the wheels: refused."""
+    if w[-1]:
+        raise Capacity(f"stepping up would carry the figure {w[-1]} out of the top cage")
     return [0] + w[:-1]
 
 
@@ -112,6 +132,10 @@ def wheel_dec(d):
 def run(op, start, divisor=None, figures=None, offset=None, cages=6):
     """op 'div' or 'sqrt'. start: the dividend or radicand (figures as written).
     figures: how many figures of the result; offset: the cage of the first subtrahend's lowest figure."""
+    if op == "div" and int(divisor) == 0:
+        raise ValueError("division by zero: the subtraction would never overshoot")
+    if len(str(start)) > cages:
+        raise Capacity(f"{start} does not fit {cages} cages")
     R = figs(start, cages)
     D = figs(divisor, cages) if op == "div" else figs(1, cages)
     result = []
@@ -129,6 +153,8 @@ def run(op, start, divisor=None, figures=None, offset=None, cages=6):
                 break
             R = carry_borrows(after, warn)
             digit += 1
+            if digit > 9:
+                raise Capacity(f"result figure {k + 1} would exceed 9: the alignment supplied is too low")
             bands.append(("subtract " + show(sub).lstrip("0"), show(R)))
             if op == "sqrt":
                 D = wheel_inc(D, 2)
@@ -162,8 +188,9 @@ def check_random(n=3000, seed=1836):
             cages = qq + 2
             res, R, _ = run("div", a, d, figures=figures, offset=figures - 1, cages=cages)
             got_q = int("".join(map(str, res)))
-            got_r = int(show(R)) // 10 ** (figures - 1)
-            if got_q != a // d or got_r != a % d:
+            scaled = int(show(R))
+            got_r, lost = divmod(scaled, 10 ** (figures - 1))
+            if got_q != a // d or lost or got_r != a % d:
                 bad.append(("div", a, d, got_q, got_r))
         else:
             x = rng.randint(0, 10 ** rng.randint(1, 8))
@@ -171,8 +198,9 @@ def check_random(n=3000, seed=1836):
             cages = 2 * pairs + 3
             res, R, _ = run("sqrt", x, figures=pairs, offset=2 * (pairs - 1), cages=cages)
             root = int("".join(map(str, res)))
-            import math
-            if root != math.isqrt(x) or int(show(R)) // 10 ** (pairs - 1) != x - root * root:
+            scaled = int(show(R))
+            rem, lost = divmod(scaled, 10 ** (pairs - 1))
+            if root != math.isqrt(x) or lost or rem != x - root * root:
                 bad.append(("sqrt", x, root, show(R)))
     return n, bad
 
@@ -183,15 +211,43 @@ if __name__ == "__main__":
     got = [b[1] for b in bands]
     for (what, val), rec in zip(bands, CHART_DIV + [None] * 9):
         print(f"  {what:<44} {val}  {'chart ' + rec + (' ✓' if rec == val else ' ✗') if rec else ''}")
-    print(f"  bands {len(bands)} (chart: 11 after the first band's start), quotient {res}, remainder {show(R)};"
-          f" agree with the chart {sum(a == b for a, b in zip(got, CHART_DIV))} of {len(CHART_DIV)}")
+    print(f"  bands {len(bands)} (chart {len(CHART_DIV)}), quotient {res}, remainder {show(R)};"
+          f" agree with the chart {sum(a == b for a, b in zip(got, CHART_DIV))} of {len(CHART_DIV)}"
+          f"{'' if len(got) == len(CHART_DIV) else ' — LENGTHS DIFFER'}")
     print("\nSquare root of 40601 (F/026–029): three figures, first subtrahend at cage 4")
     res, R, bands = run("sqrt", 40601, figures=3, offset=4, cages=6)
     got = [b[1] for b in bands]
     for (what, val), rec in zip(bands, CHART_SQRT + [None] * 9):
         print(f"  {what:<44} {val}  {'chart ' + rec + (' ✓' if rec == val else ' ✗') if rec else ''}")
-    print(f"  bands {len(bands)}, root {res}, remainder {show(R)};"
-          f" agree with the chart {sum(a == b for a, b in zip(got, CHART_SQRT))} of {len(CHART_SQRT)}")
+    print(f"  bands {len(bands)} (chart {len(CHART_SQRT)}), root {res}, remainder {show(R)};"
+          f" agree with the chart {sum(a == b for a, b in zip(got, CHART_SQRT))} of {len(CHART_SQRT)}"
+          f"{'' if len(got) == len(CHART_SQRT) else ' — LENGTHS DIFFER'}")
+    print("\nBoundaries (each must be refused or exact):")
+    for label, call in [
+        ("divisor zero", lambda: run("div", 100, 0, figures=1, offset=0, cages=5)),
+        ("dividend wider than the wheels", lambda: run("div", 123456, 7, figures=6, offset=5, cages=5)),
+        ("alignment too low (a figure > 9)", lambda: run("div", 990, 1, figures=1, offset=0, cages=5)),
+        ("step out of the top", lambda: run("div", 90000, 7, figures=5, offset=4, cages=5)),
+        ("subtrahend above the top", lambda: run("div", 5, 99999, figures=1, offset=1, cages=5)),
+    ]:
+        try:
+            r = call()
+            print(f"  {label}: ran, result {r[0]}")
+        except (ValueError, Capacity) as e:
+            print(f"  {label}: refused ({e})")
+    for a_, d_ in [(0, 7), (6, 7), (7, 7), (99, 1), (1000, 999)]:
+        p, qq = len(str(d_)), len(str(a_))
+        figures = max(qq - p + 1, 1)
+        res, R, _ = run("div", a_, d_, figures=figures, offset=figures - 1, cages=qq + 2)
+        q_ = int("".join(map(str, res)))
+        rem, lost = divmod(int(show(R)), 10 ** (figures - 1))
+        print(f"  {a_} ÷ {d_}: {q_} r {rem}{'' if (q_, rem, lost) == (a_ // d_, a_ % d_, 0) else '  WRONG'}")
+    for x in [0, 1, 4, 99, 100, 10 ** 8 - 1]:
+        pairs = (len(str(x)) + 1) // 2
+        res, R, _ = run("sqrt", x, figures=pairs, offset=2 * (pairs - 1), cages=2 * pairs + 3)
+        root = int("".join(map(str, res)))
+        rem, lost = divmod(int(show(R)), 10 ** (pairs - 1))
+        print(f"  √{x}: {root} r {rem}{'' if (root, rem, lost) == (math.isqrt(x), x - math.isqrt(x) ** 2, 0) else '  WRONG'}")
     n, bad = check_random()
     print(f"\nRandom operands (seed 1836), checked afterwards by host arithmetic: {n - len(bad)} of {n} correct"
           + (f"; first failures {bad[:3]}" if bad else ""))
