@@ -1,0 +1,45 @@
+% No 5 (BAB/F/064x, "31 July 1836 / To page 178 / No 5"): the development of
+% a series, B = Aa, C = Ba + Ab, D = Ca + Bb + Ac, E = Da + Cb + Bc + Ad
+% (F/067x), by one first set of 9 cards that "passes once and backs — It then
+% passes twice / thrice times / four" (Vol II p 179), with the 2nd and 3rd
+% sets "one before the other" (p 178) giving the great-letter column each pass
+% needs. Configuration 1836-07 (candidate S of
+% sources/notes/card-sets-july-1836.md). Readings unchecked by a person.
+%
+% Columns: v1 C.A (the great letter held over from the pass before), v2 Comp2
+% (the letter just given off), v3 the unlabelled column, v4 the mill; the great
+% letters G1, G2, G3, G4 in v10, v12, v14, v16 (G1 the newest; G_k holds A at
+% the start of calculation k); the small letters a, b, c, d in v11, v13, v15,
+% v17. The complement transfers of No 5's rows 2 and 7-9 are written as plain
+% transfers (the note: "Their meaning beyond that is not needed here").
+Deck no5-1836-07
+Title "No 5: B = Aa, C = Ba + Ab, D = Ca + Bb + Ac, E = Da + Cb + Bc + Ad, by sets of cards"
+Letters A a b c d
+Store v1 = A, v11 = a, v13 = b, v15 = c, v17 = d
+Expect halts
+Expect count 4
+Expect results A a, A a a + A b, A a a a + 2 A a b + A c, A a a a a + 3 A a a b + A b b + 2 A a c + A d
+First set
++ v1 0 > @k      % 1  (No 5 row 1) A, held over, into G_k: first pass only ("A⌐")
++ @g 0 > v2      % 2  (row 3) G_j given off to Comp2
+× @g 0 > @g      % 3  (row 3) G_j left at 0: "the zero marked at 3" (pass 1), the 0 of "0/B in 12 & … 21" (later passes)
+× v2 @s > v4     % 4  (rows 2-4) G_j times the small letter of the pass, in the mill
++ v10 v4 > v10   % 5  (rows 4-5) G1 receives the running sum
++ v1 0 > @h      % 6  (row 6) G_j receives the great letter of the pass before: the B of "0/B in … 15 … 24"; later passes only
++ v2 0 > v3      % 7  (row 7) the letter to the unlabelled column
++ v3 0 > v1      % 8  (row 8) and on to C.A, held for the next pass
+result @r        % 9  the coefficient, given off at the last pass (MC: No 5 writes no printing order)
+Second set
+% one card a calculation, in position at its first pass; G_k, G1 and a
+k=v10 g=v10 s=v11 r=v10 end
+k=v12 g=v10 s=v11
+k=v14 g=v10 s=v11
+k=v16 g=v10 s=v11
+Third set
+% one card for each 2nd, 3rd, … pass; it does not recede
+g=v12 s=v13 h=v12 r=v10 end
+g=v12 s=v13 h=v12
+g=v14 s=v15 h=v14 r=v10 end
+g=v12 s=v13 h=v12
+g=v14 s=v15 h=v14
+g=v16 s=v17 h=v16 r=v10 end

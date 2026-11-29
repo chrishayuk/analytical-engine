@@ -4,6 +4,7 @@
 //! is checked against what the machine does.
 
 pub mod algebra;
+pub mod cardsets;
 pub mod corpus;
 pub mod difftest;
 pub mod drum;

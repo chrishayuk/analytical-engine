@@ -145,6 +145,17 @@ jobs:
           #print axioms Babbage.Drum.cards_never_halt
           #print axioms Babbage.Drum.cards_not_halts
           #print axioms Babbage.Drum.empty_idle
+          #print axioms Babbage.CardSets.unroll_equiv_from
+          #print axioms Babbage.CardSets.unroll_equiv
+          #print axioms Babbage.CardSets.unroll_halts
+          #print axioms Babbage.CardSets.unroll_accepted
+          #print axioms Babbage.CardSets.lever_unroll
+          #print axioms Babbage.CardSets.sets_unroll
+          #print axioms Babbage.CardSets.lever_reaches
+          #print axioms Babbage.CardSets.window_computed
+          #print axioms Babbage.CardSets.run_local
+          #print axioms Babbage.CardSets.window_not_computed
+          #print axioms Babbage.CardSets.window_not_drum
           LEAN
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           # every theorem printed, and each depends only on standard axioms

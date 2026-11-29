@@ -198,6 +198,16 @@ finite run unrolls to a straight-line deck of m·K(K+1)/2 cards (argued, not pro
 the gain is of **program size and addressing**, not yet shown of expressiveness. That is to be tested against
 `drums-1836-03` under both readings of where its repetition count comes from.
 
+**Built and compared, 29 Nov 2026** (`docs/card-sets-1836.md`; `src/cardsets.rs`, `tests/cardsets.rs`,
+`formal/Babbage/CardSets.lean`). Candidate S is `1836-07`, candidate L is `1836-07-L`; both reproduce
+No 5 card for card. Against `drums-1836-03` and `cards-1836`: a difference of instruction set (tested) and
+of program size (tested; the unrolling into m·K(K+1)/2 card times proved in Lean). On candidate S there is
+**no** difference of expressiveness (every run unrolls, proved, under both readings of rule 3a). On candidate
+L there is one, **for the whole store taken as the input** only: the lever reads a window of columns that
+grows without bound, and no deck of the drums or of any configuration of `Machine.lean` does
+(`window_not_computed`, proved); for inputs in fixed columns none is shown, and No 5 itself has a fixed drum
+deck (tested).
+
 ### Three kinds of difference (for the comparisons to come)
 
 | What is shown | What it establishes |

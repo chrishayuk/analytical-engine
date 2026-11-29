@@ -1,0 +1,32 @@
+% No 5 (BAB/F/064x) by the alternative of p 178: "the first card or rather the
+% plate with holes which pushes the card must have a lever behind it which at
+% each backing advances laterally one hole … making it alternately received on
+% each variable … appropriated to the great letters". Configuration 1836-07-L
+% (candidate L of sources/notes/card-sets-july-1836.md: L1, L-d(ii), L-e, all
+% modelling choices). The same first set and columns as no5-1836-07.txt. The
+% lever's schedule never ends: the table runs on, its windows of great and
+% small letters unbounded (the great letters in even columns from v10, the
+% small in odd from v11, so they never meet), and is stopped from outside.
+Deck no5-lever
+Title "No 5's series, endless, by the lever"
+Letters A a b c d e f
+Store v1 = A, v11 = a, v13 = b, v15 = c, v17 = d, v19 = e, v21 = f
+Stop 6 results
+Expect endless
+Expect results A a, A a a + A b, A a a a + 2 A a b + A c, A a a a a + 3 A a a b + A b b + 2 A a c + A d
+First set
++ v1 0 > @k      % 1  A into G_k, first pass only
++ @g 0 > v2      % 2  G_j given off
+× @g 0 > @g      % 3  G_j left at 0
+× v2 @s > v4     % 4  G_j times s_j
++ v10 v4 > v10   % 5  G1 receives the running sum
++ v1 0 > @h      % 6  G_j receives the letter of the pass before, later passes only
++ v2 0 > v3      % 7
++ v3 0 > v1      % 8
+result @r        % 9  at the last pass (the stop at hole k)
+Lever
+@k = v10 + 2 k first
+@g = v10 + 2 j
+@s = v11 + 2 j
+@h = v10 + 2 j later
+@r = v10 fixed last

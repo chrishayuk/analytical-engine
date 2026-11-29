@@ -1,0 +1,27 @@
+% No 5's series with four small letters a, b, c, d, as the drums of 1835-1836
+% (and the first cards) could order it: a fixed cycle that forms the next
+% coefficient from a window of four great letters, a·G1 + b·G2 + c·G3 + d·G4,
+% and shifts the window. It is not on any page: it is the comparison deck for
+% docs/card-sets-1836.md. With these four letters it gives the same table as
+% no5-1836-07 and no5-lever (higher small letters zero), in 12 cards a
+% coefficient against 9k for the k-th.
+Deck no5-recurrence-1835
+Title "No 5's series as a fixed recommencing cycle, four small letters"
+Letters A a b c d
+Store v10 = A, v11 = a, v13 = b, v15 = c, v17 = d
+Stop 6 results
+Expect endless
+Expect results A a, A a a + A b, A a a a + 2 A a b + A c, A a a a a + 3 A a a b + A b b + 2 A a c + A d
+Cards
+× v11 v10 > v5
+× v13 v12 > v4
++ v5 v4 > v5
+× v15 v14 > v4
++ v5 v4 > v5
+× v17 v16 > v4
++ v5 v4 > v5
++ v14 0 > v16
++ v12 0 > v14
++ v10 0 > v12
++ v5 0 > v10
+result v10

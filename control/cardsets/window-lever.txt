@@ -1,0 +1,17 @@
+% The smallest deck of the lever: one card, a result given off from the column
+% the lever points at. Calculation k passes k times, so the table is the
+% store's window read out ever wider: v100; v100, v101; v100, v101, v102; …
+% It is the witness of formal/Babbage/CardSets.lean (`window_not_computed`):
+% for every column from v100 on, some result depends on it, and no deck of the
+% drums, the first cards or the card machine of 1836-1843 reads more columns
+% than it names.
+Deck window-lever
+Title "The store's window, read out ever wider, by the lever"
+Store v100 = 1, v101 = 2, v102 = 3, v103 = 4
+Stop 10 results
+Expect endless
+Expect results 1, 1, 2, 1, 2, 3, 1, 2, 3, 4
+First set
+result @w
+Lever
+@w = v100 j
