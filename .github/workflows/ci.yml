@@ -175,10 +175,15 @@ jobs:
           #print axioms Babbage.dbl_halts
           #print axioms Babbage.no_two_pow_1836
           #print axioms Babbage.sep_numcards
+          #print axioms Babbage.tower_halts_dbl
           #print axioms Babbage.no_tet_1836
           #print axioms Babbage.sep_store
           #print axioms Babbage.sets_no_two_pow
           #print axioms Babbage.sets_no_tet
+          #print axioms Babbage.no_tet_1836_wheels_only
+          #print axioms Babbage.sep_wheels_only
+          #print axioms Babbage.sets_no_tet_wheels_only
+          #print axioms Babbage.no_two_pow_1837_empty
           #print axioms Babbage.CardSets.unroll_constReps
           #print axioms Babbage.CardSets.lever_constReps
           #print axioms Babbage.CardSets.lever_in_1836

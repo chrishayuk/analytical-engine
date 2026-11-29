@@ -16,10 +16,12 @@ from them.
 an ending, rule 14a). Numbers are any `Arith` with a `Sized` size; the
 separations are for whole numbers (`intArith`, size `natAbs`). The input n is
 placed before the first card (rule 15): in fixed store columns and, where the
-configuration has them, on the combinatorial wheels. The initial states
-`dblInit n` (n in v0, 1 in v1, n on the wheels) and `towerInit n` (1 in v1, n
-on the wheels; `GrowthStore.lean`) are given to both decks; a 1836 deck has no
-card that reads the wheels, so for it they are only extra room.
+configuration has them, on the combinatorial wheels. Both separations use one
+initial state, `dblInit n` (n in v0, 1 in v1, n on the wheels, every other
+column 0), given alike to the deck of December 1837 and to the 1836 deck (and,
+as its store, to the run of the card sets). A 1836 deck has no card that reads
+the wheels, so it sees n through v0 only; the 1837 witnesses read n from the
+wheels and ignore v0.
 
 **Bounds** (`fwd_bound`: a run in which every card goes on to the next card
 passes each card at most once, so a halting run applies the one-card bound at
@@ -48,12 +50,20 @@ most L times):
   accepted by `c1836` with `ConstReps` gives 2ⁿ among its results, on halting,
   from `dblInit n` for every n ≥ 1 (`no_two_pow_1836`).
 * `sep_store` (counts from the store allowed, in both): `towerDeck` (December
-  1837) halts from `towerInit n` with 2↑↑n for every n ≥ 1 (`tower_halts`);
-  no deck accepted by `c1836` does (`no_tet_1836`), whatever its counts.
+  1837) halts from `dblInit n` with the single result 2↑↑n for every n ≥ 1
+  (`tower_halts_dbl`); no deck accepted by `c1836` gives 2↑↑n among its
+  results, on halting, from `dblInit n` for every n ≥ 1 (`no_tet_1836`),
+  whatever its counts.
 * `sets_no_two_pow`, `sets_no_tet`: so no run of a fixed number of passes of
-  the card sets of July 1836 gives those functions either.
+  the card sets of July 1836 gives those functions either, started with the
+  store of `dblInit n`.
+* `sep_wheels_only`, `no_tet_1836_wheels_only`, `sets_no_tet_wheels_only`: the
+  earlier form, from `towerInit n` (n on the wheels and in no column). The 1836
+  side never sees n there, so these show a difference of input access only.
 
-**What the separations rest on.** The input n on the wheels. With the input
+**What the separations rest on.** The input n on the wheels as well as in v0.
+The three input conventions (store only; store and wheels; wheels only) are
+set out in `docs/card-sets-1836.md` §3.6.1. With the input
 in store columns only (wheels empty), December 1837 obeys the same bounds
 (`empty37_le_pow`, `empty37_le_tw`), so under that convention these bounds do
 not separate it from a straight-line deck. And the 1836-07 runs are cut after a
@@ -379,6 +389,18 @@ theorem dblInit_inv (K n : Nat) : Inv intArith intSized K (n + (K + 2)) (dblInit
   wheels := by simp [dblInit]
   out := by simp [dblInit]
 
+/-- **December 1837, counts from the store**: `towerDeck` halts from `dblInit n`
+(n in v0 and on the wheels, 1 in v1) with the single result 2↑↑n, for every
+n ≥ 1. The deck reads n from the wheels and never reads v0 (it uses v1 and v3
+only), so this is `tower_halts` from the store of `dblInit n`. -/
+theorem tower_halts_dbl (n : Nat) (hn : 1 ≤ n) :
+    ∃ k st' wh, run intArith towerDeck k (dblInit n) =
+      .halt ⟨6, st', wh, [((tet n : Nat) : Int)]⟩ := by
+  obtain ⟨w, rfl⟩ : ∃ w, n = w + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨k, st', wh, h⟩ := loop w 1 (dblInit (w + 1)).store [] (by simp [dblInit])
+  have e : dblInit (w + 1) = ⟨0, (dblInit (w + 1)).store, some (w + 1), []⟩ := rfl
+  exact ⟨k, st', wh, by rw [e, tet_eq_exp2]; simpa using h⟩
+
 theorem towerInit_inv' (K n : Nat) : Inv intArith intSized K (n + (K + 2)) (towerInit n) where
   two := by omega
   lits := by omega
@@ -427,16 +449,19 @@ theorem tw_strict : ∀ k x y, x < y → tw k x < tw k y := by
     rw [it_succ', it_succ']
     exact ih _ _ (Nat.pow_lt_pow_right (by omega) h)
 
-/-- **No straight-line deck gives 2↑↑n**, whatever its repetition counts. -/
+/-- **No straight-line deck gives 2↑↑n**, whatever its repetition counts. For
+every deck accepted by `c1836`, there is an n ≥ 1 such that every number it
+gives off, if it halts from `dblInit n` (n in v0 and on the wheels), has size
+less than 2↑↑n. -/
 theorem no_tet_1836 {d : Deck} (hacc : Accepts c1836 d) :
-    ∃ n, 1 ≤ n ∧ ∀ k s', run intArith d k (towerInit n) = .halt s' →
+    ∃ n, 1 ≤ n ∧ ∀ k s', run intArith d k (dblInit n) = .halt s' →
       ∀ v ∈ s'.out, v.natAbs < tet n := by
   let K := ((d.flatMap srcs).map (litSz intSized)).sum
   let J := 3 * d.length
   let Cc := K + 2 + 2 * d.length
   let p := J + 1 + Cc
   refine ⟨J + p + 1, by omega, fun k s' hrun v hv => ?_⟩
-  have h := straight_le_tw intSized hacc (litsLe_exists intSized d) (towerInit_inv' K _) hrun v hv
+  have h := straight_le_tw intSized hacc (litsLe_exists intSized d) (dblInit_inv K _) hrun v hv
   have hp : J + p + 1 + Cc ≤ tw p 1 :=
     Nat.le_trans (by have := two_mul_le_two_pow p; omega) (pow_le_tw p)
   have h3 : tw J (J + p + 1 + Cc) ≤ tw (J + p) 1 := by
@@ -450,16 +475,17 @@ theorem no_tet_1836 {d : Deck} (hacc : Accepts c1836 d) :
 
 /-- **Separation, counts from the store allowed** (rule 3a as `src/sketch.rs`
 reads it, in both configurations). `towerDeck` (December 1837) computes
-n ↦ 2↑↑n (n ≥ 1, n on the wheels, normal halting); no deck accepted by `c1836`
-does. -/
+n ↦ 2↑↑n (n ≥ 1, input in v0 and on the wheels, normal halting); no deck
+accepted by `c1836` does from the same initial state `dblInit n`: for each,
+some n ≥ 1 at which it does not halt with 2↑↑n among its results. -/
 theorem sep_store :
     (Accepts c1837 towerDeck ∧
-      ∀ n, 1 ≤ n → ∃ k st' wh, run intArith towerDeck k (towerInit n) =
+      ∀ n, 1 ≤ n → ∃ k st' wh, run intArith towerDeck k (dblInit n) =
         .halt ⟨6, st', wh, [((tet n : Nat) : Int)]⟩) ∧
     ∀ d, Accepts c1836 d →
-      ¬ ∀ n, 1 ≤ n → ∃ k s', run intArith d k (towerInit n) = .halt s' ∧
+      ¬ ∀ n, 1 ≤ n → ∃ k s', run intArith d k (dblInit n) = .halt s' ∧
         ((tet n : Nat) : Int) ∈ s'.out := by
-  refine ⟨⟨towerDeck_accepted, fun n hn => (tower_halts n hn).2⟩, fun d hacc H => ?_⟩
+  refine ⟨⟨towerDeck_accepted, tower_halts_dbl⟩, fun d hacc H => ?_⟩
   obtain ⟨n, hn, hb⟩ := no_tet_1836 hacc
   obtain ⟨k, s', hr, hm⟩ := H n hn
   have := hb k s' hr _ hm
@@ -479,13 +505,113 @@ theorem sets_no_two_pow {C M : Type} (F : List C) (adv : M → M) (inst : M → 
   obtain ⟨s, hs, hm⟩ := H n hn
   exact ⟨_, _, unroll_halts intArith F adv inst m0 P _ (some n) [] hF s hs, hm⟩
 
-/-- **No fixed number of passes of the card sets gives 2↑↑n**, whatever the counts. -/
+/-- **No fixed number of passes of the card sets gives 2↑↑n**, whatever the
+counts (any mechanism; the store of `dblInit n`, n in v0, as the input). -/
 theorem sets_no_tet {C M : Type} (F : List C) (adv : M → M) (inst : M → C → DStep) (m0 : M)
     (P : Nat) (hF : 0 < F.length) :
-    ¬ ∀ n, 1 ≤ n → ∃ s, prun intArith F adv inst (P * F.length) ⟨m0, 0, (towerInit n).store, []⟩ =
+    ¬ ∀ n, 1 ≤ n → ∃ s, prun intArith F adv inst (P * F.length) ⟨m0, 0, (dblInit n).store, []⟩ =
       some s ∧ ((tet n : Nat) : Int) ∈ s.out := by
   intro H
   refine (sep_store.2 _ (unroll_accepted c1836 F adv inst m0 P)) fun n hn => ?_
+  obtain ⟨s, hs, hm⟩ := H n hn
+  exact ⟨_, _, unroll_halts intArith F adv inst m0 P _ (some n) [] hF s hs, hm⟩
+
+/-! ### Convention (a), stated as a theorem: the input in the store only -/
+
+/-- `dblInit n` with the wheels empty: n in v0, 1 in v1, nothing on the wheels. -/
+def storeInit (n : Nat) : State Int := { dblInit n with wheels := none }
+
+theorem storeInit_inv (K n : Nat) : Inv intArith intSized K (n + (K + 2)) (storeInit n) where
+  two := by omega
+  lits := by omega
+  store := (dblInit_inv K n).store
+  wheels := by simp [storeInit]
+  out := by simp [storeInit, dblInit]
+
+/-- **Store only: December 1837 does not give 2ⁿ either.** No deck accepted by
+`c1837` with counts from number cards halts with 2ⁿ among its results for every
+n ≥ 1 when started from `storeInit n` (n in v0, the wheels empty), under normal
+halting. A consequence of `empty37_le_pow`. It rests on normal halting: under
+Model D, with counts from the store, December 1837 simulates counter machines
+(`trap37_halts`). -/
+theorem no_two_pow_1837_empty {d : Deck} (hacc : Accepts c1837 d) (hc : ConstReps d) :
+    ¬ ∀ n, 1 ≤ n → ∃ k s', run intArith d k (storeInit n) = .halt s' ∧ (2 : Int) ^ n ∈ s'.out := by
+  intro H
+  let K := ((d.flatMap srcs).map (litSz intSized)).sum
+  obtain ⟨n, hn, hlt⟩ := exists_pow_lt_two_pow (K + 2) ((3 ^ (K + 1)) ^ d.length)
+  obtain ⟨k, s', hr, hm⟩ := H n hn
+  have := empty37_le_pow intSized hacc (litsLe_exists intSized d) hc (storeInit_inv K n) rfl rfl hr _ hm
+  have := Nat.lt_of_le_of_lt this hlt
+  simp [intSized, Int.natAbs_pow] at this
+
+end Babbage
+
+/-! ## Input on the wheels only: a difference of input access, not of growth
+
+The results below start from `towerInit n` (`GrowthStore.lean`): 1 in v1, every
+other column 0, n on the combinatorial wheels and in **no** store column. A deck
+accepted by `c1836` has no card that reads the wheels, so from `towerInit n` it
+never sees n: its run is the same for every n. These theorems therefore show
+only that December 1837 can read its control state and 1836 cannot; they say
+nothing about growth. The separation of growth is `sep_store`, from `dblInit n`
+(n also in v0). -/
+
+namespace Babbage
+
+open Babbage.CardSets Babbage.Drum
+
+/-- **Wheels only** (the 1836 deck never sees n). For every deck accepted by
+`c1836`, there is an n ≥ 1 such that every number it gives off, if it halts from
+`towerInit n` (n on the wheels, no column holding n), has size less than 2↑↑n.
+A difference of input access, not of growth. -/
+theorem no_tet_1836_wheels_only {d : Deck} (hacc : Accepts c1836 d) :
+    ∃ n, 1 ≤ n ∧ ∀ k s', run intArith d k (towerInit n) = .halt s' →
+      ∀ v ∈ s'.out, v.natAbs < tet n := by
+  let K := ((d.flatMap srcs).map (litSz intSized)).sum
+  let J := 3 * d.length
+  let Cc := K + 2 + 2 * d.length
+  let p := J + 1 + Cc
+  refine ⟨J + p + 1, by omega, fun k s' hrun v hv => ?_⟩
+  have h := straight_le_tw intSized hacc (litsLe_exists intSized d) (towerInit_inv' K _) hrun v hv
+  have hp : J + p + 1 + Cc ≤ tw p 1 :=
+    Nat.le_trans (by have := two_mul_le_two_pow p; omega) (pow_le_tw p)
+  have h3 : tw J (J + p + 1 + Cc) ≤ tw (J + p) 1 := by
+    rw [← tw_comp]; exact tw_mono J _ _ hp
+  rw [tet_eq_tw]
+  show intSized.sz v < 2 ^ tw (J + p) 1
+  have : intSized.sz v ≤ tw (J + p) 1 := by
+    refine Nat.le_trans h (Nat.le_trans ?_ h3)
+    exact tw_mono J _ _ (by omega)
+  exact Nat.lt_of_le_of_lt this Nat.lt_two_pow_self
+
+/-- **Wheels only** (the earlier form of `sep_store`). `towerDeck` (December
+1837) halts from `towerInit n` (n on the wheels only) with the single result
+2↑↑n for every n ≥ 1; no deck accepted by `c1836` halts from `towerInit n` with
+2↑↑n among its results for every n ≥ 1. The 1836 side never sees n (no 1836
+card reads the wheels), so this shows a difference of input access, not of
+growth. -/
+theorem sep_wheels_only :
+    (Accepts c1837 towerDeck ∧
+      ∀ n, 1 ≤ n → ∃ k st' wh, run intArith towerDeck k (towerInit n) =
+        .halt ⟨6, st', wh, [((tet n : Nat) : Int)]⟩) ∧
+    ∀ d, Accepts c1836 d →
+      ¬ ∀ n, 1 ≤ n → ∃ k s', run intArith d k (towerInit n) = .halt s' ∧
+        ((tet n : Nat) : Int) ∈ s'.out := by
+  refine ⟨⟨towerDeck_accepted, fun n hn => (tower_halts n hn).2⟩, fun d hacc H => ?_⟩
+  obtain ⟨n, hn, hb⟩ := no_tet_1836_wheels_only hacc
+  obtain ⟨k, s', hr, hm⟩ := H n hn
+  have := hb k s' hr _ hm
+  simp at this
+
+/-- **Wheels only**, card sets: no fixed number of passes (any mechanism) gives
+2↑↑n for every n ≥ 1 from the store of `towerInit n`, which does not hold n
+(1 in v1, 0 elsewhere): the run never sees n. A difference of input access. -/
+theorem sets_no_tet_wheels_only {C M : Type} (F : List C) (adv : M → M) (inst : M → C → DStep)
+    (m0 : M) (P : Nat) (hF : 0 < F.length) :
+    ¬ ∀ n, 1 ≤ n → ∃ s, prun intArith F adv inst (P * F.length) ⟨m0, 0, (towerInit n).store, []⟩ =
+      some s ∧ ((tet n : Nat) : Int) ∈ s.out := by
+  intro H
+  refine (sep_wheels_only.2 _ (unroll_accepted c1836 F adv inst m0 P)) fun n hn => ?_
   obtain ⟨s, hs, hm⟩ := H n hn
   exact ⟨_, _, unroll_halts intArith F adv inst m0 P _ (some n) [] hF s hs, hm⟩
 

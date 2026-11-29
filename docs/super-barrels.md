@@ -196,8 +196,11 @@ proposal (being reconstructed: `sources/notes/card-sets-july-1836.md`). Bromley'
 remain unfound at drum level; his account is not shown wrong (he cites no sheet).
 
 **Conditional universality of the March 1836 drums, proved under two assumptions**
-(`formal/Babbage/DrumTrap.lean`, no sorry; axioms `propext`, `Quot.sound`, and `Classical.choice` through
-case analysis and `Trap.lean`). The drum machine above is given a Model D ending (`DTrapStops`): the run
+(`formal/Babbage/DrumTrap.lean`, no sorry; axioms `propext` and `Quot.sound`, and `Classical.choice` in
+`cards_to_dtrap` and the theorems built on it, `drum_trap_halts`, `machine_halts_of_drum_trap` and
+`drum_trap_iff`, through case analysis and `Trap.lean`'s `trap37_halts`; `dtrap_to_cards`, `deck_drum37`,
+`drum37_steps`, `drum37_count_from_store` and `drum37_never_halts` use only `propext` and `Quot.sound`, by
+`#print axioms`). The drum machine above is given a Model D ending (`DTrapStops`): the run
 is **ended by a trap** when the step the drum stands at is an operation the mill cannot do (a division
 that is not exact, or by zero), and the store at that moment is the result. This is kept apart from
 halting (a drum never halts: `drum_never_halts`, `cards_not_halts`), from the model's external

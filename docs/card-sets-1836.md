@@ -247,29 +247,17 @@ unroll). As endless tables the lever computes the window and the sets cannot (no
 `formal/Babbage/Straight.lean` and `formal/Babbage/LeverFixed.lean` (no sorry; axioms `propext`,
 `Quot.sound`, and `Classical.choice` in the whole-number separations, through core Lean's `Int`
 lemmas). Conventions: **normal halting** (passing the last card; an error is not an ending), whole
-numbers, the input n placed before the first card in fixed store columns **and on the combinatorial
-wheels** (rule 15), the same initial state given to both decks.
+numbers (`intArith`, size the absolute value), the input n placed before the first card (rule 15). Where
+the input stands is a convention of its own, and the results differ with it: see §3.6.1.
 
 - **Bounds** (`fwd_bound`: a run that only goes forward passes each card at most once). A deck of
   `c1836` (the straight-line decks, to which every run of a fixed number of passes of 1836-07 or
   1836-07-L unrolls) with counts from number cards gives off at most X^((3^(K+1))^L) from numbers
   within X (`straight_le_pow`; for the card sets `sets_le_pow`): a power of the input fixed by the
   deck. With counts from the store too: at most a tower of 2s of height 3L on X + 2L
-  (`straight_le_tw`, `sets_le_tw`).
-- **Separation, counts from number cards in both** (`sep_numcards`). `dblDeck`
-  (`× v1 2 > v1; back counted; result v1`), accepted by December 1837 and with no repetition card,
-  halts with the single result 2ⁿ from n on the wheels, for every n ≥ 1 (`dbl_halts`); for every
-  `c1836` deck with counts from number cards there is an n ≥ 1 at which it does not halt with 2ⁿ
-  among its results (`no_two_pow_1836`); nor does any fixed number of passes of the card sets
-  (`sets_no_two_pow`) or of the lever (`lever_no_two_pow`).
-- **Separation, counts from the store allowed in both** (`sep_store`). `towerDeck` (December 1837)
-  gives 2↑↑n (`tower_halts`); no `c1836` deck does, whatever its counts (`no_tet_1836`,
-  `sets_no_tet`).
-- **What it rests on: the input on the wheels.** With the input in store columns only (wheels empty),
-  December 1837 obeys the same bounds (`empty37_le_pow`, `empty37_le_tw`): its combinatorial card
-  cannot stand before a counted backing to card 0, so a counted backing meets empty wheels and errs,
-  and a halting run passes no backing card. Under that input convention the bounds do not separate
-  December 1837 from the straight-line decks.
+  (`straight_le_tw`, `sets_le_tw`). Here every number card has size at most K, X ≥ K and X ≥ 2 bound the
+  size of every store column, of the count on the wheels and of the results so far, and L is the
+  number of cards.
 - **The lever, fixed-column inputs, number-card counts, normal termination** (item 3 of §4). The
   pass machine never halts, so normal termination must be supplied; read as stopping after a number
   of passes fixed by the deck, the lever adds nothing: `lever_in_1836` (the unrolled deck is a
@@ -280,6 +268,69 @@ wheels** (rule 15), the same initial state given to both decks.
   by coding many numbers into a few; no such coding, and no impossibility proof, is known. A lever
   whose stop is set by the data is not on the pages and is not modelled.
 
+
+### 3.6.1 Three input conventions
+
+Each convention fixes the state before the first card (card 0, no results yet) and gives the **same**
+state to both sides. "Gives 2ⁿ" means: for every n ≥ 1 the run halts (passes its last card) with 2ⁿ among
+its results; the negative results say that for each deck there is some n ≥ 1 at which it does not.
+
+**(a) Input in the store only: an ordinary comparison of computations.** n in fixed store columns,
+nothing on the wheels.
+- *Theorems:* `empty37_le_pow`, `empty37_le_tw`. For every deck accepted by **December 1837**, started at
+  card 0 with **nothing on the wheels** from any store within X: if it halts, everything it gives off is
+  within X^((3^(K+1))^L) (counts from number cards) or `tw (3L) (X + 2L)` (counts from the store too), with X, K, L as above:
+  the same bounds as for the `c1836` decks (`straight_le_pow`, `straight_le_tw`).
+- *What they show:* a result about the December 1837 design. Its combinatorial card cannot stand before
+  a counted backing to card 0, so a run from empty wheels meets a counted backing with empty wheels and
+  errs; a halting run passes no backing card and only goes forward. Under this convention a halting
+  December 1837 run grows no faster than a straight-line deck, and these bounds do not separate December
+  1837 from 1836: the separations of (b) need n on the wheels.
+- *What they do not:* they are bounds, not equality of what is computed; that each December 1837 deck
+  from empty wheels computes what some `c1836` deck computes is not proved. The 2ⁿ corollary is stated:
+  `no_two_pow_1837_empty` — no December 1837 deck with counts from number cards gives 2ⁿ for every n ≥ 1
+  from `storeInit n` (n in v0, empty wheels); the 2↑↑n analogue follows the same way but is not stated.
+  Runs that do not halt, or err, are outside them. **They rest on normal halting**: the December 1837
+  arrangement of `expressiveness.md` §2 ends with an unconditional backing and so never halts normally,
+  and under Model D, with counts from the store, December 1837 simulates counter machines
+  (`trap37_halts`). The bounds cover `wheels = none`; a count of 0 on the wheels would also err at a
+  counted backing but is not in the hypothesis.
+
+**(b) Input in the store and on the wheels: a comparison with preinitialised control state.** The
+initial state `dblInit n`: n in v0, 1 in v1, every other column 0, n on the wheels. A `c1836` deck has no
+card that reads the wheels, so it sees n through v0; the December 1837 witnesses read n from the wheels
+and never read v0.
+- *Theorems:* `sep_numcards` (counts from number cards on both sides): `dblDeck`
+  (`× v1 2 > v1; back counted; result v1`), accepted by December 1837 and with no repetition card, halts
+  from `dblInit n` with the single result 2ⁿ for every n ≥ 1 (`dbl_halts`); every `c1836` deck with
+  counts from number cards has an n ≥ 1 at which, from `dblInit n`, every result it gives off on halting
+  is less than 2ⁿ in size (`no_two_pow_1836`). `sep_store` (counts from the store allowed on both
+  sides): `towerDeck`, accepted by December 1837, halts from `dblInit n` with the single result 2↑↑n for
+  every n ≥ 1 (`tower_halts_dbl`); every `c1836` deck, whatever its counts, has an n ≥ 1 at which, from
+  `dblInit n`, every result it gives off on halting is less than 2↑↑n (`no_tet_1836`). For the card sets
+  and the lever, any mechanism, a number of passes P fixed by the deck, the pass machine started with
+  the store of `dblInit n` (it has no wheels): `sets_no_two_pow` (the unrolled deck with counts from
+  number cards), `sets_no_tet` (any counts), `lever_no_two_pow`.
+- *What they show:* with n readable by both sides, December 1837 gives functions that no straight-line
+  deck gives, and so that no fixed number of passes of July 1836 gives. It is a difference of growth
+  given the preset wheels: the 1836 side has n and still cannot reach 2ⁿ (resp. 2↑↑n); December 1837
+  reaches it only through n on its wheels (see (a)).
+- *What they do not:* the 1837 side also starts with its control state set to n, which no 1836 card
+  can use; by (a), without that the bounds do not separate the two. They concern halting runs; an
+  endless table, or results given off before an error, are outside them. Whole numbers only.
+
+**(c) Input on the wheels only: access to control state.** The initial state `towerInit n`
+(`GrowthStore.lean`): 1 in v1, every other column 0, n on the wheels and in no column.
+- *Theorems:* `sep_wheels_only`: `towerDeck` halts from `towerInit n` with the single result 2↑↑n for
+  every n ≥ 1 (`tower_halts`); every `c1836` deck, whatever its counts, has an n ≥ 1 at which, from
+  `towerInit n`, every result it gives off on halting is less than 2↑↑n (`no_tet_1836_wheels_only`);
+  `sets_no_tet_wheels_only` for a fixed number of passes of the card sets or the lever, from the store
+  of `towerInit n`.
+- *What they show:* only that December 1837 can read its combinatorial wheels and 1836 cannot. The 1836
+  side never sees n: its run is the same for every n.
+- *What they do not:* anything about growth. Since the 1836 run is the same for every n, the same
+  argument would separate the two on n ↦ n (argued, not proved). They are kept as the earlier form of `sep_store`, under its present name.
+
 ### 3.5 Summary
 
 | Pair | Instruction set | Program size | Expressiveness |
@@ -289,8 +340,8 @@ wheels** (rule 15), the same initial state given to both decks.
 | cards-1836 / drums-1836-03 → 1836-07 (sets) | yes: card sets (tested) | yes: about m-fold, a constant factor (tested; unrolling proved) | **none** (proved: every run unrolls, under both readings of rule 3a) |
 | cards-1836 / drums-1836-03 → 1836-07-L | yes (tested) | yes: m against m·K(K+1)/2, unbounded (tested; proved) | **yes, for the whole store as input** (proved: `window_not_computed`, `window_not_drum`, under both readings); for fixed-width input, none for a number of passes fixed by the deck (proved, `lever_in_1836`), endless tables open; none for No 5 (tested) |
 | 1836-07 ↔ 1836-07-L | each refuses the other's arrangement (MC) | the lever's deck is fixed, the sets' grows (tested) | the same for finite K (tested); the lever's window beyond the sets (proved, as above) |
-| 1836-07 → 1837-12 | 1837-12 refuses card sets (tested) | 1837-12 needs the unrolled deck (tested, proved accepted); nothing shorter known | 1837-12 computes 2ⁿ (counts from number cards) and 2↑↑n (counts from the store) from n on the wheels, beyond every 1836-07 run of a fixed number of passes (proved, §3.6); with the input in columns only, no separation by these bounds (proved, `empty37_le_pow`) |
-| 1836-07-L → 1837-12 | as above | as above | 1837-12 does not compute the window (proved); 1837-12 gives 2ⁿ from n on the wheels, beyond every fixed number of lever passes (proved, `lever_no_two_pow`; lever runs themselves do not halt) |
+| 1836-07 → 1837-12 | 1837-12 refuses card sets (tested) | 1837-12 needs the unrolled deck (tested, proved accepted); nothing shorter known | 1837-12 computes 2ⁿ (counts from number cards) and 2↑↑n (counts from the store) from n in v0 and on the wheels, beyond every 1836-07 run of a fixed number of passes from the same state (proved, §3.6.1 (b)); with the input in columns only and empty wheels, 1837-12 obeys the straight-line bounds (proved, `empty37_le_pow`, `empty37_le_tw`, §3.6.1 (a)) |
+| 1836-07-L → 1837-12 | as above | as above | 1837-12 does not compute the window (proved); 1837-12 gives 2ⁿ from n in v0 and on the wheels (the lever from the same store), beyond every fixed number of lever passes (proved, `lever_no_two_pow`; lever runs themselves do not halt) |
 
 ## 3.7 The notations before No 5 (`sources/notes/f061-063-july-1836.md`)
 
