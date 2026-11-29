@@ -2,6 +2,34 @@
 
 Generated from `python3 scripts/f_srt.py`. **A computational hypothesis**: its decision rule is H-OD, which the sources of 1834 – early 1836 do not support (`f-overshoot-hypothesis.md`). What it shows: one subtract / test / carry-or-restore loop generates every band of F/021–024 and of F/026–029, the operations differing only in the subtrahend (the divisor; an odd-number wheel D) and in how it advances (the divisor fixed while the remainder steps up; the root's subtrahend coming down a cage as the remainder steps up). The number of figures and the first alignment are supplied.
 
+**Proved, conditional on H-OD** (`formal/Babbage/SRT.lean`, 29 Nov 2026; no
+`sorry`, standard axioms only). The controller is formalised as its actual
+band loop, with the overshoot decision a parameter `od`; the main theorems
+assume `od = Overshoot.overshoot` (H-OD) and carry `_HOD` in their names:
+
+- `success_path` / `overshoot_path`: with no overshoot the borrows give
+  exactly R − S·10^off; the overshoot happens exactly when R < S·10^off, and
+  the restore returns R cage by cage (and, at tooth level, the subtrahend to
+  its wheel). `subRows_eq_subFig_off` extends the DivNoCarry–Overshoot link
+  to any offset; `warnings_from_teeth` derives the warnings from tooth turns.
+- `figure_terminates_HOD`: under valid alignment each figure ends after at
+  most ten subtractions, is the quotient R / (S·10^off) and at most 9, the
+  remainder is R mod (S·10^off), and a divisor is unchanged; `bumpD_spec`,
+  `nextD_spec` for the square root's odd-number wheel.
+- `divide_correct_HOD`: with d > 0, a < d·10^m and enough cages, the figures
+  read as a / d and the remainder stands as (a mod d)·10^(m−1).
+- `sqrt_correct_HOD`: with x < 100^m and 2m + 1 ≤ n, the figures read as the
+  integer square root and the remainder stands as (x − root²)·10^(m−1). The
+  identity used: at each figure (D − 1)/2 is the root so far including the
+  figure being counted (41 at root 2: (41 − 1)/2 = 20), and each success
+  subtracts (2u + 1)·10^off.
+- `ex_div_9889`, `ex_sqrt_40601`: the chart cases, by computation.
+
+Not proved: H-OD itself (the mechanism that reads warnings and zeros); the
+band labels; the refusals the theorems' hypotheses rule out; the order of
+cages within a row; and the number of figures and first alignment, which
+are supplied.
+
 **Audit (29 Nov 2026).** The first run of this controller had two errors of
 mine, both fixed before the result above: the random checker compared the
 remainder without undoing the steps' scaling (all but 421 of 3000 failed),

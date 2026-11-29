@@ -126,6 +126,18 @@ jobs:
           #print axioms Babbage.Overshoot.ex_00089
           #print axioms Babbage.Overshoot.ex_50000
           #print axioms Babbage.Overshoot.ex_10000
+          #print axioms Babbage.SRT.subRows_eq_subFig_off
+          #print axioms Babbage.SRT.success_path
+          #print axioms Babbage.SRT.overshoot_path
+          #print axioms Babbage.SRT.bumpD_spec
+          #print axioms Babbage.SRT.nextD_spec
+          #print axioms Babbage.SRT.figure_terminates_HOD
+          #print axioms Babbage.SRT.divide_correct_HOD
+          #print axioms Babbage.SRT.sqrt_correct_HOD
+          #print axioms Babbage.SRT.warnings_from_teeth
+          #print axioms Babbage.SRT.isqrt_spec
+          #print axioms Babbage.SRT.ex_div_9889
+          #print axioms Babbage.SRT.ex_sqrt_40601
           LEAN
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           # every theorem printed, and each depends only on standard axioms
