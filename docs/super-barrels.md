@@ -108,43 +108,102 @@ repository relies on changes.
 
 ## 5. The model (`src/drum.rs`, `tests/drum.rs`, `control/drum/`)
 
-Built after the three surveys, on what they state and nothing more: a fixed sequence of steps set by
-hand; one step per operation, taken when it ends; at each step, transfers and an operation; after the
-last step, back to the first; the run stopped from outside. It reuses the card machine of `sketch.rs`,
-so drums and cards are compared on one footing. Three media:
+Accepted on 29 Nov 2026 as the provisional baseline for reading (A) (`da7dccd`); revised the same day as
+below. Built on what the three surveys state and nothing more: a fixed sequence of steps set by hand;
+one step per operation, taken when it ends; at each step, transfers and an operation; after the last
+step, back to the first. It reuses the card machine of `sketch.rs`, so drums and cards are compared on
+one footing. Four dated media:
 
-| Medium | Date | Can order | Source |
-|---|---|---|---|
-| `drum-1835` | July 1835 | operations and results, in a recommencing cycle | Vol XIII pp 140–141; history images 89–90 |
-| `drums-1836` | Feb – June 1836 | the same, and the mill's repetition of one operation a number of times (7 Mar 1836) | Vol II pp 65, 120; Vol 2 p 84 |
-| `cards-1836` | 30 June – 10 July 1836 | the same as `drums-1836` | Vol II pp 146, 150; history image 86 |
+| Medium | Date | Can order | Capacity | Source |
+|---|---|---|---|---|
+| `drum-1835` | July 1835 | operations and results, in a recommencing cycle | studs on drums; number unknown | Vol XIII pp 140–141; history images 89–90 |
+| `drums-1836-02` | February 1836 | the same (the redesign changes size and arrangement, not what is ordered) | the same | Vol II p 65; p 120 for their jobs |
+| `drums-1836-03` | from 7 March 1836 | the same, and the mill's repetition of one operation a given number of times | the same | as above; Vol 2 p 84 |
+| `cards-1836` | 30 June – 10 July 1836 | the same as `drums-1836-03` | not limited ("almost unbounded") | Vol II pp 146, 150; history image 86 |
 
 Decks: `differences-1835` (x³ by differences, the job of Vol XIII p 138), `iterate-1836` (x′ = a + bx,
-Vol II p 148), `multiply-table-1836` (a repeated addition in each pass). All run as endless tables with
-their expected results. What the tests pin (`cargo test --test drum`):
+Vol II p 148), `multiply-table-1836` (a repeated addition in each pass). What the tests pin
+(`cargo test --test drum`):
 
-- **The drums of 1836 and the first cards order exactly the same decks, with the same results**, over
-  the three drum decks and the whole 1836–1838 card suite (`docs/expressiveness.md`). The great drum of
-  1835 orders a subset: it lacks only the repeated operation, which is a mill ability of March 1836.
-- Every deck of the 1837–1838 suite that they refuse is refused for a combinatorial card, a backing card
-  (a repeated or counted part of the sequence) or a course chosen by a result: the abilities of
-  December 1837 onward, and of 1843.
-- No deck they accept ends of itself.
+- **Same decks, same results.** `drum-1835` and `drums-1836-02` accept the same decks; `drums-1836-03`
+  and `cards-1836` accept the same decks with the same results and endings, over the drum decks and the
+  whole card suite (`docs/expressiveness.md`). The March 1836 media add only the repeated operation, a
+  mill ability.
+- **What they refuse.** Every refused deck of the card suite needs a backing card (repeating part of the
+  sequence: card sets passing different numbers of times are described **from 31 July 1836**, Vol II
+  pp 178–179), a combinatorial card (a computed count, December 1837), or a course chosen by a result of
+  the mill (the published accounts, 1842–43).
+- **Endings, in three kinds.** A run never ends of itself; it is **stopped from outside** after so many
+  results or cards (an observation limit of the model, not a mechanism: how Babbage's runs stopped is
+  not found); or it **fails** on an operation the mill cannot do (division by zero). A refusal (the
+  medium cannot order the deck) is not a run. The project's Model D trap (`Trap halts`) is not used.
+- **Capacity apart from expressiveness.** `store_drum_load` counts, per variable, the studs one cycle
+  needs on the store drums, as p 129 counts them (a stud for each giving off and each receiving); `fits`
+  checks a deck against a supposed number per variable. Whether a deck can be ordered never depends on
+  it; cards always fit.
+- **Sequential execution is a modelling restriction** (from "before proceeding to another operation",
+  p 120), not a finding that no machinery worked concurrently.
+
+**Trace equivalence.** The equality of `drums-1836-03` and `cards-1836` is shown on examples above and
+holds by construction (the media differ only in capacity). A general proof, of an independently defined
+drum machine against the Lean card machine, is in progress (`formal/Babbage/Drum.lean`); until it
+builds, the equality is by construction and by example only.
 
 **What this shows and does not.** On the semantics the sources state, the change from drums to cards in
-mid-1836 did not change what could be ordered at the application level; it changed extent, setting and
+mid-1836 did not change what could be ordered at the application level; it changed capacity, setting and
 keeping (reading A). That equality is **a consequence of the sources' semantics, not an independent
 finding**: the model gives drums and first cards the same rules because the pages describe the same
-cycle. It does not exclude (B) or (C): a drum ability not described on any page read (the general
-arrangements are unread) would not be in the model, and the drums' extent is not modelled at all —
-p 129's sizing (200 operations per variable) suggests a practical limit of length, which cards removed,
-not of kind. The first change in kind found on cards is the backing of card sets passing different
-numbers of times, 31 July 1836 (Vol II pp 178–179), a month after the proposal. Bromley's looping and
-branching remain unfound at drum level; his account is not shown wrong (he cites no sheet).
+cycle. It does not exclude (B) or (C): a drum ability not described on any page read would not be in
+the model. The first change in kind found on cards is the card sets of 31 July 1836, a month after the
+proposal (being reconstructed: `sources/notes/card-sets-july-1836.md`). Bromley's looping and branching
+remain unfound at drum level; his account is not shown wrong (he cites no sheet).
+
+### 5a. The June 1836 sizing (Vol II p 129): an illustration, not a cause
+
+Babbage's arithmetic (FR, `323/25`; readings by an AI agent, the uncertain words marked):
+
+> Suppose each stud of Store [?surface] is one inch long / Sup. 200 operations on each variable / there
+> are four vars on each [?axis] / 800 inches / [× 7, ÷ 2, ÷ 11:] 255 inches of ~~circumference~~ diameter /
+> 64 [?rings] each 4 inches diam = one [?ring] 255 / 16 = inch [?ht] of spiral / Let Drums be 30 inches high
+
+- **800 inches** of stud track for one axis of four variables (200 × 4, one inch a stud).
+- Laid round one circle that is **800 × 7/22 ≈ 255 inches across (about 6.5 m)**: Babbage first wrote
+  "circumference", struck it, and wrote "diameter" (π taken as 22/7).
+- **He then winds it as a spiral**: 64 turns on a drum 4 inches across (64 × 4 = 256, the same track
+  length, since each turn is 4π inches round), "16 … inch [?height] of spiral", and "Let Drums be 30
+  inches high". The second half of the calculation is the agent's reading of the low-legibility lines.
+
+So the page shows both the scaling problem and Babbage's own answer to it in the same calculation: a
+long formula is a long track, and winding the track into a spiral keeps the drum small. That makes p 129
+a concrete case of a program stored as mechanism whose length sets the size of the part that holds it,
+which cards then ended (a card program's length does not change the size of the machine). It does
+**not** show that size caused the change to cards. On this page the spiral answers the size, Babbage
+draws no conclusion, and his stated gains of cards (history image 86) are ease of punching, a formula
+verified once and kept, quick change, no backing, and an "almost unbounded" extent of formulae.
+
+### 5b. Chronology corrections (N/002, N/003)
+
+From `sources/notes/n003-dating-check.md` (AI agent's readings, unchecked by a person). Six entries on
+the 1836 history sheet (N/003) are 1835 events copied a year late, and one is undetermined:
+
+| N/003 entry | Corrected date | Evidence | Certainty |
+|---|---|---|---|
+| Barrels, May (racks and central wheels) | 21 May and 18 June 1835 | Vol XIII history | dated source |
+| Barrels, Aug ("Each variable to have a barrel") | 27–31 July 1835 | Vol XIII history; drums already replaced by Aug 1836 | dated source |
+| Barrels, Oct (preventing incompatible cases) | 24 Oct 1835 | Vol XIII history | dated source |
+| Selectors, June (adjustable snail) | 23 June 1835 | Vol XIII history | dated source |
+| Carriage, June (circular chain) | June 1835 | order of the history's carriage notes | probable |
+| Carriage, July (superposition of motion) | 18 June – 24 July 1835 | Vol XIII p 119 | dated source |
+| General Plans, April | undetermined | needs A/033 (21 Apr 1836) | open |
+
+Three N/002 (1835 sheet) entries are 1836 events, one citing Vol II p 105, a volume that did not exist in
+April 1835. Babbage's own note "This must be 1835" agrees with the direction. Consequence: "one barrel per
+variable" is a July 1835 plan, under drum control. No date the repository relies on changes.
 
 ## 5. Status
 
-Open. Model built (29 Nov 2026) for reading (A), on the three surveys; (B) and (C) open. Next: the
-general arrangements A/018–A/020, A/026, A/027 for the drum's mechanism, and the 31 July 1836 card sets
-as a dated configuration in `sketch.rs`. A possible notebook, "Before the Punched Card: How Babbage
-First Programmed His Computer", is not drafted.
+Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. In progress: the card
+sets of 31 July 1836 (`sources/notes/card-sets-july-1836.md`), the general arrangements A/018–A/020,
+A/026, A/027 (`sources/notes/general-arrangements-drums-1835-1836.md`), and the Lean trace equivalence.
+Then: the July 1836 configuration in `sketch.rs` and separation witnesses between the dated
+architectures; then the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
