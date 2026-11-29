@@ -232,7 +232,7 @@ card, is the **development of a series** (B = Aa, C = Ba + Ab, D = Ca + Bb + Ac,
 
 | Question | Finding | Status |
 |---|---|---|
-| The growing count | "The first set passes once and backs — It then passes twice / thrice times / four" (p 179); No 5 groups of 9, 18, 27, 36 rows; No 3 (F/065x) of 7, 14, 21, 28 | S |
+| The growing count | "The first set passes once and backs — It then passes twice / thrice times / four" (p 179); No 5 groups of 9, 18 and 27 rows, the fourth cut off at row 24 by the foot of the sheet (36 by the pattern); No 3 (F/065x) of 7, 14, 21, 28 | S |
 | Where a count comes from | not said (axis, store, lever, computation: none named); fixed by the job and the cards' arrangement | NF; I |
 | How sets interact | 2nd set acts with card 3 on the first passage, then "pass[es] to a blank"; 3rd set "acts at the 2nd 3rd &c. passages of the groups of the 1st … It does not recede"; "Two sets of cards one before the other with different times of movement would do the same thing" as the lever that "at each backing advances laterally one hole" | S |
 | Counts computed during the run; a mill result acting on the cards | not found; the alternative "conditional arms … governed by studs on a revolving barrel" is a barrel, not the mill | NF |
