@@ -96,7 +96,7 @@ use std::collections::BTreeMap;
 
 /// The placeholder column of hole `i` while the first set is read by
 /// `sketch::read`: far above any column a deck uses.
-const HOLE: usize = 1 << 40;
+const HOLE: usize = 1 << 30; // fits a 32-bit usize (the wasm playground)
 
 pub struct Config {
     pub key: &'static str,
