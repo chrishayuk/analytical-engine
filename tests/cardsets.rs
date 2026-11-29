@@ -477,3 +477,18 @@ impl CloneDeck for Deck {
         }
     }
 }
+
+/// Columns from 2^30 are reserved for holes: a first set naming one is refused,
+/// so a real column is never taken for a hole.
+#[test]
+fn reserved_hole_columns_are_refused() {
+    let big = 1usize << 30;
+    let deck = format!("Deck r\nStore v1 = 1\nFirst set\n+ v1 v{big} > v1\nresult v1\nSecond set\nend\n");
+    let e = babbage::cardsets::read(&deck).err().expect("refused");
+    assert!(e.contains("reserved for holes"), "{e}");
+    let ok = format!(
+        "Deck r\nStore v1 = 1\nFirst set\n+ v1 v{} > v1\nresult v1\nSecond set\nend\n",
+        big - 1
+    );
+    assert!(babbage::cardsets::read(&ok).is_ok());
+}

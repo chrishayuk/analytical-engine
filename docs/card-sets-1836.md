@@ -11,6 +11,26 @@ Code: `src/cardsets.rs`, `tests/cardsets.rs`, decks in `control/cardsets/`. Proo
 `sketch::DECKS` and `report_json` are unchanged: the new configurations live beside them and reuse
 the card machine of `sketch.rs` card by card, as `drum.rs` does.
 
+**Status.** Accepted 29 Nov 2026 as the July 1836 computational milestone, at `3aef8b1` (with the archival
+notes that follow it). Since then the reader refuses a first set that names a column in the range reserved
+for holes (from v2^30; `reserved_hole_columns_are_refused`).
+
+**Three questions kept apart throughout.** (1) **Schedule compression**: how much shorter Babbage's own
+schedule (No 5, every product by the same nine cards) is written with card sets or the lever than written
+out. (2) **Minimum program size**: the shortest deck of a configuration for the mathematical table, whatever
+its schedule — a different algorithm may be shorter (§3.2: a 12-card drum cycle gives No 5's table).
+(3) **Expressiveness**: whether a configuration computes a function no deck of another does. A new construct
+can make a computation more natural to write without making it the shortest or the fastest, and without
+adding power.
+
+**What the lever is, and is not.** The lever makes the column an instruction addresses depend on the
+progress of the run (the pass, or the calculation): a forerunner of **indexed addressing**. It is not
+general indirect addressing: the address is set by the mechanism's position, not by a number computed in
+the store. The proved result (§3.3) is best described as **a formal separation in addressing uniformity
+between alternative reconstructions of Babbage's July 1836 designs**: with the whole unbounded store as the
+input, one lever deck reaches every column, and no fixed deck does. It does not show greater power for
+inputs in fixed columns.
+
 ## 1. What is modelled
 
 Two configurations, kept apart as the note keeps its candidates. Candidate B (a revolving barrel) is

@@ -95,7 +95,11 @@ use crate::sketch::{self, run_partial, Card, Deck, Outcome, Src};
 use std::collections::BTreeMap;
 
 /// The placeholder column of hole `i` while the first set is read by
-/// `sketch::read`: far above any column a deck uses.
+/// `sketch::read`. Columns from `HOLE` up are reserved: `read` refuses a first
+/// set that names one, so a placeholder can never be a real column. Holes are
+/// resolved only in the first set's cards (`instantiate`); a filled address is
+/// a real column and is never resolved again, so fills and store columns may
+/// be any number.
 const HOLE: usize = 1 << 30; // fits a 32-bit usize (the wasm playground)
 
 pub struct Config {
@@ -255,6 +259,13 @@ pub fn read(text: &str) -> Result<SetsDeck, String> {
                         };
                         out.push(format!("v{}", HOLE + n));
                     } else {
+                        if let Some(c) = w.strip_prefix('v').and_then(|c| c.parse::<usize>().ok()) {
+                            if c >= HOLE {
+                                return Err(format!(
+                                    "line {ln}: column v{c} is in the range reserved for holes (from v{HOLE})"
+                                ));
+                            }
+                        }
                         out.push(w.to_string());
                     }
                 }
