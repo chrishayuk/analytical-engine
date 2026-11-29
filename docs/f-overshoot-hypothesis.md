@@ -9,7 +9,7 @@ that passed from 0 to 9 holds a warning, and each cage at 0 would pass a
 borrow on. A borrow leaves the top cage exactly when some warned cage has
 only unwarned cages at 0 above it, to the top. So whether to carry or to
 prevent carriage can be decided in row 13 from the wheels' state alone,
-before any borrow is turned: the pattern an anticipating carriage follows,
+before any borrow is turned (random sampling, not an exhaustive check, below): the pattern an anticipating carriage follows,
 with chains of zeros in subtraction where addition has chains of nines.
 
 **What the checks show, and what they do not.** H-OD is equivalent to "the

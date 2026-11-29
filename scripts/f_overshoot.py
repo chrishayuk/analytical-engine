@@ -16,8 +16,9 @@ anticipating carriage and running up (sources/notes/overshoot-detection-1834-183
 when written) is what could support or refute it.
 
 Tested here:
-  1. exhaustively, that H-OD's decision equals "the subtraction overshoots", for
-     every pair of five-figure numbers on a sample, with offsets;
+  1. on 200,000 random pairs of five-figure numbers (seed 1836; not exhaustive),
+     biased towards equal leading figures and long chains, that H-OD's decision
+     equals "the subtraction overshoots";
   2. on the bands of F/021-024 and F/026-029: does H-OD, from the wheels' state
      after the give-off, choose "carriage prevented" exactly where the chart writes it?
 
@@ -52,7 +53,7 @@ def digits(n, cages):
     return [int(c) for c in reversed(str(n).rjust(cages, "0"))]
 
 
-def exhaustive(cages=5, trials=200000, seed=1836):
+def random_sample(cages=5, trials=200000, seed=1836):
     rng = random.Random(seed)
     bad = []
     for _ in range(trials):
@@ -78,7 +79,7 @@ CHART = [
 ]
 
 if __name__ == "__main__":
-    n, bad = exhaustive()
+    n, bad = random_sample()
     print(f"H-OD against the true comparison, {n} random pairs of five-figure numbers (biased to equal leading "
           f"figures and long chains): {n - len(bad)} agree" + (f"; failures {bad[:5]}" if bad else ""))
     for a, b in [(4000, 4900), (10000, 1), (10000, 10001), (50000, 49999), (0, 0), (99999, 99999), (12345, 12346)]:
