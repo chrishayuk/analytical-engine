@@ -52,9 +52,13 @@ by a coding agent, not checked by a person). S = stated, I = implied, NF = not f
 
 Vol XIII forward pages near p 140 (images 73–80); Vol II for 6–10 Feb 1836 ("central drum changed for
 small drums"); Vol II p 120 and the text of pp 147–148; BAB/A/035 and the general arrangements A/018–A/033
-at full resolution; Bromley 1987 and his 1980 reports (unavailable). Side finding to check: N/003's 1836
-barrel entries for May, August and October may be 1835 entries copied a year late (Vol XIII: "This must
-be 1835").
+at full resolution; Bromley 1987 and his 1980 reports (unavailable). Side finding, checked (`sources/notes/n003-dating-check.md`): six N/003 entries are
+1835 events copied onto the 1836 sheet a year late — Barrels May (racks and central wheels), Aug ("Each
+variable to have a barrel") and Oct (incompatible cases, 24), Selectors June (adjustable snail, 23),
+Carriage June (circular chain, probable) and July (superposition of motion, Vol XIII p 119); April General
+Plans undetermined (A/033 unread). In the other direction three N/002 entries are 1836 events. So the
+"one barrel per variable" plan is of July 1835, under drum control, not of August 1836. No date the
+repository relies on changes.
 
 ## 5. Status
 
