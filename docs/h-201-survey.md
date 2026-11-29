@@ -10,8 +10,8 @@ table, including incidental arithmetic and examples whose figures cannot be
 determined). Only **two independent mechanical-notation examples** have
 known operands: F/001's multiplier 1021 and the January 1836 cluster
 (201). Both contain a figure > 1, a 0 and a 1. Of the hand-worked examples
-whose figures can be determined, **1 of 9** does (the quotient 10225 [?] of
-Vol II p 20, Dec 1835). With length controlled the contrast remains (2 of 2
+whose figures can be determined, **1 of 9** does (the quotient 10225 of Vol II
+p 20, Dec 1835, by its working; written by Babbage, with a slip, as "11225", which has no 0 — counted by what he wrote, **0 of 9**). With length controlled the contrast remains (2 of 2
 against 1 of 6 among worked examples of 3 or more figures) but it rests on
 two observations. A Fisher exact test gives p ≈ 0.11, and the hypothesis
 was formed after seeing those two, so **the sample cannot establish
@@ -124,7 +124,7 @@ the figures whose values decide how often the repetition is taken.
 | 3 | 8 Apr 1835 | F/007–010 "Extraction of square root" (cover 216/388) | M | √ | cover centre: "Ex.ⁿ of Sq.ʳ Root / 8 April 1835", no operand | — | | | | | the chart's own operand not read |
 | 3a | 1–14 Apr 1835 (catalogue: F.7/[1] 1 Apr, F.7/[2] 14 Apr) | manuscript note pasted on F/007's cover, stamped "BAB.[F]7[2]" (216/388, x 0–1792, y 1024–5880; this survey §1) | H (a hand working attached to a chart) | √ by odd numbers | visible from "199700": subtract 19981, 19983, … 19997; "19999 Sign changes", "Added"; then 199981 … 199997, "Sign changes", "added"; then 1999981 … 1999997 leaving "0000000", "1999999 Sign changes", "added", "00000000" | 9, 9, 9 … (each stage: nine subtractions, then an overshoot); the odd numbers 20p+1 give p = 999, 9999, 99999, so the root is **999999** and the radicand 999999² = 999998000001 [inferred; the start of the working is not on the part read] | yes | no | no | an overshoot after every figure ("Sign changes", "Added") | a **largest-case** example: every figure needs the maximum nine repetitions |
 | 4 | 30 Nov 1835 | Vol II p 11 (`overshoot-detection-1834-1836.md`) | H | × | "123 × 345 = 042435"; also "12·3 × 34·5" | 345 (or 123; which is the multiplier is not said) | yes | no | no (345) / yes (123) | every repeated addition carries, either way round (computed) | the decimal version is a copy of the same example |
-| 5 | Dec 1835 | Vol II p 20 (`overshoot-detection…`, `running-up-designs-1836.md` §1.2) | H | ÷ (by table of multiples) | "099 ) 01012345 ( 011225707" [quotient as transcribed; 1012345 ÷ 99 = 10225·707…, so "011225707" is probably 010225707, [?]] | 10225 | yes | yes | yes | by table: a figure selects a multiple; no repeated subtraction | the dividend's figures 1 0 1 2 3 4 5 look made up as a sequence [?] |
+| 5 | Dec 1835 | Vol II p 20 (`overshoot-detection…`, `running-up-designs-1836.md` §1.2) | H | ÷ (by table of multiples) | "099 ) 01012345 ( 011225707" [re-read at full resolution, 29 Nov 2026: written clearly "011225707"; the working below it on the same page, and 1012345 ÷ 99 = 10225·707…, give 010225707, so the written second figure is a slip of Babbage's] | 10225 | yes | yes | yes | by table: a figure selects a multiple; no repeated subtraction | the dividend's figures 1 0 1 2 3 4 5 look made up as a sequence [?] |
 | 6 | 5 Dec 1835 | Vol II p 24 (`running-up-designs-1836.md`) | I | ÷ | "4)2520, 4)630, 158" | — | | | | | a time count |
 | 7 | 15 Dec 1835 | Vol II p 33 (`overshoot-detection…`) | H | ÷ [?] | "0·02000 / 1001 / 9990", "·2000 / 10·01 / 999" | not determinable | | | | overshoots written as 9s | operands not identifiable |
 | 8 | 1 Jan 1836 | Vol II p 50 (`overshoot-detection…`) | H | ÷ | "800 ÷ 52" (and "8175)" with "00002935" [?]) | 15 | yes | no | yes | | not worked in the transcription |
