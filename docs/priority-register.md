@@ -257,6 +257,7 @@ Bromley 1990 searched, the Plan 28 blog, the SMG records).
 ## C8. The drums and the first card arrangements, 1835–1837: dated models and their power (added 29 Nov 2026)
 
 Evidence in the repository:
+- `docs/pre-punched-card-milestone.md` (the phase closed at `aec7f6c`: what was accepted, what stays open);
 - `docs/super-barrels.md` (sources, readings A/B/C, §5 the model, conditional universality);
 - `docs/card-sets-1836.md` (July 1836 sets and lever; §3.6 the December 1837 separation, §3.6.1 its three input conventions; §3.7 F/061x–064x);
 - `src/drum.rs`, `src/cardsets.rs`, `tests/drum.rs`, `tests/cardsets.rs`;

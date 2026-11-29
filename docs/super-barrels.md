@@ -320,7 +320,4 @@ variable" is a July 1835 plan, under drum control. No date the repository relies
 
 ## 5. Status
 
-Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. Done since: the card
-sets of 31 July 1836 read and built (`docs/card-sets-1836.md`), the general arrangements read (§1d).
-The March 1836 drums under the store reading and Model D are proved general (§5, `DrumTrap.lean`;
-open with counts from number cards only). Then: the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
+**Closed 29 Nov 2026 at `aec7f6c`** with the pre-punched-card milestone (`pre-punched-card-milestone.md`), which lists what was accepted and what stays open. The model is built for reading (A). Readings (B) and (C) stay open, as does what Bromley's term covers. The notebook *Before the Punched Card: How Powerful Was Babbage's Engine?* is published as 1.0.
