@@ -199,6 +199,18 @@ formula, and branching, were **not found at drum level** in the sources read; in
 in the mill barrels from March 1836. Bromley's late-1834 date for looping and branching at the super-barrel
 level is therefore still unsupported by any primary passage found, though not refuted.
 
+**Update, 29 November 2026 (second and third surveys, `sources/notes/super-barrels-2-1835-1836.md`,
+`super-barrels-3-1836.md`).** The great drum was given up in February 1836 for small store and mill drums
+under "one great wheel" (Vol II p 65); by May "Drums of Store only cause giving off or receiving … Drums of
+Mill always indicate operations" (p 120); drums are still in use on 1 June (p 128). Through Vol XIII
+pp 136–151 and Vol II pp 64–148, no result signal reaches a drum, and no partial or counted repetition or
+stop is found at drum level; result signals act on the mill barrels through "conditional arms" (pp 132–141).
+"Super barrels" fits best the drums as a system, 1835 – June 1836 (implied). An executable model
+(`src/drum.rs`) on these semantics orders exactly what the first cards order (`docs/super-barrels.md` §5);
+that is a consequence of the sources' semantics, not independent evidence. Bromley's looping and branching
+at this level remain unsupported by a passage found, and not refuted: the general arrangements A/018–A/020,
+A/026, A/027 are unread.
+
 ## C6. Manuscript discrepancies
 
 Evidence in the repository:

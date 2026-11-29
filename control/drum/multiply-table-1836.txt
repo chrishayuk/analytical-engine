@@ -1,0 +1,16 @@
+% A table of multiples of 1028 (1028 × 201, 1028 × 202, …), each made by one
+% addition repeated as many times as a number in the store: the mill's
+% repetition of one operation of 7 March 1836 (Vol 2 p 84), called from a
+% fixed recommencing cycle. Accepted only where that repetition is available
+% (from March 1836); refused by the great drum of 1835.
+Deck drum-multiply-table-1836
+Title "1028 × 201, 1028 × 202, …: a repeated addition in each pass"
+Store v1 = 1028, v2 = 201, v3 = 0
+Stop 3 results
+Expect endless
+Expect results 206628, 207656, 208684
+Cards
+× v3 0 > v3
+repeat + v3 v1 times v2
+result v3
++ v2 1 > v2

@@ -1,0 +1,13 @@
+% x′ = a + bx, x″ = a + bx′, …: the formula Babbage writes on Vol II p 148
+% (early July 1836), beside his first sketches of cards. One pass computes the
+% next x; the cycle recommences with it. a = 1, b = 2, x = 0 are test numbers.
+Deck drum-iterate-1836
+Title "x′ = a + bx, iterated"
+Store v1 = 1, v2 = 2, v3 = 0
+Stop 5 results
+Expect endless
+Expect results 1, 3, 7, 15, 31
+Cards
+× v2 v3 > v4
++ v1 v4 > v3
+result v3

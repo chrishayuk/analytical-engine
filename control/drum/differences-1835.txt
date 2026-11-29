@@ -1,0 +1,18 @@
+% A table of x³ by differences, run as a fixed cycle of additions that
+% recommences after its last step. The job is the one Babbage writes out on
+% Vol XIII p 138 (23 July 1835), the day before the "G.t Drum" page: a
+% numbered cycle of steps adding differences. His cycle adds odd and even
+% orders in pairs at once; here the additions are taken one at a time, from
+% the table up, which gives the same table. x³ and the starting differences
+% are test numbers, not his.
+Deck drum-differences-1835
+Title "x³ by differences, one cycle repeated"
+Store v1 = 0, v2 = 1, v3 = 6, v4 = 6
+Stop 6 results
+Expect endless
+Expect results 1, 8, 27, 64, 125, 216
+Cards
++ v1 v2 > v1
++ v2 v3 > v2
++ v3 v4 > v3
+result v1

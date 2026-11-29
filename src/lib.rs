@@ -6,6 +6,7 @@
 pub mod algebra;
 pub mod corpus;
 pub mod difftest;
+pub mod drum;
 pub mod expr;
 pub mod history;
 pub mod json;

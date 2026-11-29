@@ -8,8 +8,9 @@ by the sources; alternative readings are kept apart.
 
 Source surveys: `sources/notes/super-barrels-1834-1836.md` (first, ~40 image regions) and
 `sources/notes/super-barrels-2-1835-1836.md` (second, ~29 regions: Vol XIII pp 136–151, Vol II pp 64–67,
-120–121, 146–148, A/021, A/033, A/035), both 29 Nov 2026. Readings by a coding agent, not checked by a
-person; the two decisive passages of the second survey (Vol II pp 65, 120) were re-cropped and compared
+120–121, 146–148, A/021, A/033, A/035) and `sources/notes/super-barrels-3-1836.md` (third: Vol II
+pp 122–145 in full, pp 68–119 at overview), all 29 Nov 2026. Readings by a coding agent, not checked by a
+person; the decisive passages of the second and third surveys (Vol II pp 65, 120, 128, 129) were re-cropped and compared
 with the images in a second, independent AI reading, also unchecked by a person. S = stated, I = implied, NF = not found.
 
 ## 1. What the sources say (first survey)
@@ -43,6 +44,19 @@ with the images in a second, independent AI reading, also unchecked by a person.
 | How a whole run ends | one pass ends by backing and recommencing; how the engine stops after a run is not found | S (pass); NF (run) | Vol XIII p 141 |
 | First cards: kept / removed | kept: store and mill jobs, mill barrels, recommencing cycle. Removed: backing, the drum's limit of extent, setting by studs. No loss stated | S (with I for the identity of the jobs) | history image 86; Vol II pp 120, 146, 149, 150 |
 | General arrangements | A/033 (21 Apr 1836): great central wheel, mill axes and store round it, "Give off from Store"/"… Mill"; **no drum drawn**. A/021 (31 July 1835) gearing: no drum identified at overview. A/035 (12 Sep 1836): a mill barrel of "80 positions"; no drum or card in what was read | S (what is drawn); NF (drum) | `214/342`, `212/669`, `214/349` |
+
+## 1c. What the third survey adds (Vol II pp 68–145, Feb – June 1836)
+
+| Question | Finding | Status | Source |
+|---|---|---|---|
+| Drums still in use in June 1836 | "Drums of Mill" over "Count.g App.s", "Barrel of A", "for Bar. B", "for Bar. C"; a band list "Restore by backing [?barrel] / Subtraction / Addition / Differences / Square root / Division / Multiplication ⟨[?Set off by teeth in central]⟩ / Subtraction / Addition" | S | Vol II p 128, 1 June 1836 |
+| Store drums sized | "one set of studs for giving off / one — receiving"; "Suppose each stud of Store [?surface] is one inch long / Sup. 200 operations on each variable / there are four vars on each [?axis] / 800 inches" → "255 inches of diameter", wound as "64 [?rings] each 4 inches diam", "16 = inch [?ht] of spiral"; "Let Drums be 30 inches high" | S (the arithmetic); I (that it bears on the replacement) | Vol II p 129, June 1836 |
+| A mill drum ordering steps within an operation | sectors put into gear by a contrivance "acted on by the tooth on the drum ⟨of Mill⟩ … put out one by one as the making of the table proceeds" | S | Vol II p 69, 20 Feb 1836 |
+| Result signals | zero of a counting wheel and running up act on the mill barrels A–F through "conditional arms", inside an operation ("Running up may put conditional arms before barrel of C", p 139); **none reaches a drum** | S (mill); NF (drum) | Vol II pp 132–141, June 1836 |
+| Formulae written as fixed lists | "Rec. a & b — Mult a by b / send out ab …" (p 117, 11 May); "1 Receive T on Store / 2 Give off T from Store to Store and to Print.g Ax / 3 Put T … in gear with Type circle" (p 145, 22 June) | S | Vol II pp 117, 145 |
+| Partial or counted repetition at drum level; how a run stops | not found; "Restore by backing [?barrel]" (p 128) is either a drum backing or a mill restore, kept apart | NF | Vol II pp 68–145 |
+| Why the drums were given up | no reason or loss stated in pp 122–145; p 129's sizing (800 inches of studs for 200 operations on four variables) fits the cards' stated gain, "extent of formulae … almost unbounded", but Babbage draws no conclusion on the page | NF (reason); I (extent) | Vol II p 129; history image 86 |
+| "One great wheel" (p 65) | not described; "central wheel(s)" in these months is the store–mill transfer path (pp 93, 108, 120, 130); p 128's arms from a centre carry no text | NF | — |
 
 ## 2. Against Bromley (1990, p 76)
 
@@ -78,13 +92,13 @@ with the images in a second, independent AI reading, also unchecked by a person.
 
 ## 4. Gaps (next reading)
 
-Read in the second survey: Vol XIII pp 136–151, Vol II pp 64–67, 120–121, 146–148, A/021 and A/033 at
-overview, A/035 in part. Still unread, in order of priority: **Vol II pp 122–145** (23 May – 25 June
-1836, between the store and mill drums and the card proposal: why the drums were given up); **Vol II
-pp 68–119** (Feb – May 1836, read earlier for running up, not for drums); **A/018–A/020, A/026, A/027**
-(Sketches 5, 7, 7*, 10*, 11, July 1835 – early 1836, the most likely to draw the drum "under the
-engine"); the right half of A/035 and the pencil strip of A/033; Vol XIII image 90 right page; N/001's
-pencil draft; Bromley 1987 and his 1980 reports (unavailable). Side finding, checked (`sources/notes/n003-dating-check.md`): six N/003 entries are
+Read: Vol XIII pp 136–151; Vol II pp 64–67, 120–148 at full resolution and pp 68–119 at overview; A/021
+and A/033 at overview, A/035 in part. Still unread: **A/018–A/020, A/026, A/027** (Sketches 5, 7, 7*,
+10*, 11, July 1835 – early 1836, the most likely to draw the drum "under the engine"; about 400 tiles
+each); the right half of A/035 and the pencil strip of A/033; pencil notes on Vol II pp 122, 140, 142,
+144; Vol XIII image 90 right page; N/001's pencil draft; Bromley 1987 and his 1980 reports
+(unavailable). Uncertain words for a person: p 128 "[?barrel]" and its interlined line; p 129
+"[?surface]", "[?axis]", "[?rings]", "[?ht]". Side finding, checked (`sources/notes/n003-dating-check.md`): six N/003 entries are
 1835 events copied onto the 1836 sheet a year late — Barrels May (racks and central wheels), Aug ("Each
 variable to have a barrel") and Oct (incompatible cases, 24), Selectors June (adjustable snail, 23),
 Carriage June (circular chain, probable) and July (superposition of motion, Vol XIII p 119); April General
@@ -92,12 +106,45 @@ Plans undetermined (A/033 unread). In the other direction three N/002 entries ar
 "one barrel per variable" plan is of July 1835, under drum control, not of August 1836. No date the
 repository relies on changes.
 
+## 5. The model (`src/drum.rs`, `tests/drum.rs`, `control/drum/`)
+
+Built after the three surveys, on what they state and nothing more: a fixed sequence of steps set by
+hand; one step per operation, taken when it ends; at each step, transfers and an operation; after the
+last step, back to the first; the run stopped from outside. It reuses the card machine of `sketch.rs`,
+so drums and cards are compared on one footing. Three media:
+
+| Medium | Date | Can order | Source |
+|---|---|---|---|
+| `drum-1835` | July 1835 | operations and results, in a recommencing cycle | Vol XIII pp 140–141; history images 89–90 |
+| `drums-1836` | Feb – June 1836 | the same, and the mill's repetition of one operation a number of times (7 Mar 1836) | Vol II pp 65, 120; Vol 2 p 84 |
+| `cards-1836` | 30 June – 10 July 1836 | the same as `drums-1836` | Vol II pp 146, 150; history image 86 |
+
+Decks: `differences-1835` (x³ by differences, the job of Vol XIII p 138), `iterate-1836` (x′ = a + bx,
+Vol II p 148), `multiply-table-1836` (a repeated addition in each pass). All run as endless tables with
+their expected results. What the tests pin (`cargo test --test drum`):
+
+- **The drums of 1836 and the first cards order exactly the same decks, with the same results**, over
+  the three drum decks and the whole 1836–1838 card suite (`docs/expressiveness.md`). The great drum of
+  1835 orders a subset: it lacks only the repeated operation, which is a mill ability of March 1836.
+- Every deck of the 1837–1838 suite that they refuse is refused for a combinatorial card, a backing card
+  (a repeated or counted part of the sequence) or a course chosen by a result: the abilities of
+  December 1837 onward, and of 1843.
+- No deck they accept ends of itself.
+
+**What this shows and does not.** On the semantics the sources state, the change from drums to cards in
+mid-1836 did not change what could be ordered at the application level; it changed extent, setting and
+keeping (reading A). That equality is **a consequence of the sources' semantics, not an independent
+finding**: the model gives drums and first cards the same rules because the pages describe the same
+cycle. It does not exclude (B) or (C): a drum ability not described on any page read (the general
+arrangements are unread) would not be in the model, and the drums' extent is not modelled at all —
+p 129's sizing (200 operations per variable) suggests a practical limit of length, which cards removed,
+not of kind. The first change in kind found on cards is the backing of card sets passing different
+numbers of times, 31 July 1836 (Vol II pp 178–179), a month after the proposal. Bromley's looping and
+branching remain unfound at drum level; his account is not shown wrong (he cites no sheet).
+
 ## 5. Status
 
-Open. No model built. What is now specified by the sources, for the great drum of 1835 and the drums
-of February–June 1836: a fixed sequence of steps, set by hand from the formula; one step per operation,
-taken when the operation ends; transfers (store) and operations (mill) named at each step; after the
-last step, back to the first. Not specified: anything that reads a result, any partial or counted
-repetition, and how a run stops. That is enough for a minimal model of reading (A), but the unread Vol
-II pages 68–145 are where (B) would show if it exists, so they are read before the model is built; the
-model, when built, carries (B) and (C) as named open alternatives, not as excluded.
+Open. Model built (29 Nov 2026) for reading (A), on the three surveys; (B) and (C) open. Next: the
+general arrangements A/018–A/020, A/026, A/027 for the drum's mechanism, and the 31 July 1836 card sets
+as a dated configuration in `sketch.rs`. A possible notebook, "Before the Punched Card: How Babbage
+First Programmed His Computer", is not drafted.
