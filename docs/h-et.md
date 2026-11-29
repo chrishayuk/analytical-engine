@@ -37,6 +37,37 @@ H-201 (`h-201.md`). Nothing here is assumed by any simulator.
    written before marks, erasures — anything showing the arithmetic was done
    first.
 
+## 3a. What the second reading found (29 Nov 2026)
+
+- **The Science Museum (BAB/F):** "Most of the notations, except in the
+  earliest part of the series, are 'walk throughs' or 'traces' of
+  micro-programs …"; the Series L record: "Earlier examples of user program
+  'traces' are found amongst the earliest Series F notations." Nothing more
+  on the earliest part.
+- **Babbage on notations as design tools:** 1826 (Phil. Trans. 116, p 261):
+  "In contriving machinery … it furnishes most important assistance";
+  Passages p 104–105 (1852 letter): "Without the aid of this language I could
+  not have invented the Analytical Engine"; Vol XIII history image 90 (early
+  1835): "the several cases of the actions of each fig. axis were made and
+  their vertical motion found and notations made" — before the barrels were
+  designed.
+- **Numbers worked first:** Vol XIII p 22 (March 1835) multiplies out
+  2314 × 436 before the division is traced on pp 23–24.
+- **The January charts themselves:** F/021–024 and F/026's number columns
+  (read at full resolution) are a clean fair copy, operands at the head
+  ("09889 / 49"), results at the band ends, no working and no corrections;
+  the corrections on the January sheets change the machinery, not the
+  numbers.
+- **The history sheets' "Notations" columns are empty** for Sept 1834 – 1836.
+- **A comparison before subtraction** is Babbage's idea of Nov–Dec 1834
+  (feelers, history image 91): it bears on reading (a), but the January
+  charts subtract and restore rather than feel first.
+
+Net: reading (c) is consistent with everything found — Babbage used
+notations to contrive machinery, worked numbers before tracing them, and
+the January charts are fair copies with exact results — but no source says
+how F/018–029 were made. Not settled.
+
 ## 4. Status
 
 Open. If (c) or (d) holds, the reconstructions of these sheets remain valid

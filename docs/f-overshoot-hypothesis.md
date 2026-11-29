@@ -38,6 +38,35 @@ this way; warnings are defined from the figures, not from tooth turns; a
 round of borrowing is cage by cage, its match with a sequential loop
 argued, not proved.
 
+## Second archive reading (29 Nov 2026; `sources/notes/carriage-drawings-and-chart-method-1834-1836.md`, 6ef26b3)
+
+This changes the picture. Babbage had, in 1834–35, the **ideas** a pre-test
+needs, though not joined to "carriage prevented":
+
+- **Comparison before subtraction, Nov–Dec 1834** (Vol XIII history, image
+  91, written from May 1836; checked on the image): "I proposed that feelers
+  should try the 1st fig. both of Div.r and dividend if the former were
+  smallest subtract and proceed as before if the latter advance one fig to
+  the right … If the 1st fig of each are equal feel the 2nd and so on untill
+  an inequality take place". For 4000 against 4900 the feelers find 4 = 4,
+  then 0 < 9: no subtraction. A comparison from the top figure down, not the
+  warnings-and-zeros chain of H-OD, but the same decision.
+- **A comparing mechanism, 7 March 1835** (Vol XIII p 22; history image 89,
+  "a plan for finding which is largest of two numbers"): "B > A b rises /
+  A > B a rises", beside an overshooting subtraction.
+- **Foreseeing carriage through a chain of nines, Oct 1834** (history image
+  92; A/004, 25 Oct 1834): the chain is set by the wheels' own figures before
+  the carry is made. **This corrects the first reading**, which dated
+  anticipation to November 1836: the idea is of October 1834; what is of
+  November 1836 is the anticipating wheel.
+
+Still not found: the same chain carrying a **borrow** through 0s, the top
+of a chain being felt so that carriage is prevented, or any of these
+mechanisms in the January 1836 charts — which subtract and then restore,
+rather than feeling first. So: **H-OD remains unsupported as the mechanism
+of the January charts; a comparison before subtraction is documented as
+Babbage's idea from Nov–Dec 1834, by feelers working from the top.**
+
 ## The archive reading (`sources/notes/overshoot-detection-1834-1836.md`, e2a99af)
 
 **No passage found, 1834 – early 1836, detects an overshoot before the

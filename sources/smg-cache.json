@@ -4,6 +4,46 @@
   "tile": 512,
   "images": [
     {
+      "image": "212/661",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/212%2F661%2FCarriage_No.ptif",
+      "width": 11390,
+      "height": 8014,
+      "tiles": 230,
+      "complete": false
+    },
+    {
+      "image": "212/670",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/212%2F670%2FCarriage_9__Geraing__c_of_Sketch_No.ptif",
+      "width": 11050,
+      "height": 8074,
+      "tiles": 0,
+      "complete": false
+    },
+    {
+      "image": "212/680",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/212%2F680%2FFig.ptif",
+      "width": 8496,
+      "height": 11564,
+      "tiles": 391,
+      "complete": true
+    },
+    {
+      "image": "212/681",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/212%2F681%2FFig_1_plan__fig_2_elevation__Fig_C_Carriage_No.ptif",
+      "width": 8442,
+      "height": 11532,
+      "tiles": 391,
+      "complete": true
+    },
+    {
+      "image": "212/683",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/212%2F683%2FAddition_No_4_Carriage_No.ptif",
+      "width": 11440,
+      "height": 6730,
+      "tiles": 0,
+      "complete": false
+    },
+    {
       "image": "216/259",
       "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F259%2FBabbage_Papers__Table_Multiplication_1836_Jan_5.ptif",
       "width": 9581,
@@ -18,6 +58,14 @@
       "height": 6405,
       "tiles": 156,
       "complete": true
+    },
+    {
+      "image": "216/262",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F262%2FBabbage_Papers__Table_Division_1836_Jan_8.ptif",
+      "width": 5004,
+      "height": 6405,
+      "tiles": 24,
+      "complete": false
     },
     {
       "image": "216/263",
@@ -76,6 +124,14 @@
       "complete": true
     },
     {
+      "image": "216/279",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F279%2FBabbage_Papers__Division_without_Table_1836_Jan_13.ptif",
+      "width": 4983,
+      "height": 6442,
+      "tiles": 42,
+      "complete": false
+    },
+    {
       "image": "216/280",
       "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F280%2FBabbage_Papers__Division_without_Table_1836_Jan_13.ptif",
       "width": 9315,
@@ -106,6 +162,14 @@
       "height": 6405,
       "tiles": 247,
       "complete": true
+    },
+    {
+      "image": "216/291",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F291%2FBabbage_Papers__Square_Root_1836_Jan_15.ptif",
+      "width": 4951,
+      "height": 6369,
+      "tiles": 24,
+      "complete": false
     },
     {
       "image": "216/292",
@@ -188,6 +252,86 @@
       "complete": true
     },
     {
+      "image": "216/325",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F325%2FBabbage_Papers__Notation_for_Division_1836_Mar_30.ptif",
+      "width": 5499,
+      "height": 6378,
+      "tiles": 28,
+      "complete": false
+    },
+    {
+      "image": "216/329",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F329%2FBabbage_Papers__Notation_for_Multiplication_1836_Apr_8.ptif",
+      "width": 4987,
+      "height": 6401,
+      "tiles": 28,
+      "complete": false
+    },
+    {
+      "image": "216/337",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F337%2FBabbage_Papers.ptif",
+      "width": 4879,
+      "height": 6365,
+      "tiles": 24,
+      "complete": false
+    },
+    {
+      "image": "216/355",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F355%2FBabbage_Papers__Notation_for_Square_Root_1836_May_3.ptif",
+      "width": 5182,
+      "height": 6440,
+      "tiles": 28,
+      "complete": false
+    },
+    {
+      "image": "216/388",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/216%2F388%2FBabbage_Papers__Extraction_of_Square_Root_1835_Apr_8.ptif",
+      "width": 5026,
+      "height": 6440,
+      "tiles": 62,
+      "complete": false
+    },
+    {
+      "image": "217/431",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/217%2F431%2FBabbage_Papers__Multiplication.ptif",
+      "width": 4897,
+      "height": 6570,
+      "tiles": 28,
+      "complete": false
+    },
+    {
+      "image": "217/483",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/217%2F483%2FBabbage_Papers__Notation_of_multiplication.ptif",
+      "width": 5067,
+      "height": 6523,
+      "tiles": 28,
+      "complete": false
+    },
+    {
+      "image": "217/514",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/217%2F514%2FBabbage_Papers__Multiplication_Sheet_1.ptif",
+      "width": 1622,
+      "height": 2642,
+      "tiles": 12,
+      "complete": false
+    },
+    {
+      "image": "218/636",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/218%2F636%2FBabbage_Papers__Multiplication_1839_Feb.ptif",
+      "width": 4094,
+      "height": 6455,
+      "tiles": 28,
+      "complete": false
+    },
+    {
+      "image": "218/652",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/218%2F652%2FBabbage_Papers__Notation_of_Division_1839_Feb.ptif",
+      "width": 4018,
+      "height": 6375,
+      "tiles": 28,
+      "complete": false
+    },
+    {
       "image": "225/291",
       "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/225%2F291%2FBabbage_Papers__Sketch_Book_Volume_III.ptif",
       "width": 4941,
@@ -244,6 +388,62 @@
       "complete": true
     },
     {
+      "image": "228/974",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/228%2F974%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4928,
+      "height": 3144,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "228/975",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/228%2F975%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4928,
+      "height": 3144,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "228/981",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/228%2F981%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4964,
+      "height": 3102,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/22",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F22%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 3709,
+      "height": 3126,
+      "tiles": 44,
+      "complete": false
+    },
+    {
+      "image": "229/42",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F42%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4993,
+      "height": 3126,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/43",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F43%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4993,
+      "height": 3126,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/44",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F44%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4993,
+      "height": 3126,
+      "tiles": 70,
+      "complete": true
+    },
+    {
       "image": "229/47",
       "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F47%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
       "width": 4969,
@@ -256,8 +456,64 @@
       "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F48%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
       "width": 4969,
       "height": 3126,
-      "tiles": 35,
-      "complete": false
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/49",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F49%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4969,
+      "height": 3126,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/50",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F50%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4970,
+      "height": 3103,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/51",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F51%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4970,
+      "height": 3103,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/52",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F52%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4970,
+      "height": 3103,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/53",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F53%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4946,
+      "height": 3103,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/54",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F54%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4946,
+      "height": 3103,
+      "tiles": 70,
+      "complete": true
+    },
+    {
+      "image": "229/55",
+      "source": "https://zoom.sciencemuseumgroup.org.uk/iiif/3/229%2F55%2FBabbage_Papers_S19__Scribbling_Book_Volume_XIII.ptif",
+      "width": 4946,
+      "height": 3103,
+      "tiles": 70,
+      "complete": true
     },
     {
       "image": "322/957",

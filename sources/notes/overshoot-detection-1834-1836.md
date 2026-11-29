@@ -4,6 +4,14 @@ Read by a coding agent from the Science Museum Group images (CC BY-NC-SA
 4.0, The Babbage Papers at the Science Museum, London), 28–29 November 2026.
 **No person has checked these readings.**
 
+> **Correction, 29 Nov 2026** (`carriage-drawings-and-chart-method-1834-1836.md`):
+> anticipating carriage as an **idea** dates from October 1834 (Vol XIII
+> history image 92, "Plan to make the Eng. foresee that carriage must
+> happen in consequence of carr. to any number of nines"; A/004, 25 Oct
+> 1834). What is of November 1836 is the anticipating wheel. And a
+> comparison of divisor and dividend by feelers before subtracting is
+> proposed for Nov–Dec 1834 (history image 91).
+
 
 **The question.** In the chart of division without table (F/021–024,
 13 Jan 1836; `docs/f-div-rules.md`, `docs/f-div-f021.md`) a subtraction
