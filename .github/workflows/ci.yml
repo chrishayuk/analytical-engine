@@ -156,6 +156,33 @@ jobs:
           #print axioms Babbage.CardSets.run_local
           #print axioms Babbage.CardSets.window_not_computed
           #print axioms Babbage.CardSets.window_not_drum
+          #print axioms Babbage.Drum.dtrap_to_cards
+          #print axioms Babbage.Drum.cards_to_dtrap
+          #print axioms Babbage.Drum.deck_drum37
+          #print axioms Babbage.Drum.drum37_steps
+          #print axioms Babbage.Drum.drum37_count_from_store
+          #print axioms Babbage.Drum.drum_trap_halts
+          #print axioms Babbage.Drum.machine_halts_of_drum_trap
+          #print axioms Babbage.Drum.drum_trap_iff
+          #print axioms Babbage.Drum.drum37_never_halts
+          #print axioms Babbage.fwd_bound
+          #print axioms Babbage.straight_le_pow
+          #print axioms Babbage.straight_le_tw
+          #print axioms Babbage.empty37_le_pow
+          #print axioms Babbage.empty37_le_tw
+          #print axioms Babbage.sets_le_pow
+          #print axioms Babbage.sets_le_tw
+          #print axioms Babbage.dbl_halts
+          #print axioms Babbage.no_two_pow_1836
+          #print axioms Babbage.sep_numcards
+          #print axioms Babbage.no_tet_1836
+          #print axioms Babbage.sep_store
+          #print axioms Babbage.sets_no_two_pow
+          #print axioms Babbage.sets_no_tet
+          #print axioms Babbage.CardSets.unroll_constReps
+          #print axioms Babbage.CardSets.lever_constReps
+          #print axioms Babbage.CardSets.lever_in_1836
+          #print axioms Babbage.CardSets.lever_no_two_pow
           LEAN
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           # every theorem printed, and each depends only on standard axioms

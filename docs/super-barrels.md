@@ -195,6 +195,33 @@ the model. The first change in kind found on cards is the card sets of 31 July 1
 proposal (being reconstructed: `sources/notes/card-sets-july-1836.md`). Bromley's looping and branching
 remain unfound at drum level; his account is not shown wrong (he cites no sheet).
 
+**Conditional universality of the March 1836 drums, proved under two assumptions**
+(`formal/Babbage/DrumTrap.lean`, no sorry; axioms `propext`, `Quot.sound`, and `Classical.choice` through
+case analysis and `Trap.lean`). The drum machine above is given a Model D ending (`DTrapStops`): the run
+is **ended by a trap** when the step the drum stands at is an operation the mill cannot do (a division
+that is not exact, or by zero), and the store at that moment is the result. This is kept apart from
+halting (a drum never halts: `drum_never_halts`, `cards_not_halts`), from the model's external
+observation limit (not used), and from other errors (a count that is not a whole number is an error, not
+a trap; the decks used never meet one). `deck_drum37`: `Trap.lean`'s December 1837 deck `trapDeck37` is
+exactly a drum, operation and repeated-operation steps followed by one return to the first step.
+`dtrap_to_cards`, `cards_to_dtrap`: a drum is ended by a trap exactly when its first-card deck stops at a
+trap, in the same state. So (`drum_trap_halts`, `machine_halts_of_drum_trap`, `drum_trap_iff`): **for
+every well-formed counter machine and every input, a drum of the `drums-1836-03` kind is ended by a trap
+exactly when the machine halts, with the machine's counters in its store.**
+
+The assumptions, each necessary to the construction: (1) the **store reading of rule 3a** — the drum's
+repeated operations take their count from a counter's column (`drum37_count_from_store`); no page of 1836
+says where the count comes from (`docs/semantics.md`, rule 3a); (2) **Model D** — a failed operation
+read as the end of the run, a project assumption that no page of Babbage's states; (3) unbounded whole
+numbers and store, and a drum of any length (capacity, studs and the great drum's extent are not
+modelled); (4) Minsky's theorem that counter machines are universal, cited. It is a theorem about an
+idealised reconstruction, **not** a claim that Babbage designed, or saw, a universal computer in March
+1836. What fails without each: without Model D a drum never ends and so computes nothing by ending
+(`drum37_never_halts`); with counts from number cards only, the construction is unavailable, and the C1
+growth bound (`no_tetration`) does **not** apply to drums, since it covers halting runs of decks with no
+unconditional backing and a drum's deck has one (likewise `Trap.lean`'s `no_tetration_reach`). Whether
+drums with counts from number cards are universal under Model D is **open**.
+
 ### The card sets of 31 July 1836 (`sources/notes/card-sets-july-1836.md`)
 
 Read 29 Nov 2026 by an AI agent, unchecked by a person; the p 179 passage and the No 5 header re-cropped and
@@ -292,5 +319,5 @@ variable" is a July 1835 plan, under drum control. No date the repository relies
 
 Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. Done since: the card
 sets of 31 July 1836 read and built (`docs/card-sets-1836.md`), the general arrangements read (§1d).
-Then: an explicit theorem on whether the March 1836 drums, under the store reading and Model D, are
-already general; then the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
+The March 1836 drums under the store reading and Model D are proved general (§5, `DrumTrap.lean`;
+open with counts from number cards only). Then: the notebook "Before the Punched Card: How Babbage First Programmed His Computer".

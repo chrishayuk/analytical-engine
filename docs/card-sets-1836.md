@@ -7,7 +7,7 @@ choice and says so. S = stated on the pages, I = implied (by the pages or by No 
 choice that no page makes.
 
 Code: `src/cardsets.rs`, `tests/cardsets.rs`, decks in `control/cardsets/`. Proofs:
-`formal/Babbage/CardSets.lean` (no `sorry`; axioms `propext`, `Quot.sound`). `sketch::CONFIGS`,
+`formal/Babbage/CardSets.lean` (no `sorry`; axioms `propext`, `Quot.sound`); `Straight.lean` and `LeverFixed.lean` for §3.6. `sketch::CONFIGS`,
 `sketch::DECKS` and `report_json` are unchanged: the new configurations live beside them and reuse
 the card machine of `sketch.rs` card by card, as `drum.rs` does.
 
@@ -209,8 +209,8 @@ What this does and does not establish:
   is open. It is not trivial: the lever writes an unbounded window, which a drum, with its fixed
   columns, could keep only by coding many numbers into a few. And under the store reading of rule 3a
   with Model D, the drums are already general: `Trap.lean`'s `trapDeck37` is operation and
-  repetition cards followed by one return to card 0, which is the form of a drum deck (observed, not
-  stated as a theorem), and it simulates any counter machine (`trap37_halts`). On that reading, then,
+  repetition cards followed by one return to card 0, which is the form of a drum deck (proved: `deck_drum37`), and it simulates any counter machine
+  (`trap37_halts`; for the drum itself `drum_trap_iff`, `formal/Babbage/DrumTrap.lean`). On that reading, then,
   no configuration later than March 1836 can compute a function of fixed-width inputs that the drums
   cannot. The window separation survives because it is not about which functions of fixed inputs are
   computable.
@@ -240,15 +240,45 @@ unroll). As endless tables the lever computes the window and the sets cannot (no
 - **What 1837-12 adds beyond 1836-07: counts given by the data.** In a 1836-07 run the number of
   card times is fixed by the deck (90 for No 5, whatever the store: tested). Under 1837-12 it
   depends on the input: `factorial-1837` with 3, 5, 10 on the wheels passes 10, 16, 31 cards
-  (`counts_fixed_against_counts_given`). As expressiveness, **argued, not proved here**: every
-  1836-07 deck is a fixed straight-line deck of L cards (proved). With repetition counts from number
-  cards, `step_inv` (Growth.lean) bounds what one card makes by X^(3^(K+1)), so L cards give at most
-  a fixed power of the input, and n ↦ n!, which 1837-12 computes from n on the wheels, is beyond
-  every such deck. With counts from the store, `step_invS` (GrowthStore.lean) bounds one card by a
-  tower of three 2s, so L cards give a tower of fixed height, and n ↦ 2↑↑n, which 1837-12 computes
-  (`tower_halts`), is beyond every such deck. Composing these bounds over a straight-line deck is
-  not written in Lean. (The inputs differ in place: on the wheels for 1837-12, in the store for
-  1836-07, which has no wheels; rule 15 allows both.)
+  (`counts_fixed_against_counts_given`). As expressiveness, see §3.6 (proved).
+
+### 3.6 Proved: fixed schedules against December 1837; the lever for fixed inputs
+
+`formal/Babbage/Straight.lean` and `formal/Babbage/LeverFixed.lean` (no sorry; axioms `propext`,
+`Quot.sound`, and `Classical.choice` in the whole-number separations, through core Lean's `Int`
+lemmas). Conventions: **normal halting** (passing the last card; an error is not an ending), whole
+numbers, the input n placed before the first card in fixed store columns **and on the combinatorial
+wheels** (rule 15), the same initial state given to both decks.
+
+- **Bounds** (`fwd_bound`: a run that only goes forward passes each card at most once). A deck of
+  `c1836` (the straight-line decks, to which every run of a fixed number of passes of 1836-07 or
+  1836-07-L unrolls) with counts from number cards gives off at most X^((3^(K+1))^L) from numbers
+  within X (`straight_le_pow`; for the card sets `sets_le_pow`): a power of the input fixed by the
+  deck. With counts from the store too: at most a tower of 2s of height 3L on X + 2L
+  (`straight_le_tw`, `sets_le_tw`).
+- **Separation, counts from number cards in both** (`sep_numcards`). `dblDeck`
+  (`× v1 2 > v1; back counted; result v1`), accepted by December 1837 and with no repetition card,
+  halts with the single result 2ⁿ from n on the wheels, for every n ≥ 1 (`dbl_halts`); for every
+  `c1836` deck with counts from number cards there is an n ≥ 1 at which it does not halt with 2ⁿ
+  among its results (`no_two_pow_1836`); nor does any fixed number of passes of the card sets
+  (`sets_no_two_pow`) or of the lever (`lever_no_two_pow`).
+- **Separation, counts from the store allowed in both** (`sep_store`). `towerDeck` (December 1837)
+  gives 2↑↑n (`tower_halts`); no `c1836` deck does, whatever its counts (`no_tet_1836`,
+  `sets_no_tet`).
+- **What it rests on: the input on the wheels.** With the input in store columns only (wheels empty),
+  December 1837 obeys the same bounds (`empty37_le_pow`, `empty37_le_tw`): its combinatorial card
+  cannot stand before a counted backing to card 0, so a counted backing meets empty wheels and errs,
+  and a halting run passes no backing card. Under that input convention the bounds do not separate
+  December 1837 from the straight-line decks.
+- **The lever, fixed-column inputs, number-card counts, normal termination** (item 3 of §4). The
+  pass machine never halts, so normal termination must be supplied; read as stopping after a number
+  of passes fixed by the deck, the lever adds nothing: `lever_in_1836` (the unrolled deck is a
+  `c1836` deck that halts with exactly the lever's store and results, or errs with it, from every
+  store; it keeps number-card counts, `lever_constReps`). **Open:** the lever's endless table from
+  fixed-column inputs against a drum's table (counts from number cards, no Model D). The lever can
+  write and read back an unbounded window, which a drum with finitely many columns could only imitate
+  by coding many numbers into a few; no such coding, and no impossibility proof, is known. A lever
+  whose stop is set by the data is not on the pages and is not modelled.
 
 ### 3.5 Summary
 
@@ -257,10 +287,10 @@ unroll). As endless tables the lever computes the window and the sets cannot (no
 | drum-1835 / drums-1836-02 → drums-1836-03 | the repeated operation (tested, `drum.rs`) | — | not examined here |
 | drums-1836-03 ↔ cards-1836 | none (tested; same rules) | — | none (proved, `Drum.lean`) |
 | cards-1836 / drums-1836-03 → 1836-07 (sets) | yes: card sets (tested) | yes: about m-fold, a constant factor (tested; unrolling proved) | **none** (proved: every run unrolls, under both readings of rule 3a) |
-| cards-1836 / drums-1836-03 → 1836-07-L | yes (tested) | yes: m against m·K(K+1)/2, unbounded (tested; proved) | **yes, for the whole store as input** (proved: `window_not_computed`, `window_not_drum`, under both readings); for fixed-width input not shown, and none for No 5 (tested) |
+| cards-1836 / drums-1836-03 → 1836-07-L | yes (tested) | yes: m against m·K(K+1)/2, unbounded (tested; proved) | **yes, for the whole store as input** (proved: `window_not_computed`, `window_not_drum`, under both readings); for fixed-width input, none for a number of passes fixed by the deck (proved, `lever_in_1836`), endless tables open; none for No 5 (tested) |
 | 1836-07 ↔ 1836-07-L | each refuses the other's arrangement (MC) | the lever's deck is fixed, the sets' grows (tested) | the same for finite K (tested); the lever's window beyond the sets (proved, as above) |
-| 1836-07 → 1837-12 | 1837-12 refuses card sets (tested) | 1837-12 needs the unrolled deck (tested, proved accepted); nothing shorter known | 1837-12 computes n!, 2↑↑n from data-given counts, beyond every 1836-07 deck (argued from `step_inv`, `step_invS`) |
-| 1836-07-L → 1837-12 | as above | as above | 1837-12 does not compute the window (proved); 1837-12's computed counts beyond 1836-07-L's halting runs: not asked (lever runs do not halt) |
+| 1836-07 → 1837-12 | 1837-12 refuses card sets (tested) | 1837-12 needs the unrolled deck (tested, proved accepted); nothing shorter known | 1837-12 computes 2ⁿ (counts from number cards) and 2↑↑n (counts from the store) from n on the wheels, beyond every 1836-07 run of a fixed number of passes (proved, §3.6); with the input in columns only, no separation by these bounds (proved, `empty37_le_pow`) |
+| 1836-07-L → 1837-12 | as above | as above | 1837-12 does not compute the window (proved); 1837-12 gives 2ⁿ from n on the wheels, beyond every fixed number of lever passes (proved, `lever_no_two_pow`; lever runs themselves do not halt) |
 
 ## 4. Open questions
 
@@ -271,11 +301,12 @@ unroll). As endless tables the lever computes the window and the sets cannot (no
    3) and No 3's tallies "1 1 2 1 1 1" may record when the auxiliary sets move. If so, rule S4 (the
    end-of-calculation mark) and the one-card-per-pass tapes (S2, S3) could be replaced by what they
    record. They should be read at full scale.
-3. **Fixed-width separation.** Is there a lever deck with inputs in fixed columns whose table no drum
-   deck gives, with counts from number cards only? Under the store reading with Model D the answer is
-   no (§3.3); otherwise open.
-4. **Straight-line growth bounds in Lean.** Composing `step_inv` and `step_invS` over a fixed
-   straight-line deck would make the 1836-07 / 1837-12 separation of §3.4 a theorem.
+3. **Fixed-width separation.** Is there a lever deck with inputs in fixed columns whose endless table
+   no drum deck gives, with counts from number cards only? Under the store reading with Model D the
+   answer is no (§3.3, `drum_trap_iff`); for a number of passes fixed by the deck, normal halting, the
+   answer is no (`lever_in_1836`, §3.6); for endless tables otherwise, open.
+4. **Straight-line growth bounds in Lean.** Done (§3.6: `straight_le_pow`, `straight_le_tw`,
+   `sep_numcards`, `sep_store`).
 5. **The 1842–1843 configurations** (`Note43.lean`) are not covered by `run_local`; their new card
    reads a named column, so the window argument should carry over (argued).
 6. **Blanks.** How an auxiliary set's "blank" combines with F's card (R4) is not on the page; a

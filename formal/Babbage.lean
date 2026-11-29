@@ -16,3 +16,6 @@ import Babbage.Overshoot
 import Babbage.SRT
 import Babbage.Drum
 import Babbage.CardSets
+import Babbage.DrumTrap
+import Babbage.Straight
+import Babbage.LeverFixed
