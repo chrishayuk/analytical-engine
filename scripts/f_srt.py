@@ -51,16 +51,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from f_overshoot import sub_nocarry, overshoots  # noqa: E402
 
 
+class Capacity(ValueError):
+    """A figure would be lost above the top cage, or a result figure would exceed 9."""
+
+
 def figs(s, cages):
-    return [int(c) for c in reversed(str(s).rjust(cages, "0"))]
+    """A whole number >= 0 set on `cages` wheels, figure by figure; refused if it does not fit."""
+    t = str(s)
+    if not t.isdigit():
+        raise ValueError(f"{s!r} is not a whole number written in figures")
+    if len(t.lstrip("0")) > cages:
+        raise Capacity(f"{s} does not fit {cages} cages")
+    return [int(c) for c in reversed(t.lstrip("0").rjust(cages, "0"))]
 
 
 def show(w):
     return "".join(map(str, reversed(w)))
-
-
-class Capacity(ValueError):
-    """A figure would be lost above the top cage, or a result figure would exceed 9."""
 
 
 def place(num_figs, offset, cages):
@@ -114,6 +120,8 @@ def wheel_inc(d, k=1):
             if d[c] != 0:
                 break
             c += 1
+        else:
+            raise Capacity("the counting wheel ran over its top cage")
     return d
 
 
@@ -126,6 +134,8 @@ def wheel_dec(d):
         if old != 0:
             break
         c += 1
+    else:
+        raise Capacity("the counting wheel was turned back below zero")
     return d
 
 
@@ -229,6 +239,10 @@ if __name__ == "__main__":
         ("alignment too low (a figure > 9)", lambda: run("div", 990, 1, figures=1, offset=0, cages=5)),
         ("step out of the top", lambda: run("div", 90000, 7, figures=5, offset=4, cages=5)),
         ("subtrahend above the top", lambda: run("div", 5, 99999, figures=1, offset=1, cages=5)),
+        ("divisor wider than the wheels", lambda: run("div", 5, 123456, figures=1, offset=0, cages=5)),
+        ("negative operand", lambda: run("div", -5, 3, figures=1, offset=0, cages=5)),
+        ("counting wheel over its top", lambda: wheel_inc([9, 9, 9])),
+        ("counting wheel below zero", lambda: wheel_dec([0, 0, 0])),
     ]:
         try:
             r = call()

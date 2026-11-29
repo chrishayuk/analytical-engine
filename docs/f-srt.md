@@ -10,7 +10,9 @@ figure (7 of 11 chart bands). Since then: figures that would leave the
 wheels, a zero divisor and a result figure above 9 are refused rather than
 dropped; the checker requires the scaled remainder to be exact (nothing
 below the scale); the chart comparison reports the sequence length; and
-boundary cases are run separately (below). Operations here are cage by
+boundary cases are run separately (below). Second pass (29 Nov): the
+counting wheel refuses to run over its top or below zero; an operand that is
+negative or wider than the wheels is refused. Operations here are cage by
 cage, not tooth by tooth: tooth-level behaviour of the same primitives is in
 `scripts/f_div.py`, `f_control.py` and `formal/Babbage/DivNoCarry.lean`.
 
@@ -49,6 +51,10 @@ Boundaries (each must be refused or exact):
   alignment too low (a figure > 9): refused (result figure 1 would exceed 9: the alignment supplied is too low)
   step out of the top: refused (stepping up would carry the figure 2 out of the top cage)
   subtrahend above the top: refused (subtrahend figure 9 at cage 5 is above the top cage 4)
+  divisor wider than the wheels: refused (123456 does not fit 5 cages)
+  negative operand: refused (-5 is not a whole number written in figures)
+  counting wheel over its top: refused (the counting wheel ran over its top cage)
+  counting wheel below zero: refused (the counting wheel was turned back below zero)
   0 ÷ 7: 0 r 0
   6 ÷ 7: 0 r 6
   7 ÷ 7: 1 r 0
