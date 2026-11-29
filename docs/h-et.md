@@ -68,6 +68,18 @@ notations to contrive machinery, worked numbers before tracing them, and
 the January charts are fair copies with exact results — but no source says
 how F/018–029 were made. Not settled.
 
+## 3b. Third reading (29 Nov 2026; `sources/notes/carriage-drawings-2-1834-1835.md`)
+
+Vol XIII pp 26–35 (March 1835): five methods of division compared on paper
+by the machinery each needs — axes, carriages and "loss of time" — and the
+square root worked by hand in figures (pp 34–35, 16 March), each overshoot
+added back afterwards. No mention of notations. It shows the arithmetic and
+the comparison of mechanisms being worked before machinery was settled,
+which is consistent with reading (c), but it is of March 1835, not of the
+January 1836 charts. It also bears on reading (a): a pre-test existed as a
+plan (a trial subtraction on a subsidiary axis, method 3) and was not the
+method kept. Not settled.
+
 ## 4. Status
 
 Open. If (c) or (d) holds, the reconstructions of these sheets remain valid

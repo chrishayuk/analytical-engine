@@ -121,6 +121,7 @@ was to end a repeated subtraction and carry. Sources:
 | 21 Nov 1834 | N/001 | "Running up" | conceived |
 | Nov – Dec 1834 (written 1836) | Vol XIII image 91 | **feelers compare divisor and dividend from the top figure down, before subtracting**; "If the 1st fig of each are equal feel the 2nd and so on untill an inequality take place" | conceived; a proposal recorded retrospectively |
 | 7 Mar 1835 | Vol XIII p 22; image 89 | "a plan for finding which is largest of two numbers": "B > A b rises / A > B a rises" | conceived (sketch) |
+| 13 Mar 1835 | Vol XIII pp 30–31, "History of contrivances for Division" | five methods in order: feelers on snails; feelers when the top figures are equal ("10 subtr.ns instead of one"); **a trial subtraction on a subsidiary axis**, the overshoot told before the dividend is altered; four extra axes; **kept**: subtract from the dividend, "the running up of 999 &c … threw in add.n [?of] D.r and prevented regis.n", needing "only two carriage" | conceived; written at the time |
 | Mar 1835 | Vol XIII pp 22–24 | a traced division whose dividend was made by multiplying the chosen quotient (2314 × 436); "The fact of — occurring informs us that 1S has had one subtr. too much" (overshoot learned after) | worked example |
 | 5 Oct 1835 | Vol XIII; F/033 | the carriage warning: a wheel passing its own zero | conceived |
 | 30 Nov – 31 Dec 1835 | Vol II pp 14–15, 46–47 | division: subtract "untill a running up occurs when add complement" (overshoot learned from the running up) | conceived |
@@ -130,7 +131,8 @@ was to end a repeated subtraction and carry. Sources:
 
 What this changes: anticipation of carriage is an idea of October 1834,
 not of November 1836; a comparison of the two numbers before subtracting
-is proposed in late 1834 and again sketched in March 1835; and yet the
+is proposed in late 1834 and again sketched in March 1835; a trial
+subtraction on a copy is planned and passed over by 13 March 1835; and yet the
 procedure written in late 1835 and the January 1836 charts subtract first
 and undo the overshoot. The order of the documents is not a demonstrated
 line of development, and nothing here says why the approach changed

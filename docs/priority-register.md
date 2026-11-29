@@ -230,6 +230,7 @@ Bromley 1990 searched, the Plan 28 blog, the SMG records).
 | H-OD (decision from warnings and zeros) | none found | (5) | — | **This project's hypothesis**; not a claim about Babbage. Its proof (`Overshoot.overshoot_iff`) is standard borrow-lookahead mathematics, which is not claimed. |
 | Machine-checked correctness of division and square root controllers at tooth/cage level, conditional on H-OD | none found | (5) | — | As C4: no formal verification of a Babbage arithmetic mechanism was found (section 8). The mathematics proved is elementary; what may be distinct is its application to these sheets. |
 | The three ways of stopping a figure measured on the same wheels | none found | (5) | — | Measured trade-offs of this model only; not attributed to Babbage's motives. |
+| Babbage's own comparison of five methods of division, 13 March 1835, among them a trial subtraction on a subsidiary axis that tells an overshoot before the dividend is altered | Babbage, Vol XIII pp 30–31 (primary) | (1) primary source | "in case a = A sub.n made on sub.y Ax. (A′) and if the remainder become neg. the highest fig on A′ changed to 9 and hence lowering of pinion feeler"; the method kept needs "only two carriage" | The reading of the page; whether Bromley or others discuss it was not checked. |
 
 ## 8. Formal work, emulators and simulators
 

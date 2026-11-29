@@ -38,6 +38,35 @@ this way; warnings are defined from the figures, not from tooth turns; a
 round of borrowing is cage by cage, its match with a sequential loop
 argued, not proved.
 
+## Third archive reading (29 Nov 2026; `sources/notes/carriage-drawings-2-1834-1835.md`)
+
+A/006, A/022, A/014's lower third and Vol XIII image 61 bear on nothing
+here. **Vol XIII pp 30–31, "History of contrivances for Division", dated
+13 March 1835**, lists five methods in order:
+(1) feelers on all snails in succession, "not fully contrived";
+(2) feelers lowered when the first figures of divisor and dividend are
+equal, which "caused much loss of time by making in many cases 10
+subtr.ns instead of one";
+(3) a **subsidiary axis**: "in case a = A sub.n made on sub.y Ax. (A′) and
+if the remainder become neg. the highest fig on A′ changed to 9 and hence
+lowering of pinion feeler" — **a trial subtraction on a copy, which tells
+an overshoot such as 4000 − 4900 before the dividend is altered**;
+(4) four further axes and three carriages, "change through 0 … instead of
+snails"; (5) the method kept: subtract from the dividend itself; "When a
+subt.n too much occurred the running up of 999 &c … threw in add.n [?of]
+D.r and prevented regis.n". Its stated advantage: "only require the axes a
+and A and the quotient and register Axis and only two carriage therefore
+two divisions or even three might be carried on together".
+
+So a mechanism that detects the overshoot before the real subtraction is
+**documented, as a plan of March 1835** — by trial on a copy, not by
+reading warnings and zeros — and Babbage moved past it in the same month
+to learning from the running up. The one thing written as "prevented" in
+1835 is the registering of the quotient figure, not carriage. **H-OD
+remains unsupported as the mechanism of January 1836**, and the question
+how the January charts prevent carriage in the overshooting band stays
+open. Not found: any reading of a chain of 0s ahead of the borrows.
+
 ## Second archive reading (29 Nov 2026; `sources/notes/carriage-drawings-and-chart-method-1834-1836.md`, 6ef26b3)
 
 This changes the picture. Babbage had, in 1834–35, the **ideas** a pre-test

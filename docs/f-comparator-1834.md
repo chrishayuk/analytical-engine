@@ -91,6 +91,22 @@ H-OD decision, and the cost of a feel against a tooth is unknown.
 - **That H-OD was the January mechanism.** It is the decision used to run
   `prevent`; any rule that knows the comparison would write the same states.
 
+## 2a. Babbage's own comparison of methods (13 March 1835)
+
+Vol XIII pp 30–31 (`sources/notes/carriage-drawings-2-1834-1835.md`)
+compares five methods of division by the machinery and time each needs.
+Two points bear on this model. **Equal top figures:** his method 2, feelers
+lowered when the first figures are equal, "caused much loss of time by
+making in many cases 10 subtr.ns instead of one" — the case `feel` settles
+here by reading further figures, which the 1834 passage proposes ("feel
+the 2nd and so on"), at a cost this model counts only as feels. **The
+method kept** subtracts from the dividend and learns from the running up
+(`restore`), with the stated advantage that it needs "only two carriage"
+and the axes a and A, "therefore two divisions or even three might be
+carried on together". That is Babbage's criterion for March 1835, in his
+words: axes and carriages, not the counts of this model. A fourth way, a
+trial subtraction on a subsidiary axis (his method 3), is not modelled.
+
 ## 3. The run
 
 ```
