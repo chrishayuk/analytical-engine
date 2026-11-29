@@ -214,5 +214,5 @@ variable" is a July 1835 plan, under drum control. No date the repository relies
 
 Open. Model built and revised (29 Nov 2026) for reading (A); (B) and (C) open. In progress: the card
 sets of 31 July 1836 (`sources/notes/card-sets-july-1836.md`), the general arrangements A/018–A/020,
-A/026, A/027 (`sources/notes/general-arrangements-drums-1835-1836.md`), Then: the July 1836 configuration in `sketch.rs` and separation witnesses between the dated
+A/026, A/027 (`sources/notes/general-arrangements-drums-1835-1836.md`). Then: the July 1836 configuration in `sketch.rs` and separation witnesses between the dated
 architectures; then the notebook "Before the Punched Card: How Babbage First Programmed His Computer".
