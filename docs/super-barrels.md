@@ -10,7 +10,7 @@ Source surveys: `sources/notes/super-barrels-1834-1836.md` (first, ~40 image reg
 `sources/notes/super-barrels-2-1835-1836.md` (second, ~29 regions: Vol XIII pp 136–151, Vol II pp 64–67,
 120–121, 146–148, A/021, A/033, A/035), both 29 Nov 2026. Readings by a coding agent, not checked by a
 person; the two decisive passages of the second survey (Vol II pp 65, 120) were re-cropped and compared
-with the images by a second agent reading, also unchecked by a person. S = stated, I = implied, NF = not found.
+with the images in a second, independent AI reading, also unchecked by a person. S = stated, I = implied, NF = not found.
 
 ## 1. What the sources say (first survey)
 
