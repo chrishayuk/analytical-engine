@@ -1,5 +1,15 @@
 # The arithmetic mill: the formal milestone accepted at 1809fcc (29 November 2026)
 
+**Closed, 29 November 2026, as a computational reconstruction.** Left open,
+deliberately: the historical mechanism by which the January 1836 charts
+prevent carriage on an overshoot (H-OD is unsupported as that mechanism),
+and the physical machinery (bolting to gearing, gearing geometry, digit
+counting). Babbage's March 1835 trial subtraction on a subsidiary axis
+(Vol XIII pp 30–31) is recorded as a further strategy, not modelled
+(`f-comparator-1834.md` §2a). Further work moves to an integrated
+interactive mill, which exposes the strategies side by side, and then to
+the super barrels.
+
 Multiplication, division and square root of the January 1836 charts each
 have a controller in Python and a machine-checked model in Lean. This page
 records what was accepted, at which commit, and what it is evidence of. It
