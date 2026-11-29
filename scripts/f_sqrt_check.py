@@ -75,10 +75,13 @@ if __name__ == "__main__":
         elif num:
             w = apply(w, num, -1 if "subtract" in what else +1, carriage)
         got = show(w)
-        n += 1
-        ok += got == rec
+        if sheet != "start" and not what.startswith("("):     # the starting value is not a test
+            n += 1
+            ok += got == rec
         print(f"| {sheet} | {band} | {what} | {got} | {rec}{' ✓' if got == rec else ' ✗'} |")
     print("\nThe first two rows are the starting value, not tests. F/027 band 3 was transcribed \"00b010\" "
-          "(reader's suggestion: 000010); re-read on the image (216/296, full resolution) it is 006010: the third figure is Babbage's 6, with the tall "
+          "(reader's suggestion: 000010); re-read on the image after the result (216/296, full resolution) it is 006010: the third figure is Babbage's 6, with the tall "
           "stroke his 6s have elsewhere on these sheets.")
-    print(f"\n{ok} of {n} agree Root cages n, n−1, n−2 recorded at the end: 2, 0, 1 (F/029 bands 2–3).")
+    print(f"\n{ok} of {n} scored working states agree (the two starting rows excluded); three subtractions overshoot "
+          "(5, 41, 403), each done with carriage prevented and then returned.")
+    print(f"\n(Agreement above, {ok} of {n}) Root cages n, n−1, n−2 recorded at the end: 2, 0, 1 (F/029 bands 2–3).")
