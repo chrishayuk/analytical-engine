@@ -106,7 +106,7 @@ odd numbers are subtracted: 1, 3, then 5 overshoots (carriage prevented,
 050601) and is returned; step; 41 overshoots (065010) and is returned;
 step; 401 is subtracted (020000); 403 overshoots (080700) and is returned.
 **11 of 11** recorded Div-axis values after the starting value agree. One
-(F/027 band 3) was transcribed "00b010"; re-read on the image at full
+(F/027 band 3) was transcribed "00b010"; re-read on the image, after the result, at full
 resolution it is 006010, the third figure being Babbage's 6 with its tall
 stroke.
 The root's cages n, n−1, n−2 are recorded at the end as **2, 0, 1**.
@@ -118,7 +118,7 @@ the Div-axis values, though not the root cages (which the transcription
 already held); the sequence was read from the words by hand after the
 numbers were seen; this is not yet a chart-driven run. What it does show
 is that square root uses the same primitives as division, including
-"carriage prevented" on every overshoot (four times) and the return of
+"carriage prevented" on every overshoot (three: 5, 41, 403) and the return of
 the subtrahend, here called "the Divisor".
 
 Three operations of January 1836 — 1028 × 201, 9889 ÷ 49 = 201 r 40, and
