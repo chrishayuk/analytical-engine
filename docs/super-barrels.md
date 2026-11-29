@@ -195,7 +195,7 @@ the model. The first change in kind found on cards is the card sets of 31 July 1
 proposal (being reconstructed: `sources/notes/card-sets-july-1836.md`). Bromley's looping and branching
 remain unfound at drum level; his account is not shown wrong (he cites no sheet).
 
-**Conditional universality of the March 1836 drums, proved under two assumptions**
+**Conditional universality of the March 1836 drums, proved under four conditions (two readings, two idealisations; listed below)**
 (`formal/Babbage/DrumTrap.lean`, no sorry; axioms `propext` and `Quot.sound`, and `Classical.choice` in
 `cards_to_dtrap` and the theorems built on it, `drum_trap_halts`, `machine_halts_of_drum_trap` and
 `drum_trap_iff`, through case analysis and `Trap.lean`'s `trap37_halts`; `dtrap_to_cards`, `deck_drum37`,

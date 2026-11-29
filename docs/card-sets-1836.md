@@ -370,7 +370,7 @@ compared with the images in a second AI reading.
 
 1. **Which candidate.** The sets or the lever decides whether July 1836 adds expressiveness (§3.3).
    The pages give both ("the first seems best"; the sets "would do the same thing"). F/061x–F/063x
-   (unread) may show which was worked out.
+   have since been read (§3.7): no mark on them decides it.
 2. **The unexplained marks.** The vertical strokes of No 5 (rows 5, 9 of group 2; 5, 9, 18 of group
    3) and No 3's tallies "1 1 2 1 1 1" may record when the auxiliary sets move. If so, rule S4 (the
    end-of-calculation mark) and the one-card-per-pass tapes (S2, S3) could be replaced by what they
