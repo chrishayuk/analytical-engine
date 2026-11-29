@@ -174,6 +174,30 @@ the model. The first change in kind found on cards is the card sets of 31 July 1
 proposal (being reconstructed: `sources/notes/card-sets-july-1836.md`). Bromley's looping and branching
 remain unfound at drum level; his account is not shown wrong (he cites no sheet).
 
+### The card sets of 31 July 1836 (`sources/notes/card-sets-july-1836.md`)
+
+Read 29 Nov 2026 by an AI agent, unchecked by a person; the p 179 passage and the No 5 header re-cropped and
+compared with the images in a second AI reading. The "No 5 Not.n 31 July" that p 178 cites is **BAB/F/064x**
+(`217/461`, "Product of two Polynomials", headed "31 July 1836 / To page 178 / No 5"): the job, worked card by
+card, is the **development of a series** (B = Aa, C = Ba + Ab, D = Ca + Bb + Ac, …), one 9-card pass written out
+1, 2, 3, 4 times in successive groups.
+
+| Question | Finding | Status |
+|---|---|---|
+| The growing count | "The first set passes once and backs — It then passes twice / thrice times / four" (p 179); No 5 groups of 9, 18, 27, 36 rows; No 3 (F/065x) of 7, 14, 21, 28 | S |
+| Where a count comes from | not said (axis, store, lever, computation: none named); fixed by the job and the cards' arrangement | NF; I |
+| How sets interact | 2nd set acts with card 3 on the first passage, then "pass[es] to a blank"; 3rd set "acts at the 2nd 3rd &c. passages of the groups of the 1st … It does not recede"; "Two sets of cards one before the other with different times of movement would do the same thing" as the lever that "at each backing advances laterally one hole" | S |
+| Counts computed during the run; a mill result acting on the cards | not found; the alternative "conditional arms … governed by studs on a revolving barrel" is a barrel, not the mill | NF |
+| How a run ends | not found; No 5 stops after four calculations | NF |
+| What is new | pass-dependent addressing (the great-letter column given off and received steps with the pass) and one short pass reused k times | I |
+
+Candidate semantics are kept apart in the note: **S** (auxiliary card sets combined with the first set's
+card; recommended as reproducing No 5 with least unstated mechanism), **L** (the lever offsetting a hole by
+pass), **B** (a stepped barrel enabling wires). On every candidate nothing computed reaches the control, so a
+finite run unrolls to a straight-line deck of m·K(K+1)/2 cards (argued, not proved): on the present reading
+the gain is of **program size and addressing**, not yet shown of expressiveness. That is to be tested against
+`drums-1836-03` under both readings of where its repetition count comes from.
+
 ### Three kinds of difference (for the comparisons to come)
 
 | What is shown | What it establishes |
