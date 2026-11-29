@@ -292,6 +292,29 @@ wheels** (rule 15), the same initial state given to both decks.
 | 1836-07 → 1837-12 | 1837-12 refuses card sets (tested) | 1837-12 needs the unrolled deck (tested, proved accepted); nothing shorter known | 1837-12 computes 2ⁿ (counts from number cards) and 2↑↑n (counts from the store) from n on the wheels, beyond every 1836-07 run of a fixed number of passes (proved, §3.6); with the input in columns only, no separation by these bounds (proved, `empty37_le_pow`) |
 | 1836-07-L → 1837-12 | as above | as above | 1837-12 does not compute the window (proved); 1837-12 gives 2ⁿ from n on the wheels, beyond every fixed number of lever passes (proved, `lever_no_two_pow`; lever runs themselves do not halt) |
 
+## 3.7 The notations before No 5 (`sources/notes/f061-063-july-1836.md`)
+
+Read 29 Nov 2026 by an AI agent, unchecked by a person; the No 1 heading and the F/061x count re-cropped and
+compared with the images in a second AI reading.
+
+- **F/061x (26 July 1836, `217/449`) and F/063x (29 July, `217/457`)** work the series straight through with
+  two mills: no groups, no passes. F/061x is headed by the count "40 × 39 / 2 = 780 × 4 = 3120" (read as
+  written; that it counts cards for 40 coefficients is an uncertain inference).
+- **F/062x is "No 1", 29 July (`217/453`)**: the same series with one mill, each group a 5-card head and a
+  **9-card unit written out k − 1 times** — the passes first appear here, two days before No 5. Faint strokes
+  stand at the row before each pass of the unit begins: k − 1 strokes in group k, none in group 1.
+- **No 5's strokes, re-read:** at rows 5 and 9 (group 2) and 5, 9, 18 (group 3); none in group 1; group 4 is
+  unfinished (no strokes, no row numbers). Rows 9 and 18 are the backings (a strong inference, by No 1's
+  rule); the stroke at row 5 of the first pass is **open** (carried over from No 1's head, or a first-pass
+  action: the 2nd set, or the lever's extra advance). No 3's "1 1 2 1 1 1" tallies stand on the 2nd and 3rd
+  of its four passes, the "2" on the "+a" row; undecided between card times and repeated passes.
+- **Not found on F/061x–F/063x:** a lever or hole bar, a second or third set, a barrel or studs, a pass count,
+  or a mark at the end of a group. The hole bar first appears on No 5.
+- **Conclusion: no mark decides between the sets (S), the lever (L) and the barrel (B)**, or between the two
+  readings of the lever's "advance with it". One weak point against a lever-only reading: in No 1, as in
+  No 5, the small-letter addresses step from pass to pass as well as the great-letter ones, while p 178 gives
+  the lever only "the great letters" (an argument from silence). No 2 was not found.
+
 ## 4. Open questions
 
 1. **Which candidate.** The sets or the lever decides whether July 1836 adds expressiveness (§3.3).
