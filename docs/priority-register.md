@@ -254,6 +254,27 @@ Bromley 1990 searched, the Plan 28 blog, the SMG records).
 | The three ways of stopping a figure measured on the same wheels | none found | (5) | — | Measured trade-offs of this model only; not attributed to Babbage's motives. |
 | Babbage's own comparison of five methods of division, 13 March 1835, among them a trial subtraction on a subsidiary axis that tells an overshoot before the dividend is altered | Babbage, Vol XIII pp 30–31 (primary) | (1) primary source | "in case a = A sub.n made on sub.y Ax. (A′) and if the remainder become neg. the highest fig on A′ changed to 9 and hence lowering of pinion feeler"; the method kept needs "only two carriage" | The reading of the page; whether Bromley or others discuss it was not checked. |
 
+## C8. The drums and the first card arrangements, 1835–1837: dated models and their power (added 29 Nov 2026)
+
+Evidence in the repository:
+- `docs/super-barrels.md` (sources, readings A/B/C, §5 the model, conditional universality);
+- `docs/card-sets-1836.md` (July 1836 sets and lever; §3.6 the December 1837 separation; §3.7 F/061x–064x);
+- `src/drum.rs`, `src/cardsets.rs`, `tests/drum.rs`, `tests/cardsets.rs`;
+- `formal/Babbage/Drum.lean`, `DrumTrap.lean`, `CardSets.lean`, `Straight.lean`, `LeverFixed.lean`;
+- `sources/notes/super-barrels-*.md`, `card-sets-july-1836.md`, `f061-063-july-1836.md`,
+  `general-arrangements-drums-1835-1836.md`, `n003-dating-check.md`.
+
+Theorems: `trace_equiv`, `cards_not_halts`; `drum_trap_iff`, `deck_drum37`; `unroll_equiv`, `unroll_accepted`,
+`window_not_computed`, `window_not_drum`; `sep_numcards`, `sep_store`, `empty37_le_pow`; `lever_in_1836`.
+
+| Claim | Prior work found | Class | Exact quotation and reference | What remains possibly distinct |
+|---|---|---|---|---|
+| Drums ("super barrels") directed transfers and started the barrels' sequences, and were replaced by cards in mid-1836 | Bromley 1990, p 76 | (2) | quoted in C5 above | Consistent with the sources read for the drums and their replacement. Bromley's looping and branching at that level remain **unfound, not refuted**: no drum is drawn on the general arrangements read (plans, which need not show a drum "under the engine"). |
+| The great drum given up for store and mill drums (Feb 1836); drums and first cards order the same decks on the sources read | none found | (5) for the dated model; (1) for the passages | Vol II p 65 (16 Feb 1836), p 120 (23 May 1836), p 146 (30 June 1836) | The equality is a consequence of the reading, not independent evidence; its generality for the two models is machine-checked (`trace_equiv`). |
+| Universality of a counter-machine simulation ended by a trap | Rojas 1998 (Z3); `Trap.lean` (this project, Dec 1837) | (4) technique | see C1 | **Applied to the March 1836 drums** (`drum_trap_iff`), under the store reading of rule 3a and Model D (a project assumption no page states); not a claim that Babbage designed a universal computer in 1836. Not located elsewhere. |
+| The July 1836 card sets and lever as configurations; unrolling equivalence; the lever's addressing-uniformity separation; the Dec 1837 growth separations (input on the wheels) | none found | (5) | Vol II pp 178–179; BAB/F/062x (No 1), F/064x (No 5) | The mathematics is standard (unrolling; locality; growth bounds of Meyer–Ritchie type). Its application to these dated designs, and the reconstruction of No 5's schedule, were not located. That F/064x is the "No 5 Not.n" of p 178 is this project's identification, unchecked by a person. |
+| N/003 entries copied a year late (1835 events on the 1836 sheet) | none found | (5) | `n003-dating-check.md` | Not located in the literature read; Bromley 1987 and the 1980 reports not read (section 9). |
+
 ## 8. Formal work, emulators and simulators
 
 All of this section comes from the delegated search of 28 November 2026.
@@ -388,6 +409,14 @@ the search shows is narrower.
   Bromley's late-1834 dating; no secondary discussion of it was checked.
   No decoding of F/021–029 and no formal verification were found. H-OD is
   the project's hypothesis and is not attributed to Babbage.
+- **C8.** (added 29 Nov 2026) The drums' role and replacement are in
+  Bromley (1990); his looping and branching at that level remain unfound
+  and unrefuted. The trap technique is Rojas's (1998); applying it to the
+  March 1836 drums (under the store reading and Model D, a project
+  assumption), the July 1836 configurations and their separations, and the
+  N/003 dating were not located. Historical priority is not claimed: the
+  techniques are standard, the readings are an AI agent's, and Bromley 1987
+  and his 1980 reports were not read.
 - **C6.** The program discrepancies found by execution were not found in
   the work read, but Rojas (2021) was not read. The p 93 show-through
   corrects the project's own transcription and is not a manuscript
