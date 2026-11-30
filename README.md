@@ -38,8 +38,8 @@ Every sheet of Series L that has images, BAB/L/001 to BAB/L/027 (L/003 has
 none; Rojas 2017 lists its program as not in the archive), 4 August 1837 to
 9 August 1841: 35 pages, of which 33 run and two are prose or a drawing of
 the store (L/016 sheet 2, L/027). One of the 33 is the looped program of
-L/023: the engine runs its cards. Of 2672 statements of the sheets the run
-checks, 2623 agree (`babbage verify`). The 49 that do
+L/023: the engine runs its cards. Of 2673 statements of the sheets the run
+checks, 2624 agree (`babbage verify`). The 49 that do
 not are on 14 pages, each described on its page and counted in
 `tests/corpus.rs`; none stops a run. They are leads, not
 settled: [`docs/discrepancies.md`](docs/discrepancies.md) gives each its
@@ -50,7 +50,7 @@ Those figures are for a run that, where the sheet and the run differ, goes
 on with the sheet's value, so one slip is one disagreement. `babbage verify
 --strict` never does. The run keeps its own value, and an operand that is
 not where the sheet says it is comes from the column as it actually is. So
-what a slip causes later is counted too. Strict, 2535 of 2675 statements
+what a slip causes later is counted too. Strict, 2536 of 2676 statements
 agree (a strict run checks three more). The disagreements are on the same
 14 pages and no others. Of the 12 pages that state equations the run can
 solve, eleven reach the solution on the machine's own values. One ends with
@@ -319,9 +319,9 @@ with what it rests on):
 32. The mill may give out a result with its sign changed. (BAB/N/007, June
     1840; used by BAB/L/020, July 1840.)
 
-Each later sheet will be run on the rules of its own date, and a rule a later
-sheet needs that the sheets before it do not show will be a new, dated
-decision.
+Nothing is enabled or disabled by date: every page runs on the same rules,
+and each rule a sheet needs that the sheets before it do not show is a new
+decision, dated where it first appears.
 
 ## Install and use
 
