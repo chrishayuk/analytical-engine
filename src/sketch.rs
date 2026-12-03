@@ -12,7 +12,7 @@
 //! labelled so, and exists only to show what the missing step would change.
 //!
 //! Sources (transcribed in `sources/notes/sketchbooks-control.md` and
-//! `codesign-L023.md`; no person has checked them):
+//! `codesign-L023.md`, by an AI agent):
 //! - 7 Mar 1836, Vol 2 p 84: an operation "terminated after a given variable
 //!   number of repetitions": the number is put on an axis and unity
 //!   subtracted before each operation.

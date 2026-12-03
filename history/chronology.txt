@@ -17,7 +17,7 @@
 % Also, where the history sheets point to them: the drawings (BAB/A, whose
 % numbers are Babbage's drawing numbers) and the Sketch Books (BAB/S/1);
 % see sources/references.md.
-% No person has checked the transcriptions these words come from.
+% The transcriptions these words come from are AI agents'.
 
 table-kept | conceived | <1835-02-05 | BAB/N/002 | related | Before 5 Feb. 1835 Divn by table was imagined, & enquired into before 13 March
 table-kept | conceived | 1835-03-12 | BAB/N/001 draft 223/666 | direct | Plan of Mult. by Table 12

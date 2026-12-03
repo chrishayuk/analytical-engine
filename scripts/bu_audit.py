@@ -2,7 +2,7 @@
 
 Hypothesis H: "B n" is a numbered plate n bolted, "U n" the same plate
 unbolted, in the column where the label stands. The script reads only the
-transcriptions in mechanical/*.txt (no person has checked them) and gives no
+transcriptions in mechanical/*.txt (an AI agent's) and gives no
 mark a meaning beyond these predictions:
 
   P1  every "U n" follows a "B n" of the same figure in the same column,
