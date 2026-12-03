@@ -1,7 +1,7 @@
 % BAB/F/019, 216/273: the partial rows 14-16 above the first heavy rule
 % ("top-"; they repeat rows 14-16 of F/018's cycle 3) and the first band,
 % "4" in the right margin, rows 1-16, as transcribed in
-% sources/notes/F018.md. No person has checked the transcription. Read at
+% sources/notes/F018.md. The transcription is an AI agent's. Read at
 % half resolution. Columns e01-e43 as on F/018 (F/019 has the same heads
 % and ruling; its product head e24 reads 'g3 where F/018's reads 'g2).
 rows | 1-16

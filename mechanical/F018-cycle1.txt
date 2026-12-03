@@ -1,7 +1,7 @@
 % BAB/F/018, 216/271: the partial rows 14-16 above the first heavy rule
 % ("top-") and the first band, pencil/ink "1" in the right margin, rows
-% 1-16, as transcribed in sources/notes/F018.md. No person has checked
-% the transcription. Read at half resolution (scaled IIIF tiles), with
+% 1-16, as transcribed in sources/notes/F018.md. The
+% transcription is an AI agent's. Read at half resolution (scaled IIIF tiles), with
 % the lower rows checked at full scale where noted in F018.md.
 % Columns e01-e43 are F/018's own, numbered left to right (F018.md
 % section 2). A bracketed [?=cNN] is an inference from the head's

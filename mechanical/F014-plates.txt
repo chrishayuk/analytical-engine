@@ -1,6 +1,6 @@
 % BAB/F/014 "Bolting plates for multiplication by table.", 216/261: the whole
-% table, as transcribed in sources/notes/F014.md section 4. No person has
-% checked the transcription. The sheet is undated.
+% table, as transcribed in sources/notes/F014.md section 4. The
+% transcription is an AI agent's. The sheet is undated.
 % This is NOT a time chart. It rules no time rows and has no arrows. Its
 % entries are labels ("B3", "U5", "U6B7") and lines of words, grouped by
 % braces into nine blocks. Each block is bracketed on both sides, with a
