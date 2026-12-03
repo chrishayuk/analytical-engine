@@ -1,8 +1,8 @@
 % BAB/F/001, 216/275 and 216/276: the third and last complete cycle, rows
 % 1-13 (the band under the third heavy rule, ending at the foot of the
 % table; pencil "3" in the right margin), as transcribed in
-% sources/notes/F001.md section 7. Machine-readable form. No person has
-% checked the transcription. row | column | mark | note
+% sources/notes/F001.md section 7. Machine-readable form. The
+% transcription is an AI agent's. row | column | mark | note
 % Hatched marks are struck-through arrows (direction in the note); stroke
 % counts are approximate. "stepped shaft" is S16 (no source explains it).
 rows | 1-13

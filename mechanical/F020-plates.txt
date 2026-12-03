@@ -1,6 +1,6 @@
 % BAB/F/020 "Bolting plates to multiply without table.", 216/278: the whole
-% table, as transcribed in sources/notes/F020.md section 4. No person has
-% checked the transcription. The sheet is undated (the date 1836 Jan 11 is
+% table, as transcribed in sources/notes/F020.md section 4. The
+% transcription is an AI agent's. The sheet is undated (the date 1836 Jan 11 is
 % only in the museum's image file names). Read from full-resolution tiles.
 % This is NOT a time chart. It numbers no rows and has no arrows; its ruled
 % verticals carry small tick marks about 106 px apart (the spacing of

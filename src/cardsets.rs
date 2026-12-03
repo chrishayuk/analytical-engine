@@ -1,8 +1,8 @@
 //! The card sets of 30–31 July 1836: one set of cards passed once, twice,
 //! three times, … with the variables it addresses changing from pass to pass
 //! (`sources/notes/card-sets-july-1836.md`, Vol II pp 178–179 and BAB/F/064x
-//! No 5; `docs/card-sets-1836.md`). The readings are an AI agent's, unchecked
-//! by a person; each rule below is marked **S** (stated on the pages), **I**
+//! No 5; `docs/card-sets-1836.md`). The readings are an AI agent's.
+//! Each rule below is marked **S** (stated on the pages), **I**
 //! (implied by the pages or by No 5) or **MC** (a modelling choice, made by no
 //! page).
 //!

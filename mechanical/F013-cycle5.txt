@@ -1,8 +1,8 @@
 % BAB/F/013 "Table multiplication.", 216/259: after the fourth band, the
 % ruling runs on for one "2/3" row and one row "1", then a double rule ends
 % the table (sources/notes/F013.md section 4e). This is the opening of a
-% fifth band, not a complete one; rows 2 onward do not exist. No person has
-% checked the transcription.
+% fifth band, not a complete one; rows 2 onward do not exist. The
+% transcription is an AI agent's.
 % Rows are numbered as the left margin numbers them. The two
 % fractional rows are written as the sheet writes them: "2/3", which opens
 % every band, and "1/3", which closes it. The `rows` line gives the rows the

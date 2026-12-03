@@ -6,7 +6,7 @@ import Babbage.Drum
 
 `src/cardsets.rs` and `docs/card-sets-1836.md` model the card sets of Vol II
 pp 178–179 and BAB/F/064x No 5 (readings in
-`sources/notes/card-sets-july-1836.md`, an AI agent's, unchecked by a person):
+`sources/notes/card-sets-july-1836.md`, an AI agent's):
 a first set F of m cards passed again and again, "once and backs — It then
 passes twice / thrice times / four", the variables some of its cards address
 changing from pass to pass. This file defines

@@ -4,7 +4,7 @@
 % passes twice / thrice times / four" (Vol II p 179), with the 2nd and 3rd
 % sets "one before the other" (p 178) giving the great-letter column each pass
 % needs. Configuration 1836-07 (candidate S of
-% sources/notes/card-sets-july-1836.md). Readings unchecked by a person.
+% sources/notes/card-sets-july-1836.md). The readings are an AI agent's.
 %
 % Columns: v1 C.A (the great letter held over from the pass before), v2 Comp2
 % (the letter just given off), v3 the unlabelled column, v4 the mill; the great
